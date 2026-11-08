@@ -1,0 +1,1563 @@
+% Literature deep dive 2, merged with both preceding surveys.
+% Survey inputs: research/scale-data-survey-claude, commit 7737031
+% and research/scale-data-survey-codex, commit 4dcbd0b.
+% For duplicate works the Claude survey key is canonical. BibLaTeX/Biber can
+% resolve the old keys in each ids field. Classic BibTeX users can substitute
+% the canonical key listed in the alias map at the end.
+% The review opened its cited papers and dataset records. Other inherited
+% records are preserved for continuity and were not all re-verified in this
+% pass. An arXiv DOI identifies the preprint rather than a journal version.
+% Datasets and software are separate from their associated papers and have
+% no separate arXiv identifier unless explicitly listed. Comments identify
+% unavailable or unverified identifiers. No placeholder identifiers are used.
+@article{votto2026learning,
+  author = {Votto, Matteo and Ljubotina, Marko and Lancien, C{\'e}cilia and Cirac, J. Ignacio and Zoller, Peter and Serbyn, Maksym and Piroli, Lorenzo and Vermersch, Beno{\^\i}t},
+  title = {Learning mixed quantum states in large-scale experiments},
+  journal = {Physical Review Letters},
+  volume = {136},
+  pages = {090801},
+  year = {2026},
+  doi = {10.1103/rbg2-f61m},
+  eprint = {2507.12550},
+  archivePrefix = {arXiv},
+  ids = {Votto2026}
+}
+
+@article{sunada2026efficient,
+  author = {Sunada, Yoshiki and Kono, Shingo and Ilves, Jesper and Sugiyama, Takanori and Suzuki, Yasunari and Okubo, Tsuyoshi and Tamate, Shuhei and Tabuchi, Yutaka and Nakamura, Yasunobu},
+  title = {Efficient tomography of microwave photonic cluster states},
+  journal = {PRX Quantum},
+  volume = {7},
+  pages = {010323},
+  year = {2026},
+  doi = {10.1103/3vnw-yjd5},
+  eprint = {2410.03345},
+  archivePrefix = {arXiv},
+  ids = {Sunada2026}
+}
+
+@article{kurmapu2023reconstructing,
+  author = {Kurmapu, Murali K. and Tiunova, V. V. and Tiunov, E. S. and Ringbauer, Martin and Maier, Christine and Blatt, Rainer and Monz, Thomas and Fedorov, Aleksey K. and Lvovsky, A. I.},
+  title = {Reconstructing Complex States of a 20-Qubit Quantum Simulator},
+  journal = {PRX Quantum},
+  volume = {4},
+  pages = {040345},
+  year = {2023},
+  doi = {10.1103/PRXQuantum.4.040345},
+  eprint = {2208.04862},
+  archivePrefix = {arXiv},
+  ids = {Kurmapu2023}
+}
+
+@article{lanyon2017efficient,
+  author = {Lanyon, B. P. and Maier, C. and Holz{\"a}pfel, M. and Baumgratz, T. and Hempel, C. and Jurcevic, P. and Dhand, I. and Buyskikh, A. S. and Daley, A. J. and Cramer, M. and Plenio, M. B. and Blatt, R. and Roos, C. F.},
+  title = {Efficient tomography of a quantum many-body system},
+  journal = {Nature Physics},
+  volume = {13},
+  pages = {1158--1162},
+  year = {2017},
+  doi = {10.1038/nphys4244},
+  eprint = {1612.08000},
+  archivePrefix = {arXiv},
+  ids = {Lanyon2017}
+}
+
+@article{cramer2010efficient,
+  author = {Cramer, Marcus and Plenio, Martin B. and Flammia, Steven T. and Gross, David and Bartlett, Stephen D. and Somma, Rolando and Landon-Cardinal, Olivier and Liu, Yi-Kai and Poulin, David},
+  title = {Efficient quantum state tomography},
+  journal = {Nature Communications},
+  volume = {1},
+  pages = {149},
+  year = {2010},
+  doi = {10.1038/ncomms1147},
+  eprint = {1101.4366},
+  archivePrefix = {arXiv},
+  ids = {Cramer2010}
+}
+
+@article{baumgratz2013scalable,
+  author = {Baumgratz, T. and Gross, D. and Cramer, M. and Plenio, M. B.},
+  title = {Scalable Reconstruction of Density Matrices},
+  journal = {Physical Review Letters},
+  volume = {111},
+  pages = {020401},
+  year = {2013},
+  doi = {10.1103/PhysRevLett.111.020401},
+  eprint = {1207.0358},
+  archivePrefix = {arXiv},
+  ids = {Baumgratz2013}
+}
+
+@article{baumgratz2013maximum,
+  author = {Baumgratz, Tillmann and N{\"u}{\ss}eler, Alexander and Cramer, Marcus and Plenio, Martin B.},
+  title = {A scalable maximum likelihood method for quantum state tomography},
+  journal = {New Journal of Physics},
+  volume = {15},
+  pages = {125004},
+  year = {2013},
+  doi = {10.1088/1367-2630/15/12/125004},
+  eprint = {1308.2395},
+  archivePrefix = {arXiv}
+}
+
+@article{guo2024quantum,
+  author = {Guo, Yuchen and Yang, Shuo},
+  title = {Quantum state tomography with locally purified density operators and local measurements},
+  journal = {Communications Physics},
+  volume = {7},
+  pages = {322},
+  year = {2024},
+  doi = {10.1038/s42005-024-01813-4},
+  eprint = {2307.16381},
+  archivePrefix = {arXiv},
+  ids = {GuoYang2024}
+}
+
+@misc{jameson2024optimal,
+  author = {Jameson, Casey and Qin, Zhen and Goldar, Alireza and Wakin, Michael B. and Zhu, Zhihui and Gong, Zhexuan},
+  title = {Optimal quantum state tomography with local informationally complete measurements},
+  year = {2024},
+  eprint = {2408.07115},
+  archivePrefix = {arXiv},
+  primaryClass = {quant-ph},
+  doi = {10.48550/arXiv.2408.07115}
+}
+
+@misc{lidiak2022quantum,
+  author = {Lidiak, Alexander and Jameson, Casey and Qin, Zhen and Tang, Gongguo and Wakin, Michael B. and Zhu, Zhihui and Gong, Zhexuan},
+  title = {Quantum state tomography with tensor train cross approximation},
+  year = {2022},
+  eprint = {2207.06397},
+  archivePrefix = {arXiv},
+  primaryClass = {quant-ph},
+  doi = {10.48550/arXiv.2207.06397}
+}
+
+@article{torlai2018neural,
+  author = {Torlai, Giacomo and Mazzola, Guglielmo and Carrasquilla, Juan and Troyer, Matthias and Melko, Roger and Carleo, Giuseppe},
+  title = {Neural-network quantum state tomography},
+  journal = {Nature Physics},
+  volume = {14},
+  pages = {447--450},
+  year = {2018},
+  doi = {10.1038/s41567-018-0048-5},
+  eprint = {1703.05334},
+  archivePrefix = {arXiv},
+  note = {arXiv title: Many-body quantum state tomography with neural networks}
+}
+
+@article{torlai2019integrating,
+  author = {Torlai, Giacomo and Timar, Brian and van Nieuwenburg, Evert P. L. and Levine, Harry and Omran, Ahmed and Keesling, Alexander and Bernien, Hannes and Greiner, Markus and Vuleti{\'c}, Vladan and Lukin, Mikhail D. and Melko, Roger G. and Endres, Manuel},
+  title = {Integrating Neural Networks with a Quantum Simulator for State Reconstruction},
+  journal = {Physical Review Letters},
+  volume = {123},
+  pages = {230504},
+  year = {2019},
+  doi = {10.1103/PhysRevLett.123.230504},
+  eprint = {1904.08441},
+  archivePrefix = {arXiv}
+}
+
+@article{carrasquilla2019reconstructing,
+  author = {Carrasquilla, Juan and Torlai, Giacomo and Melko, Roger G. and Aolita, Leandro},
+  title = {Reconstructing quantum states with generative models},
+  journal = {Nature Machine Intelligence},
+  volume = {1},
+  pages = {155--161},
+  year = {2019},
+  doi = {10.1038/s42256-019-0028-1},
+  eprint = {1810.10584},
+  archivePrefix = {arXiv}
+}
+
+@article{cha2022attention,
+  author = {Cha, Peter and Ginsparg, Paul and Wu, Felix and Carrasquilla, Juan and McMahon, Peter L. and Kim, Eun-Ah},
+  title = {Attention-based quantum tomography},
+  journal = {Machine Learning: Science and Technology},
+  volume = {3},
+  pages = {01LT01},
+  year = {2022},
+  doi = {10.1088/2632-2153/ac362b},
+  eprint = {2006.12469},
+  archivePrefix = {arXiv}
+}
+
+@article{wang2020scalable,
+  author = {Wang, Jun and Han, Zhao-Yu and Wang, Song-Bo and Li, Zeyang and Mu, Liang-Zhu and Fan, Heng and Wang, Lei},
+  title = {Scalable quantum tomography with fidelity estimation},
+  journal = {Physical Review A},
+  volume = {101},
+  pages = {032321},
+  year = {2020},
+  doi = {10.1103/PhysRevA.101.032321},
+  eprint = {1712.03213},
+  archivePrefix = {arXiv}
+}
+
+@article{liu2020variational,
+  author = {Liu, Yong and Wang, Dongyang and Xue, Shichuan and Huang, Anqi and Fu, Xiang and Qiang, Xiaogang and Xu, Ping and Huang, He-Liang and Deng, Mingtang and Guo, Chu and Yang, Xuejun and Wu, Junjie},
+  title = {Variational quantum circuits for quantum state tomography},
+  journal = {Physical Review A},
+  volume = {101},
+  pages = {052316},
+  year = {2020},
+  doi = {10.1103/PhysRevA.101.052316},
+  eprint = {1912.07286},
+  archivePrefix = {arXiv}
+}
+
+@misc{huang2024certifying,
+  author = {Huang, Hsin-Yuan and Preskill, John and Soleimanifar, Mehdi},
+  title = {Certifying almost all quantum states with few single-qubit measurements},
+  year = {2024},
+  eprint = {2404.07281},
+  archivePrefix = {arXiv},
+  primaryClass = {quant-ph},
+  doi = {10.48550/arXiv.2404.07281}
+}
+
+@misc{akhtar2022scalable,
+  author = {Akhtar, A. A. and Hu, Hong-Ye and You, Yi-Zhuang},
+  title = {Scalable and Flexible Classical Shadow Tomography with Tensor Networks},
+  year = {2022},
+  eprint = {2209.02093},
+  archivePrefix = {arXiv},
+  primaryClass = {quant-ph},
+  doi = {10.48550/arXiv.2209.02093}
+}
+
+@misc{tang2025sketch,
+  author = {Tang, Xun and Chen, Haoxuan and Khoo, Yuehaw and Ying, Lexing},
+  title = {Sketch Tomography: Hybridizing Classical Shadow and Matrix Product State},
+  year = {2025},
+  eprint = {2512.03333},
+  archivePrefix = {arXiv},
+  primaryClass = {quant-ph},
+  doi = {10.48550/arXiv.2512.03333}
+}
+
+@misc{mattigvasquez2026rigorous,
+  author = {M{\"a}ttig-V{\'a}squez, Hans and Delgado, Aldo and Pereira, Luciano},
+  title = {Rigorous quantum state tomography for distributed quantum computing},
+  year = {2026},
+  eprint = {2604.09775},
+  archivePrefix = {arXiv},
+  primaryClass = {quant-ph},
+  url = {https://arxiv.org/abs/2604.09775},
+  doi = {10.48550/arXiv.2604.09775},
+  ids = {MattigVasquez2026}
+}
+
+@article{joshi2023exploring,
+  author = {Joshi, Manoj K. and Kokail, Christian and van Bijnen, Rick and Kranzl, Florian and Zache, Torsten V. and Blatt, Rainer and Roos, Christian F. and Zoller, Peter},
+  title = {Exploring large-scale entanglement in quantum simulation},
+  journal = {Nature},
+  volume = {624},
+  pages = {539--544},
+  year = {2023},
+  doi = {10.1038/s41586-023-06768-0},
+  eprint = {2306.00057},
+  archivePrefix = {arXiv}
+}
+
+@article{moss2024enhancing,
+  author = {Moss, M. Schuyler and Ebadi, Sepehr and Wang, Tout T. and Semeghini, Giulia and Bohrdt, Annabelle and Lukin, Mikhail D. and Melko, Roger G.},
+  title = {Enhancing variational {M}onte {C}arlo simulations using a programmable quantum simulator},
+  journal = {Physical Review A},
+  volume = {109},
+  pages = {032410},
+  year = {2024},
+  doi = {10.1103/PhysRevA.109.032410},
+  eprint = {2308.02647},
+  archivePrefix = {arXiv}
+}
+
+@article{cho2024machine,
+  author = {Cho, Gyungmin and Kim, Dohun},
+  title = {Machine learning on quantum experimental data toward solving quantum many-body problems},
+  journal = {Nature Communications},
+  volume = {15},
+  pages = {7552},
+  year = {2024},
+  doi = {10.1038/s41467-024-51932-3},
+  eprint = {2310.19416},
+  archivePrefix = {arXiv}
+}
+
+@misc{javadiabhari2025bigcats,
+  author = {Javadi-Abhari, Ali and Martiel, Simon and Seif, Alireza and Takita, Maika and Wei, Ken X.},
+  title = {Big cats: entanglement in 120 qubits and beyond},
+  year = {2025},
+  eprint = {2510.09520},
+  archivePrefix = {arXiv},
+  primaryClass = {quant-ph},
+  doi = {10.48550/arXiv.2510.09520}
+}
+
+@article{morvan2024phase,
+  author = {Morvan, A. and Villalonga, B. and Mi, X. and Mandr{\`a}, S. and Bengtsson, A. and others},
+  title = {Phase transition in random circuit sampling},
+  journal = {Nature},
+  volume = {634},
+  pages = {328--333},
+  year = {2024},
+  doi = {10.1038/s41586-024-07998-6},
+  eprint = {2304.11119},
+  archivePrefix = {arXiv}
+}
+
+@article{shaw2024benchmarking,
+  author = {Shaw, Adam L. and Chen, Zhuo and Choi, Joonhee and Mark, Daniel K. and Scholl, Pascal and Finkelstein, Ran and Elben, Andreas and Choi, Soonwon and Endres, Manuel},
+  title = {Benchmarking highly entangled states on a 60-atom analogue quantum simulator},
+  journal = {Nature},
+  volume = {628},
+  pages = {71--77},
+  year = {2024},
+  doi = {10.1038/s41586-024-07173-x},
+  eprint = {2308.07914},
+  archivePrefix = {arXiv}
+}
+
+% Separate arXiv identifier UNVERIFIED in the available source metadata.
+@article{arute2019quantum,
+  author = {Arute, Frank and Arya, Kunal and Babbush, Ryan and Bacon, Dave and Bardin, Joseph C. and Barends, Rami and others},
+  title = {Quantum supremacy using a programmable superconducting processor},
+  journal = {Nature},
+  volume = {574},
+  pages = {505--510},
+  year = {2019},
+  doi = {10.1038/s41586-019-1666-5}
+}
+
+@dataset{Joshi2023Zenodo,
+  author = {Joshi, Manoj Kumar and Kokail, Christian and van Bijnen, Rick and Kranzl, Florian and Zache, Torsten and Blatt, Rainer and Roos, Christian F and Zoller, Peter},
+  title = {Exploring Large-Scale Entanglement in Quantum Simulation},
+  publisher = {Zenodo},
+  year = {2023},
+  doi = {10.5281/zenodo.8279583},
+  url = {https://zenodo.org/records/8279583},
+  note = {CC-BY-4.0}
+}
+
+@article{Fischer2025QSEShadows,
+  author = {Fischer, Laurin E. and Bultrini, Daniel and Dao, Timoth{\'e}e and Tavernelli, Ivano and Tacchino, Francesco},
+  title = {Large-scale implementation of quantum subspace expansion with classical shadows},
+  year = {2026},
+  eprint = {2510.25640},
+  archivePrefix = {arXiv},
+  primaryClass = {quant-ph},
+  journal = {Physical Review Letters},
+  volume = {137},
+  pages = {160602},
+  doi = {10.1103/2w21-qs38}
+}
+
+@misc{Fischer2026Zenodo,
+  author = {Fischer, Laurin E. and Bultrini, Daniel and Dao, Timoth{\'e}e and Tavernelli, Ivano and Tacchino, Francesco},
+  title = {{Raw data for ``Large-scale implementation of quantum subspace expansion with classical shadows''}},
+  howpublished = {Zenodo},
+  year = {2026},
+  doi = {10.5281/zenodo.20323161},
+  url = {https://zenodo.org/records/20323161},
+  note = {\href{https://doi.org/10.5281/zenodo.20323161}{doi:10.5281/zenodo.20323161}}
+}
+
+@article{Hu2025ShallowShadows,
+  author = {Hu, Hong-Ye and Gu, Andi and Majumder, Swarnadeep and Ren, Hang and Zhang, Yipei and Wang, Derek S. and You, Yi-Zhuang and Minev, Zlatko and Yelin, Susanne F. and Seif, Alireza},
+  title = {Demonstration of robust and efficient quantum property learning with shallow shadows},
+  journal = {Nature Communications},
+  volume = {16},
+  pages = {2943},
+  year = {2025},
+  doi = {10.1038/s41467-025-57349-w},
+  eprint = {2402.17911},
+  archivePrefix = {arXiv},
+  note = {Data: https://github.com/hongyehu/ShallowShadowTomography}
+}
+
+@article{Brydges2019Renyi,
+  author = {Brydges, Tiff and Elben, Andreas and Jurcevic, Petar and Vermersch, Beno{\^\i}t and Maier, Christine and Lanyon, Ben P. and Zoller, Peter and Blatt, Rainer and Roos, Christian F.},
+  title = {Probing {R}{\'e}nyi entanglement entropy via randomized measurements},
+  journal = {Science},
+  volume = {364},
+  pages = {260},
+  year = {2019},
+  doi = {10.1126/science.aau4963},
+  eprint = {1806.05747},
+  archivePrefix = {arXiv}
+}
+
+@dataset{Brydges2018Zenodo,
+  author = {Brydges, T. and Elben, A. and others},
+  title = {Probing R{\'e}nyi Entanglement Entropies via Randomized Measurements},
+  publisher = {Zenodo},
+  year = {2018},
+  doi = {10.5281/zenodo.1445994},
+  url = {https://zenodo.org/records/1445994},
+  note = {Figure data, CC-BY-4.0; raw shots redistributed in RandomMeas.jl}
+}
+
+% DOI UNVERIFIED in the available source metadata.
+@software{RandomMeasJl,
+  author = {Vermersch, Beno{\^\i}t and Elben, Andreas},
+  title = {RandomMeas.jl: The randomized measurement toolbox in Julia},
+  url = {https://github.com/bvermersch/RandomMeas.jl},
+  note = {Apache-2.0; examples/BrydgesScience2019data}
+}
+
+@article{McGinley2022Scrambling,
+  author = {McGinley, Max and Leontica, Sebastian and Garratt, Samuel J. and Jovanovic, Jovan and Simon, Steven H.},
+  title = {Quantifying information scrambling via classical shadow tomography on programmable quantum simulators},
+  journal = {Physical Review A},
+  volume = {106},
+  pages = {012441},
+  year = {2022},
+  doi = {10.1103/PhysRevA.106.012441},
+  eprint = {2202.05132},
+  archivePrefix = {arXiv}
+}
+
+@dataset{McGinley2022Zenodo,
+  author = {McGinley, Max and Leontica, Sebastian and Garratt, Samuel J. and Jovanovic, Jovan and Simon, Steven H.},
+  title = {Research data for 'Quantifying information scrambling via Classical Shadow Tomography on Programmable Quantum Simulators'},
+  publisher = {Zenodo},
+  year = {2022},
+  doi = {10.5281/zenodo.5913167}
+}
+
+@article{Zhu2022CrossPlatform,
+  author = {Zhu, Daiwei and others},
+  title = {Cross-platform comparison of arbitrary quantum states},
+  journal = {Nature Communications},
+  volume = {13},
+  pages = {6620},
+  year = {2022},
+  doi = {10.1038/s41467-022-34279-5},
+  eprint = {2107.11387},
+  archivePrefix = {arXiv}
+}
+
+@article{Huang2022LearningExperiments,
+  author = {Huang, Hsin-Yuan and others},
+  title = {Quantum advantage in learning from experiments},
+  journal = {Science},
+  year = {2022},
+  doi = {10.1126/science.abn7293},
+  eprint = {2112.00778},
+  archivePrefix = {arXiv}
+}
+
+@dataset{Huang2022Zenodo,
+  author = {Huang, Hsin-Yuan},
+  title = {Quantum advantage in learning from experiments},
+  publisher = {Zenodo},
+  year = {2022},
+  doi = {10.5281/zenodo.6400225}
+}
+
+% Separate arXiv identifier UNVERIFIED in the available source metadata.
+@article{Kim2023Utility,
+  author = {Kim, Youngseok and others},
+  title = {Evidence for the utility of quantum computing before fault tolerance},
+  journal = {Nature},
+  volume = {618},
+  pages = {500--505},
+  year = {2023},
+  doi = {10.1038/s41586-023-06096-3}
+}
+
+@dataset{Kim2023Figshare,
+  key = {Kim2023Figshare},
+  title = {Evidence-for-the-utility-of-quantum-computing-before-fault-tolerance},
+  publisher = {figshare},
+  year = {2023},
+  doi = {10.6084/m9.figshare.22500355}
+}
+
+@article{Satzinger2021Toric,
+  author = {Satzinger, K. J. and others},
+  title = {Realizing topologically ordered states on a quantum processor},
+  journal = {Science},
+  volume = {374},
+  pages = {1237--1241},
+  year = {2021},
+  doi = {10.1126/science.abi8378},
+  eprint = {2104.01180},
+  archivePrefix = {arXiv}
+}
+
+@dataset{Satzinger2021Zenodo,
+  author = {Satzinger, Kevin},
+  title = {Data for "Realizing topologically ordered states on a quantum processor"},
+  publisher = {Zenodo},
+  year = {2021},
+  doi = {10.5281/zenodo.5570482}
+}
+
+@article{Hoke2023MIE,
+  author = {Hoke, Jesse C. and others},
+  title = {Measurement-induced entanglement and teleportation on a noisy quantum processor},
+  journal = {Nature},
+  volume = {622},
+  pages = {481--486},
+  year = {2023},
+  doi = {10.1038/s41586-023-06505-7},
+  eprint = {2303.04792},
+  archivePrefix = {arXiv}
+}
+
+@dataset{Hoke2023Zenodo,
+  author = {Hoke, Jesse C},
+  title = {Quantum information phases in space-time: measurement-induced entanglement and teleportation on a noisy quantum processor},
+  publisher = {Zenodo},
+  year = {2023},
+  doi = {10.5281/zenodo.7949563}
+}
+
+@article{Mi2022EdgeModes,
+  author = {Mi, Xiao and others},
+  title = {Noise-resilient edge modes on a chain of superconducting qubits},
+  journal = {Science},
+  volume = {378},
+  pages = {785},
+  year = {2022},
+  doi = {10.1126/science.abq5769},
+  eprint = {2204.11372},
+  archivePrefix = {arXiv}
+}
+
+@dataset{Mi2022EdgeModesZenodo,
+  author = {{Google Quantum AI}},
+  title = {Data and Simulation Code for "Noise Resilient Edge Modes on a Chain of Superconducting Qubits"},
+  publisher = {Zenodo},
+  year = {2022},
+  doi = {10.5281/zenodo.7190882}
+}
+
+@article{Mi2021OTOC,
+  author = {Mi, Xiao and others},
+  title = {Information scrambling in quantum circuits},
+  journal = {Science},
+  volume = {374},
+  pages = {1479},
+  year = {2021},
+  doi = {10.1126/science.abg5029},
+  eprint = {2101.08870},
+  archivePrefix = {arXiv}
+}
+
+@article{Mi2024Dissipation,
+  author = {Mi, X. and others},
+  title = {Stable quantum-correlated many-body states through engineered dissipation},
+  journal = {Science},
+  volume = {383},
+  pages = {1332--1337},
+  year = {2024},
+  doi = {10.1126/science.adh9932},
+  eprint = {2304.13878},
+  archivePrefix = {arXiv}
+}
+
+@dataset{Martinis2019Dryad,
+  author = {Martinis, John M. and others},
+  title = {Quantum supremacy using a programmable superconducting processor},
+  publisher = {Dryad},
+  year = {2019},
+  doi = {10.5061/dryad.k6t1rj8},
+  note = {CC0}
+}
+
+@article{Iqbal2024TopoOrder,
+  author = {Iqbal, Mohsin and others},
+  title = {Topological order from measurements and feed-forward on a trapped ion quantum computer},
+  journal = {Communications Physics},
+  volume = {7},
+  pages = {205},
+  year = {2024},
+  doi = {10.1038/s42005-024-01698-3},
+  eprint = {2302.01917},
+  archivePrefix = {arXiv}
+}
+
+@article{Kiss2026Neutrino,
+  author = {Kiss, Oriel and Tavernelli, Ivano and Tacchino, Francesco and Lacroix, Denis and Roggero, Alessandro},
+  title = {Neutrino thermalization via randomization on a quantum processor},
+  journal = {Communications Physics},
+  volume = {9},
+  pages = {282},
+  year = {2026},
+  doi = {10.1038/s42005-026-02697-2},
+  eprint = {2510.24841},
+  archivePrefix = {arXiv}
+}
+
+@article{Ebadi2022MIS,
+  author = {Ebadi, Sepehr and others},
+  title = {Quantum optimization of maximum independent set using {R}ydberg atom arrays},
+  journal = {Science},
+  volume = {376},
+  pages = {1209},
+  year = {2022},
+  doi = {10.1126/science.abo6587},
+  eprint = {2202.09372},
+  archivePrefix = {arXiv}
+}
+
+@article{Kranzl2023Magnon,
+  author = {Kranzl, Florian and others},
+  title = {Observation of magnon bound states in the long-range, anisotropic {H}eisenberg model},
+  journal = {Physical Review X},
+  volume = {13},
+  pages = {031017},
+  year = {2023},
+  doi = {10.1103/PhysRevX.13.031017},
+  eprint = {2212.03899},
+  archivePrefix = {arXiv}
+}
+
+@article{Seki2026Dissipative,
+  author = {Seki, Kazuhiro and Kikuchi, Yuta and Hayata, Tomoya and Yunoki, Seiji},
+  title = {Dissipative ground-state preparation of a quantum spin chain on a trapped-ion quantum computer},
+  journal = {Physical Review Applied},
+  volume = {26},
+  pages = {014062},
+  year = {2026},
+  doi = {10.1103/rjdv-bxgq},
+  eprint = {2601.08137},
+  archivePrefix = {arXiv}
+}
+
+@misc{Taherpour2026Distributed,
+  author = {Taherpour, Amirhossein and Sadeghi, Alireza and Giannakis, Georgios B.},
+  title = {Distributed Learning of Quantum State Tomography Robust to Readout Errors},
+  year = {2026},
+  eprint = {2604.14428},
+  archivePrefix = {arXiv},
+  primaryClass = {quant-ph},
+  doi = {10.48550/arXiv.2604.14428},
+  url = {https://arxiv.org/abs/2604.14428},
+  ids = {Taherpour2026}
+}
+
+@article{Liu2026LocalTomography,
+  author = {Liu, Zidu and Wild, Dominik S.},
+  title = {Efficiently Learning Global Quantum Channels with Local Tomography},
+  year = {2026},
+  eprint = {2603.07037},
+  archivePrefix = {arXiv},
+  primaryClass = {quant-ph},
+  doi = {10.1103/51mt-ghpn},
+  journal = {PRX Quantum},
+  volume = {7},
+  pages = {043015},
+  ids = {LiuWild2026}
+}
+
+@article{Holzapfel2018Petz,
+  author = {Holz{\"a}pfel, Milan and Cramer, Marcus and Datta, Nilanjana and Plenio, Martin B.},
+  title = {Petz recovery versus matrix reconstruction},
+  journal = {J. Math. Phys.},
+  volume = {59},
+  pages = {042201},
+  year = {2018},
+  doi = {10.1063/1.5009658},
+  eprint = {1709.04538},
+  archivePrefix = {arXiv}
+}
+
+@misc{Fanizza2023Learning,
+  author = {Fanizza, Marco and Galke, Niklas and Lumbreras, Josep and Rouz{\'e}, Cambyse and Winter, Andreas},
+  title = {Learning finitely correlated states: stability of the spectral reconstruction},
+  year = {2023},
+  eprint = {2312.07516},
+  archivePrefix = {arXiv},
+  primaryClass = {quant-ph},
+  doi = {10.48550/arXiv.2312.07516},
+  url = {https://arxiv.org/abs/2312.07516},
+  ids = {Fanizza2023}
+}
+
+@article{Swingle2014Reconstructing,
+  author = {Swingle, Brian and Kim, Isaac H.},
+  title = {Reconstructing Quantum States from Local Data},
+  journal = {Phys. Rev. Lett.},
+  volume = {113},
+  pages = {260501},
+  year = {2014},
+  doi = {10.1103/PhysRevLett.113.260501},
+  eprint = {1407.2658},
+  archivePrefix = {arXiv}
+}
+
+@article{Fawzi2015CMI,
+  author = {Fawzi, Omar and Renner, Renato},
+  title = {Quantum conditional mutual information and approximate {Markov} chains},
+  journal = {Commun. Math. Phys.},
+  volume = {340},
+  number = {2},
+  pages = {575--611},
+  year = {2015},
+  doi = {10.1007/s00220-015-2466-x},
+  eprint = {1410.0664},
+  archivePrefix = {arXiv}
+}
+
+@article{Cotler2020Overlapping,
+  author = {Cotler, Jordan and Wilczek, Frank},
+  title = {Quantum Overlapping Tomography},
+  journal = {Phys. Rev. Lett.},
+  volume = {124},
+  pages = {100401},
+  year = {2020},
+  doi = {10.1103/PhysRevLett.124.100401},
+  eprint = {1908.02754},
+  archivePrefix = {arXiv}
+}
+
+@article{Araujo2022LocalOverlapping,
+  author = {Ara{\'u}jo, Bruna G. M. and Taddei, M{\'a}rcio M. and Cavalcanti, Daniel and Ac{\'\i}n, Antonio},
+  title = {Local quantum overlapping tomography},
+  journal = {Phys. Rev. A},
+  volume = {106},
+  pages = {062441},
+  year = {2022},
+  doi = {10.1103/PhysRevA.106.062441},
+  eprint = {2112.03924},
+  archivePrefix = {arXiv}
+}
+
+@misc{Kim2022LocalSFGD,
+  author = {Kim, Junhyung Lyle and Toghani, Mohammad Taha and Uribe, C{\'e}sar A. and Kyrillidis, Anastasios},
+  title = {Local Stochastic Factored Gradient Descent for Distributed Quantum State Tomography},
+  year = {2022},
+  eprint = {2203.11579},
+  archivePrefix = {arXiv},
+  primaryClass = {quant-ph},
+  doi = {10.48550/arXiv.2203.11579}
+}
+
+@inproceedings{Anshu2022InnerProduct,
+  author = {Anshu, Anurag and Landau, Zeph and Liu, Yunchao},
+  title = {Distributed quantum inner product estimation},
+  booktitle = {Proceedings of the 54th Annual ACM SIGACT Symposium on Theory of Computing (STOC 2022)},
+  pages = {44--51},
+  year = {2022},
+  doi = {10.1145/3519935.3519974},
+  eprint = {2111.03273},
+  archivePrefix = {arXiv}
+}
+
+@misc{Arunachalam2024InnerProduct,
+  author = {Arunachalam, Srinivasan and Schatzki, Louis},
+  title = {Distributed inner product estimation with limited quantum communication},
+  year = {2024},
+  eprint = {2410.12684},
+  archivePrefix = {arXiv},
+  primaryClass = {quant-ph},
+  doi = {10.48550/arXiv.2410.12684}
+}
+
+@article{Kuzmin2024Learning,
+  author = {Kuzmin, Sergei S. and Mikhailova, Varvara I. and Dyakonov, Ivan V. and Straupe, Stanislav S.},
+  title = {Learning the tensor network model of a quantum state using a few single-qubit measurements},
+  journal = {Phys. Rev. A},
+  volume = {109},
+  pages = {052616},
+  year = {2024},
+  doi = {10.1103/PhysRevA.109.052616},
+  eprint = {2309.00397},
+  archivePrefix = {arXiv}
+}
+
+@article{Qin2024MPDO,
+  author = {Qin, Zhen and Jameson, Casey and Gong, Zhexuan and Wakin, Michael B. and Zhu, Zhihui},
+  title = {Quantum State Tomography for Matrix Product Density Operators},
+  journal = {IEEE Trans. Inf. Theory},
+  volume = {70},
+  pages = {5030--5056},
+  year = {2024},
+  doi = {10.1109/TIT.2024.3360951},
+  eprint = {2306.09432},
+  archivePrefix = {arXiv}
+}
+
+@misc{Han2022NonnegativeMPS,
+  author = {Han, Donghong and Guo, Chu and Wang, Xiaoting},
+  title = {Density matrix reconstruction using non-negative matrix product states},
+  year = {2022},
+  eprint = {2204.12383},
+  archivePrefix = {arXiv},
+  primaryClass = {quant-ph},
+  doi = {10.48550/arXiv.2204.12383}
+}
+
+@article{LandonCardinal2012MERA,
+  author = {Landon-Cardinal, Olivier and Poulin, David},
+  title = {Practical learning method for multi-scale entangled states},
+  journal = {New J. Phys.},
+  volume = {14},
+  pages = {085004},
+  year = {2012},
+  doi = {10.1088/1367-2630/14/8/085004},
+  eprint = {1204.0792},
+  archivePrefix = {arXiv}
+}
+
+@article{Lee2015Variational,
+  author = {Lee, Jong Yeon and Landon-Cardinal, Olivier},
+  title = {Practical variational tomography for critical {1D} systems},
+  journal = {Phys. Rev. A},
+  volume = {91},
+  pages = {062128},
+  year = {2015},
+  doi = {10.1103/PhysRevA.91.062128},
+  eprint = {1412.0686},
+  archivePrefix = {arXiv}
+}
+
+@misc{Hu2026ShallowChannel,
+  author = {Hu, Fangjun and Kokail, Christian and Kornja{\v{c}}a, Milan and Lopes, Pedro L. S. and Gong, Weiyuan and Wang, Sheng-Tao and Gao, Xun and Ostermann, Stefan},
+  title = {Learning and Generating Mixed States Prepared by Shallow Channel Circuits},
+  year = {2026},
+  eprint = {2604.01197},
+  archivePrefix = {arXiv},
+  primaryClass = {quant-ph},
+  doi = {10.48550/arXiv.2604.01197}
+}
+
+@article{Stoudenmire2013Parallel,
+  author = {Stoudenmire, E. M. and White, Steven R.},
+  title = {Real-space parallel density matrix renormalization group},
+  journal = {Phys. Rev. B},
+  volume = {87},
+  pages = {155137},
+  year = {2013},
+  doi = {10.1103/PhysRevB.87.155137},
+  eprint = {1301.3494},
+  archivePrefix = {arXiv},
+  ids = {StoudenmireWhite2013}
+}
+
+@article{Secular2020ParallelTDVP,
+  author = {Secular, Paul and Gourianov, Nikita and Lubasch, Michael and Dolgov, Sergey and Clark, Stephen R. and Jaksch, Dieter},
+  title = {Parallel time-dependent variational principle algorithm for matrix product states},
+  journal = {Phys. Rev. B},
+  volume = {101},
+  pages = {235123},
+  year = {2020},
+  doi = {10.1103/PhysRevB.101.235123},
+  eprint = {1912.06127},
+  archivePrefix = {arXiv}
+}
+
+% DOI UNVERIFIED in the available source metadata.
+% Separate arXiv identifier UNVERIFIED in the available source metadata.
+@phdthesis{Secular2024Thesis,
+  author = {Secular, Paul},
+  title = {Parallel Tensor Network Methods for Quantum Lattice Systems: Matrix Product State Simulations on a Supercomputer},
+  school = {University of Bath},
+  year = {2024}
+}
+
+% DOI UNVERIFIED in the available source metadata.
+% Separate arXiv identifier UNVERIFIED in the available source metadata.
+@article{Chen2021AdaptiveParallelDMRG,
+  author = {Chen, Fu-Zhou and Cheng, Chen and Luo, Hong-Gang},
+  title = {Real-space parallel density matrix renormalization group with adaptive boundaries},
+  journal = {Chin. Phys. B},
+  volume = {30},
+  number = {8},
+  pages = {080202},
+  year = {2021}
+}
+
+@misc{Grigori2025AdditiveDMRG,
+  author = {Grigori, Laura and Hassan, Muhammad},
+  title = {An additive two-level parallel variant of the {DMRG} algorithm with coarse-space correction},
+  year = {2025},
+  eprint = {2505.23429},
+  archivePrefix = {arXiv},
+  doi = {10.48550/arXiv.2505.23429}
+}
+
+@article{Zhai2021LowComm,
+  author = {Zhai, Huanchen and Chan, Garnet Kin-Lic},
+  title = {Low communication high performance ab initio density matrix renormalization group algorithms},
+  journal = {J. Chem. Phys.},
+  volume = {154},
+  pages = {224116},
+  year = {2021},
+  doi = {10.1063/5.0050902},
+  eprint = {2103.09976},
+  archivePrefix = {arXiv}
+}
+
+@inproceedings{Levy2020DistributedDMRG,
+  author = {Levy, Ryan and Solomonik, Edgar and Clark, Bryan K.},
+  title = {Distributed-Memory {DMRG} via Sparse and Dense Parallel Tensor Contractions},
+  booktitle = {SC20: International Conference for High Performance Computing, Networking, Storage and Analysis},
+  pages = {319--332},
+  year = {2020},
+  doi = {10.1109/SC41405.2020.00028},
+  eprint = {2007.05540},
+  archivePrefix = {arXiv}
+}
+
+@article{Han2018MPSBorn,
+  author = {Han, Zhao-Yu and Wang, Jun and Fan, Heng and Wang, Lei and Zhang, Pan},
+  title = {Unsupervised Generative Modeling Using Matrix Product States},
+  journal = {Phys. Rev. X},
+  volume = {8},
+  pages = {031012},
+  year = {2018},
+  doi = {10.1103/PhysRevX.8.031012},
+  eprint = {1709.01662},
+  archivePrefix = {arXiv}
+}
+
+@misc{Lin2023DistributivePretraining,
+  author = {Lin, Sheng-Hsuan and Kuijpers, Olivier and Peterhansl, Sebastian and Pollmann, Frank},
+  title = {Distributive Pre-Training of Generative Modeling Using Matrix-Product States},
+  year = {2023},
+  eprint = {2306.14787},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.LG},
+  doi = {10.48550/arXiv.2306.14787}
+}
+
+% Separate arXiv identifier UNVERIFIED in the available source metadata.
+@article{FannesNachtergaeleWerner1992,
+  author = {Fannes, M. and Nachtergaele, B. and Werner, R. F.},
+  title = {Finitely correlated states on quantum spin chains},
+  journal = {Communications in Mathematical Physics},
+  volume = {144},
+  number = {3},
+  pages = {443--490},
+  year = {1992},
+  doi = {10.1007/BF02099178}
+}
+
+@article{PerezGarcia2007MPS,
+  author = {P{\'e}rez-Garc{\'\i}a, D. and Verstraete, F. and Wolf, M. M. and Cirac, J. I.},
+  title = {Matrix product state representations},
+  journal = {Quantum Information and Computation},
+  volume = {7},
+  pages = {401},
+  year = {2007},
+  eprint = {quant-ph/0608197},
+  archivePrefix = {arXiv},
+  doi = {10.26421/QIC7.5-6-1},
+  ids = {PerezGarcia2007}
+}
+
+@article{Sanz2010Wielandt,
+  author = {Sanz, Mikel and P{\'e}rez-Garc{\'\i}a, David and Wolf, Michael M. and Cirac, Juan I.},
+  title = {A quantum version of {Wielandt}'s inequality},
+  journal = {IEEE Transactions on Information Theory},
+  volume = {56},
+  number = {9},
+  pages = {4668--4673},
+  year = {2010},
+  doi = {10.1109/TIT.2010.2054552},
+  eprint = {0909.5347},
+  archivePrefix = {arXiv}
+}
+
+@article{MichalekShitov2019,
+  author = {Micha{\l}ek, Mateusz and Shitov, Yaroslav},
+  title = {Quantum version of {Wielandt}'s inequality revisited},
+  journal = {IEEE Transactions on Information Theory},
+  volume = {65},
+  number = {8},
+  pages = {5239--5242},
+  year = {2019},
+  doi = {10.1109/TIT.2019.2897772},
+  eprint = {1809.04387},
+  archivePrefix = {arXiv}
+}
+
+@article{JiaCapel2024,
+  author = {Jia, Yifan and Capel, Angela},
+  title = {A generic quantum {Wielandt}'s inequality},
+  journal = {Quantum},
+  volume = {8},
+  pages = {1331},
+  year = {2024},
+  doi = {10.22331/q-2024-05-02-1331},
+  eprint = {2301.08241},
+  archivePrefix = {arXiv}
+}
+
+@article{Cirac2021RMP,
+  author = {Cirac, J. Ignacio and P{\'e}rez-Garc{\'\i}a, David and Schuch, Norbert and Verstraete, Frank},
+  title = {Matrix product states and projected entangled pair states: Concepts, symmetries, theorems},
+  journal = {Reviews of Modern Physics},
+  volume = {93},
+  pages = {045003},
+  year = {2021},
+  doi = {10.1103/RevModPhys.93.045003},
+  eprint = {2011.12127},
+  archivePrefix = {arXiv}
+}
+
+@article{LindenPopescuWootters2002,
+  author = {Linden, N. and Popescu, S. and Wootters, W. K.},
+  title = {Almost every pure state of three qubits is completely determined by its two-particle reduced density matrices},
+  journal = {Physical Review Letters},
+  volume = {89},
+  pages = {207901},
+  year = {2002},
+  doi = {10.1103/PhysRevLett.89.207901},
+  eprint = {quant-ph/0207109},
+  archivePrefix = {arXiv}
+}
+
+@article{Chen2013UDA,
+  author = {Chen, Jianxin and Dawkins, Hillary and Ji, Zhengfeng and Johnston, Nathaniel and Kribs, David and Shultz, Frederic and Zeng, Bei},
+  title = {Uniqueness of quantum states compatible with given measurement results},
+  journal = {Physical Review A},
+  volume = {88},
+  pages = {012109},
+  year = {2013},
+  doi = {10.1103/PhysRevA.88.012109},
+  eprint = {1212.3503},
+  archivePrefix = {arXiv}
+}
+
+@article{Karuvade2019,
+  author = {Karuvade, Salini and Johnson, Peter D. and Ticozzi, Francesco and Viola, Lorenza},
+  title = {Uniquely determined pure quantum states need not be unique ground states of quasi-local {Hamiltonians}},
+  journal = {Physical Review A},
+  volume = {99},
+  pages = {062104},
+  year = {2019},
+  doi = {10.1103/PhysRevA.99.062104},
+  eprint = {1902.09481},
+  archivePrefix = {arXiv}
+}
+
+@article{KatoBrandao2019,
+  author = {Kato, Kohtaro and Brand{\~a}o, Fernando G. S. L.},
+  title = {Quantum approximate {Markov} chains are thermal},
+  journal = {Communications in Mathematical Physics},
+  volume = {370},
+  pages = {117},
+  year = {2019},
+  doi = {10.1007/s00220-019-03485-6},
+  eprint = {1609.06636},
+  archivePrefix = {arXiv}
+}
+
+@misc{Kim2016Markovian,
+  author = {Kim, Isaac H.},
+  title = {Markovian marginals},
+  year = {2016},
+  eprint = {1609.08579},
+  archivePrefix = {arXiv},
+  primaryClass = {quant-ph},
+  doi = {10.48550/arXiv.1609.08579}
+}
+
+% Separate arXiv identifier UNVERIFIED in the available source metadata.
+@article{PRXI2026Editorial,
+  author = {Ceriotti, Michele and Krenn, Mario and Lee, Ann B. and Marzari, Nicola and Nachman, Benjamin and Pettee, Mariel and von Lilienfeld, O. Anatole},
+  title = {Editorial: Publishing Physical Sciences in the Era of {AI}},
+  journal = {PRX Intelligence},
+  volume = {1},
+  pages = {010001},
+  year = {2026},
+  doi = {10.1103/prxintell.1.010001}
+}
+
+% Separate arXiv identifier UNVERIFIED in the available source metadata.
+@article{Song2026DetailedBalance,
+  author = {Song, Zhuo-Yang and Cao, Qing-Hong and Luo, Ming-xing and Zhu, Hua Xing},
+  title = {Detailed Balance in Large-Language-Model-Driven Agents},
+  journal = {PRX Intelligence},
+  volume = {1},
+  pages = {023008},
+  year = {2026},
+  doi = {10.1103/kwx6-clqd}
+}
+
+% Separate arXiv identifier UNVERIFIED in the available source metadata.
+@article{VillaescusaNavarro2026Denario,
+  author = {Villaescusa-Navarro, Francisco and Bolliet, Boris and Villanueva-Domingo, Pablo and Bayer, Adrian E. and others},
+  title = {Denario Project: Deep Knowledge Artificial Intelligence Agents for Scientific Discovery},
+  journal = {PRX Intelligence},
+  volume = {1},
+  pages = {021001},
+  year = {2026},
+  doi = {10.1103/kk55-gc95},
+  ids = {Denario2026}
+}
+
+% Separate arXiv identifier UNVERIFIED in the available source metadata.
+@article{He2026LeanCodes,
+  author = {He, Xi and Lu, Sirui and Zeng, Bei},
+  title = {Lean-verified discovery of exact nonadditive quantum codes with {AI} assistants},
+  journal = {PRX Intelligence},
+  year = {2026},
+  doi = {10.1103/vn2w-p188}
+}
+
+% Separate arXiv identifier UNVERIFIED in the available source metadata.
+@article{Cui2026QFM,
+  author = {Cui, Zidong and Zhang, Pan and Tang, Ying},
+  title = {Quantum Flow Matching},
+  journal = {PRX Intelligence},
+  volume = {1},
+  pages = {013009},
+  year = {2026},
+  doi = {10.1103/s6zj-vzdp}
+}
+
+% Separate arXiv identifier UNVERIFIED in the available source metadata.
+@article{BonillaAtaides2026Decoders,
+  author = {Bonilla Ataides, J. Pablo and Gu, Andi and Yelin, Susanne F. and Lukin, Mikhail D.},
+  title = {Neural Decoders for Universal Quantum Algorithms},
+  journal = {PRX Intelligence},
+  volume = {1},
+  pages = {013008},
+  year = {2026},
+  doi = {10.1103/vjn1-mbxl}
+}
+
+% Separate arXiv identifier UNVERIFIED in the available source metadata.
+@article{ZhangVonDelft2026,
+  author = {Zhang, Changkai and von Delft, Jan},
+  title = {Interpretable Artificial Intelligence Analysis of Strongly Correlated Electrons},
+  journal = {PRX Intelligence},
+  volume = {1},
+  pages = {023010},
+  year = {2026},
+  doi = {10.1103/jsgs-9tx8},
+  ids = {ZhangVondelft2026}
+}
+
+% Separate arXiv identifier UNVERIFIED in the available source metadata.
+@article{Medvidovic2026NQS,
+  author = {Medvidovi{\'c}, Matija and Orfi, Alev and Carrasquilla, Juan and Sels, Dries},
+  title = {Adiabatic Transport of Neural Network Quantum States},
+  journal = {PRX Intelligence},
+  volume = {1},
+  pages = {013020},
+  year = {2026},
+  doi = {10.1103/khy4-5v68},
+  ids = {Medvidovic2026}
+}
+
+% Separate arXiv identifier UNVERIFIED in the available source metadata.
+@article{Zhang2026QENN,
+  author = {Zhang, Zongkang and Li, Ying and Xu, Xiaosi},
+  title = {Quantum-Enhanced Neural Networks for Quantum Many-Body Simulations},
+  journal = {PRX Intelligence},
+  volume = {1},
+  pages = {013002},
+  year = {2026},
+  doi = {10.1103/2jpn-jh3x}
+}
+
+% Separate arXiv identifier UNVERIFIED in the available source metadata.
+@article{Domina2026Symmetries,
+  author = {Domina, M. and Abbott, J. W. and Pegolo, P. and Bigi, F. and Ceriotti, M.},
+  title = {How Unconstrained Machine-Learning Models Learn Physical Symmetries},
+  journal = {PRX Intelligence},
+  volume = {1},
+  pages = {013013},
+  year = {2026},
+  doi = {10.1103/cnsd-p8nc}
+}
+
+@dataset{KurmapuData2023,
+  author = {Kurmapu, Murali Krishna and Tiunova, V. V. and Tiunov, E. S. and Ringbauer, Martin and Maier, Christine and Blatt, Rainer and Monz, Thomas and Fedorov, Aleksey K. and Lvovsky, A. I.},
+  title = {Data and Code for Reconstructing Complex States of a 20-Qubit Quantum Simulator},
+  year = {2023},
+  publisher = {Zenodo},
+  doi = {10.5281/zenodo.7697376},
+  url = {https://zenodo.org/records/7697376},
+  note = {CC BY 4.0}
+}
+
+% Separate arXiv identifier UNVERIFIED in the available source metadata.
+@article{Hu2024,
+  author = {Hu, Chang-Kang and Wei, Chao and Liu, Chilong and others},
+  title = {Experimental Sample-Efficient Quantum State Tomography via Parallel Measurements},
+  journal = {Physical Review Letters},
+  volume = {133},
+  pages = {160801},
+  year = {2024},
+  doi = {10.1103/PhysRevLett.133.160801}
+}
+
+% Separate arXiv identifier UNVERIFIED in the available source metadata.
+@article{Hu2025,
+  author = {Hu, Chang-Kang and Wang, Yong and Zhou, YuXuan and others},
+  title = {Full Characterization of Genuine 17-qubit Entanglement on the Superconducting Processor},
+  journal = {Physical Review Letters},
+  volume = {135},
+  pages = {070801},
+  year = {2025},
+  doi = {10.1103/qy9y-7ywp}
+}
+
+@misc{Doosti2026,
+  author = {Doosti, Mina and Sweke, Ryan and Wadhwa, Chirag},
+  title = {Distributed Quantum Property Testing with Communication Constraints},
+  year = {2026},
+  eprint = {2604.05962},
+  archivePrefix = {arXiv},
+  url = {https://arxiv.org/abs/2604.05962},
+  doi = {10.48550/arXiv.2604.05962}
+}
+
+% Separate arXiv identifier UNVERIFIED in the available source metadata.
+@article{Teng2025,
+  author = {Teng, Yanting and Samajdar, Rhine and Van Kirk, Katherine and Wilde, Frederik and Sachdev, Subir and Eisert, Jens and Sweke, Ryan and Najafi, Khadijeh},
+  title = {Learning Topological States from Randomized Measurements Using Variational Tensor-Network Tomography},
+  journal = {PRX Quantum},
+  volume = {6},
+  pages = {040303},
+  year = {2025},
+  doi = {10.1103/qm7q-w9qj}
+}
+
+@misc{Sofi2026,
+  author = {Sofi, Shakir Showkat and Vermeylen, Charlotte and Mohammadi, Fatemeh and De Lathauwer, Lieven},
+  title = {A Block Tensor Train Burer-Monteiro Framework for Low-Rank Quantum State Tomography},
+  year = {2026},
+  eprint = {2609.09457},
+  archivePrefix = {arXiv},
+  url = {https://arxiv.org/abs/2609.09457},
+  doi = {10.48550/arXiv.2609.09457}
+}
+
+% Separate arXiv identifier UNVERIFIED in the available source metadata.
+@article{Nguyen2025,
+  author = {Nguyen, Hanson H. and Law, Kody J. H. and Lukens, Joseph M.},
+  title = {Unorthodox parallelization for Bayesian quantum state estimation},
+  journal = {New Journal of Physics},
+  year = {2025},
+  doi = {10.1088/1367-2630/add618}
+}
+
+% Separate arXiv identifier UNVERIFIED in the available source metadata.
+@article{Xiang2024,
+  author = {Xiang, Chunyang and Jia, Weile and Fang, Wei-Hai and Li, Zhendong},
+  title = {Distributed Multi-GPU Ab Initio Density Matrix Renormalization Group Algorithm with Applications to the P-Cluster of Nitrogenase},
+  journal = {Journal of Chemical Theory and Computation},
+  volume = {20},
+  pages = {775--786},
+  year = {2024},
+  doi = {10.1021/acs.jctc.3c01228}
+}
+
+% Separate arXiv identifier UNVERIFIED in the available source metadata.
+@article{Rende2026,
+  author = {Rende, Riccardo and Nikolaenko, Alexander and Viteritti, Luciano Loris and Sachdev, Subir and Zhang, Ya-Hui},
+  title = {Transformer Neural-Network Quantum States for Lattice Models of Spins and Fermions: Application to the Ancilla Layer Model},
+  journal = {PRX Intelligence},
+  volume = {1},
+  pages = {023007},
+  year = {2026},
+  doi = {10.1103/swyd-jq37}
+}
+
+@article{Huang2020Shadows,
+  author = {Huang, Hsin-Yuan and Kueng, Richard and Preskill, John},
+  title = {Predicting many properties of a quantum system from very few measurements},
+  year = {2020},
+  eprint = {2002.08953},
+  archivePrefix = {arXiv},
+  doi = {10.1038/s41567-020-0932-7},
+  journal = {Nature Physics},
+  volume = {16},
+  pages = {1050--1057}
+}
+
+@article{Bravyi2006LiebRobinson,
+  author = {Bravyi, Sergey and Hastings, Matthew B. and Verstraete, Frank},
+  title = {Lieb--Robinson Bounds and the Generation of Correlations and Topological Quantum Order},
+  year = {2006},
+  eprint = {quant-ph/0603121},
+  archivePrefix = {arXiv},
+  doi = {10.1103/PhysRevLett.97.050401},
+  journal = {Physical Review Letters},
+  volume = {97},
+  pages = {050401}
+}
+
+@article{CalabreseCardy2005Entanglement,
+  author = {Calabrese, Pasquale and Cardy, John},
+  title = {Evolution of Entanglement Entropy in One-Dimensional Systems},
+  year = {2005},
+  eprint = {cond-mat/0503393},
+  archivePrefix = {arXiv},
+  doi = {10.1088/1742-5468/2005/04/P04010},
+  journal = {Journal of Statistical Mechanics: Theory and Experiment},
+  pages = {P04010}
+}
+
+@article{FagottiCalabrese2008Quench,
+  author = {Fagotti, Maurizio and Calabrese, Pasquale},
+  title = {Evolution of block entanglement following a quantum quench in the {XY} chain in a transverse magnetic field},
+  year = {2008},
+  eprint = {0804.3559},
+  archivePrefix = {arXiv},
+  doi = {10.1103/PhysRevA.78.010306},
+  journal = {Physical Review A},
+  volume = {78},
+  pages = {010306}
+}
+
+@article{CalabreseEsslerFagotti2012Ising,
+  author = {Calabrese, Pasquale and Essler, Fabian H. L. and Fagotti, Maurizio},
+  title = {Quantum quench in the transverse field {Ising} chain {I}: Time evolution of order parameter correlators},
+  year = {2012},
+  eprint = {1204.3911},
+  archivePrefix = {arXiv},
+  doi = {10.1088/1742-5468/2012/07/P07016},
+  journal = {Journal of Statistical Mechanics: Theory and Experiment},
+  pages = {P07016}
+}
+
+@article{Nahum2017Entanglement,
+  author = {Nahum, Adam and Ruhman, Jonathan and Vijay, Sagar and Haah, Jeongwan},
+  title = {Quantum Entanglement Growth under Random Unitary Dynamics},
+  year = {2017},
+  eprint = {1608.06950},
+  archivePrefix = {arXiv},
+  doi = {10.1103/PhysRevX.7.031016},
+  journal = {Physical Review X},
+  volume = {7},
+  pages = {031016}
+}
+
+@article{ZhouNahum2020Membrane,
+  author = {Zhou, Tianci and Nahum, Adam},
+  title = {Entanglement Membrane in Chaotic Many-Body Systems},
+  year = {2020},
+  eprint = {1912.12311},
+  archivePrefix = {arXiv},
+  doi = {10.1103/PhysRevX.10.031066},
+  journal = {Physical Review X},
+  volume = {10},
+  pages = {031066}
+}
+
+@article{Vidal2004TEBD,
+  author = {Vidal, Guifré},
+  title = {Efficient Simulation of One-Dimensional Quantum Many-Body Systems},
+  year = {2004},
+  eprint = {quant-ph/0310089},
+  archivePrefix = {arXiv},
+  doi = {10.1103/PhysRevLett.93.040502},
+  journal = {Physical Review Letters},
+  volume = {93},
+  pages = {040502}
+}
+
+@article{Huang2026ShallowCircuits,
+  author = {Huang, Hsin-Yuan and Liu, Yunchao and Broughton, Michael and Kim, Isaac H. and Anshu, Anurag and Landau, Zeph and McClean, Jarrod R.},
+  title = {Learning Shallow Quantum Circuits},
+  year = {2026},
+  eprint = {2401.10095},
+  archivePrefix = {arXiv},
+  doi = {10.1137/24M1689946},
+  journal = {SIAM Journal on Computing},
+  pages = {STOC24-483--STOC24-574}
+}
+
+@inproceedings{LandauLiu2025ShallowStates,
+  author = {Landau, Zeph and Liu, Yunchao},
+  title = {Learning Quantum States Prepared by Shallow Circuits in Polynomial Time},
+  year = {2025},
+  eprint = {2410.23618},
+  archivePrefix = {arXiv},
+  doi = {10.1145/3717823.3718311},
+  booktitle = {Proceedings of the 57th Annual ACM Symposium on Theory of Computing},
+  pages = {1828--1838}
+}
+
+@misc{KimKimRanard2024Circuits,
+  author = {Kim, Hyun-Soo and Kim, Isaac H. and Ranard, Daniel},
+  title = {Learning State Preparation Circuits for Quantum Phases of Matter},
+  year = {2024},
+  eprint = {2410.23544},
+  archivePrefix = {arXiv},
+  doi = {10.48550/arXiv.2410.23544},
+  howpublished = {arXiv preprint}
+}
+
+@article{Bauer2025InformationFlow,
+  author = {Bauer, Nicolas P. and Trauzettel, Björn and Kvorning, Thomas Klein and Bardarson, Jens H. and Artiaco, Claudia},
+  title = {Local information flow in quantum quench dynamics},
+  year = {2025},
+  eprint = {2505.00537},
+  archivePrefix = {arXiv},
+  doi = {10.1103/v7gb-5gq8},
+  journal = {Physical Review A},
+  volume = {112},
+  pages = {022221}
+}
+
+@article{Wolf2006MPSPhases,
+  author = {Wolf, Michael M. and Ortiz, Gerardo and Verstraete, Frank and Cirac, J. Ignacio},
+  title = {Quantum Phase Transitions in Matrix Product Systems},
+  year = {2006},
+  eprint = {cond-mat/0512180},
+  archivePrefix = {arXiv},
+  doi = {10.1103/PhysRevLett.97.110403},
+  journal = {Physical Review Letters},
+  volume = {97},
+  pages = {110403}
+}
+
+@article{Malz2024LogDepthMPS,
+  author = {Malz, Daniel and Styliaris, Georgios and Wei, Zhi-Yuan and Cirac, J. Ignacio},
+  title = {Preparation of Matrix Product States with Log-Depth Quantum Circuits},
+  year = {2024},
+  eprint = {2307.01696},
+  archivePrefix = {arXiv},
+  doi = {10.1103/PhysRevLett.132.040404},
+  journal = {Physical Review Letters},
+  volume = {132},
+  pages = {040404}
+}
+
+@misc{Scheer2025RGMPS,
+  author = {Scheer, Moritz and Baiardi, Alberto and Bäumer Marty, Elisa and Wei, Zhi-Yuan and Malz, Daniel},
+  title = {Renormalization-group-based preparation of matrix product states on up to 80 qubits},
+  year = {2025},
+  eprint = {2510.24681},
+  archivePrefix = {arXiv},
+  doi = {10.48550/arXiv.2510.24681},
+  howpublished = {arXiv preprint}
+}
+
+@article{Torlai2023ProcessTomography,
+  author = {Torlai, Giacomo and Wood, Christopher J. and Acharya, Atithi and Carleo, Giuseppe and Carrasquilla, Juan and Aolita, Leandro},
+  title = {Quantum process tomography with unsupervised learning and tensor networks},
+  year = {2023},
+  eprint = {2006.02424},
+  archivePrefix = {arXiv},
+  doi = {10.1038/s41467-023-38332-9},
+  journal = {Nature Communications},
+  volume = {14},
+  pages = {2858}
+}
+
+@article{GuoYang2024NoisyLPDO,
+  author = {Guo, Yuchen and Yang, Shuo},
+  title = {Locally purified density operators for noisy quantum circuits},
+  year = {2024},
+  eprint = {2312.02854},
+  archivePrefix = {arXiv},
+  doi = {10.1088/0256-307X/41/12/120302},
+  journal = {Chinese Physics Letters},
+  volume = {41},
+  pages = {120302}
+}
+
+@article{Guta2012RankSelection,
+  author = {Guţă, Mădălin and Kypraios, Theodore and Dryden, Ian},
+  title = {Rank-based model selection for multiple ions quantum tomography},
+  year = {2012},
+  eprint = {1206.4032},
+  archivePrefix = {arXiv},
+  doi = {10.1088/1367-2630/14/10/105002},
+  journal = {New Journal of Physics},
+  volume = {14},
+  pages = {105002}
+}
+
+@article{Watanabe2013WBIC,
+  author = {Watanabe, Sumio},
+  title = {A Widely Applicable Bayesian Information Criterion},
+  year = {2013},
+  eprint = {1208.6338},
+  archivePrefix = {arXiv},
+  doi = {10.48550/arXiv.1208.6338},
+  journal = {Journal of Machine Learning Research},
+  volume = {14},
+  pages = {867--897}
+}
+
+@article{Mahler2013Adaptive,
+  author = {Mahler, D. H. and Rozema, Lee A. and Darabi, Ardavan and Ferrie, Chris and Blume-Kohout, Robin and Steinberg, A. M.},
+  title = {Adaptive Quantum State Tomography Improves Accuracy Quadratically},
+  year = {2013},
+  eprint = {1303.0436},
+  archivePrefix = {arXiv},
+  doi = {10.1103/PhysRevLett.111.183601},
+  journal = {Physical Review Letters},
+  volume = {111},
+  pages = {183601}
+}
+
+@dataset{Votto2026Zenodo,
+  author = {Votto, Matteo and Ljubotina, Marko and Piroli, Lorenzo and Vermersch, Benoît},
+  title = {Data for "Learning mixed quantum states in large-scale experiments"},
+  publisher = {Zenodo},
+  year = {2026},
+  doi = {10.5281/zenodo.18323569},
+  url = {https://zenodo.org/records/18323569},
+  note = {CC BY 4.0}
+}
+
+% Legacy key aliases, one canonical record per work
+% Votto2026 -> votto2026learning
+% Sunada2026 -> sunada2026efficient
+% Kurmapu2023 -> kurmapu2023reconstructing
+% Lanyon2017 -> lanyon2017efficient
+% Cramer2010 -> cramer2010efficient
+% Baumgratz2013 -> baumgratz2013scalable
+% GuoYang2024 -> guo2024quantum
+% MattigVasquez2026 -> mattigvasquez2026rigorous
+% Taherpour2026 -> Taherpour2026Distributed
+% LiuWild2026 -> Liu2026LocalTomography
+% Fanizza2023 -> Fanizza2023Learning
+% StoudenmireWhite2013 -> Stoudenmire2013Parallel
+% PerezGarcia2007 -> PerezGarcia2007MPS
+% Denario2026 -> VillaescusaNavarro2026Denario
+% ZhangVondelft2026 -> ZhangVonDelft2026
+% Medvidovic2026 -> Medvidovic2026NQS
+
+@misc{Supplemental,
+  note = {See Supplemental Material at [URL to be inserted by publisher] for pseudocode, derivations, and extended result tables}
+}
+
+@inproceedings{McMahan2017FedAvg,
+  author = {McMahan, H. Brendan and Moore, Eider and Ramage, Daniel and Hampson, Seth and {Ag{\"u}era y Arcas}, Blaise},
+  title = {Communication-Efficient Learning of Deep Networks from Decentralized Data},
+  booktitle = {Proceedings of the 20th International Conference on Artificial Intelligence and Statistics},
+  series = {Proceedings of Machine Learning Research},
+  volume = {54},
+  pages = {1273--1282},
+  publisher = {PMLR},
+  year = {2017},
+  eprint = {1602.05629},
+  archivePrefix = {arXiv},
+  url = {https://proceedings.mlr.press/v54/mcmahan17a.html}
+}
+
+@article{Boyd2011ADMM,
+  author = {Boyd, Stephen and Parikh, Neal and Chu, Eric and Peleato, Borja and Eckstein, Jonathan},
+  title = {Distributed Optimization and Statistical Learning via the Alternating Direction Method of Multipliers},
+  journal = {Foundations and Trends in Machine Learning},
+  volume = {3},
+  number = {1},
+  pages = {1--122},
+  year = {2011},
+  doi = {10.1561/2200000016}
+}
+
+@article{Khuong2016Stigmergy,
+  author = {Khuong, Ana{\"i}s and Gautrais, Jacques and Perna, Andrea and Sbai, Chaker and Combe, Maud and Kuntz, Pascale and Jost, Christian and Theraulaz, Guy},
+  title = {Stigmergic construction and topochemical information shape ant nest architecture},
+  journal = {Proceedings of the National Academy of Sciences},
+  volume = {113},
+  pages = {1303--1308},
+  year = {2016},
+  doi = {10.1073/pnas.1509829113}
+}

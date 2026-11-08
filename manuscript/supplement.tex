@@ -1,0 +1,220 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.70in]{geometry}
+\usepackage{amsmath,booktabs,graphicx,longtable}
+\usepackage[labelsep=period]{caption}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage{orcidlink}
+\setlength{\LTpre}{7pt}
+\setlength{\LTpost}{7pt}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+
+\title{Supplemental Material for\\
+Stigmergic quantum state tomography}
+% Provisional byline. Match the main manuscript once the team confirms the order.
+\author{Rathindra Nath Das\,\orcidlink{0000-0002-4766-7705}}
+\date{Review copy}
+
+\begin{document}
+\maketitle
+
+\section{Fit and relay pseudocode}
+
+Code, result tables and figure scripts are available at \url{https://github.com/Rathin-D/stigmergic-quantum-state-tomography} (release v1.0-submission).
+
+\paragraph{Central fit.}
+\begin{enumerate}
+  \item Form counts in each training window and Pauli basis. In exact-data runs, multiply the probabilities by a common weight.
+  \item Construct the starting chain from those counts and prepare the run's fit cap and model type. The cyclic fitter uses a ring representation and includes wraparound windows in its objective.
+  \item Minimize the mean negative log probability over the whole training table. Save the fitted state and evaluate the target or test data separately.
+\end{enumerate}
+
+\paragraph{Parallel open-chain relay.}
+\begin{enumerate}
+  \item Begin with the same training data and starting chain as the corresponding central fit.
+  \item Partition the chain into overlapping stretches. For each phase, first read the current assembled chain and contract its left and right environments.
+  \item In parallel for the active stretches, give each learner its current core tensors, fixed neighboring tensors, contracted boundary matrices and training counts for windows that touch its core. Fit only the core.
+  \item Write the fitted cores back to the shared chain. Refresh the environment before processing the other parity.
+  \item Evaluate the training loss after the two phases. Apply the recorded pass and stopping limits. Freeze the output for scoring.
+\end{enumerate}
+
+The ring relay refreshes the contracted complement of each cyclic stretch and reverses the sweep direction after each pass.
+The sequential open relay in the pure benchmark updates one stretch at a time.
+Paired fit comparisons use the same input data and starting chain, including the recorded seeds.
+
+\paragraph{Sampling and compute.}
+Independent-window simulations draw counts separately for each window and basis.
+Periodic whole-register simulations use each readout to populate all compatible windows.
+The whole-register run records specify this sampling despite the inherited independent-window table headers.
+The parallel scaling runs use stretches of width $12$ and overlap $2$.
+The IBM acquisition uses $32{,}768$ random register bases and eight shots per basis.
+The ring fits use four-site training windows, a bond cap of $4$ and partner sizes $1$ and $2$.
+The validation rule chooses the smallest partner size within two paired standard errors of the lowest mean five-site validation loss.
+The final test uses separate shots from the same bases.
+
+The primary Mac scaling archive used 14 logical cores, and the whole-register study used a different Mac with 8 logical cores. The earlier Brev archive used a GCP machine with 128 vCPUs. Fit times exclude target construction. The relay ratios in those tables use the one-worker relay as the denominator.
+
+The frozen benchmark uses exact two-site data, fit bond cap $16$ and the same saved target, data and starting state for both methods on each gapped chain. It compares fit wall times measured before scoring. The preset tolerance is $10^{-3}$ in per-qubit fidelity. All successful relay runs attain at least the central fidelity for the same target. It schedules two repeats per pinned setting and one unpinned central run per chain. The eight-core XXZ relay has one successful repeat after the other job failed during process-pool cleanup.
+
+\section{Identifiability and sampling theory}
+
+\paragraph{Exact ambiguity from the two end windows.}
+The three-site data consist of expectation values of Pauli strings of span at most three.
+The first window contributes $4^3-1$ nonidentity strings and each of the remaining $N-3$ windows adds $3\cdot 4^2$ strings with a nonidentity factor at its rightmost site.
+The independent ambient data coordinates therefore number at most $M=48N-81$.
+
+For a pure open chain with maximal bond $5$, the two end-window density matrices have rank at most $5$ on an eight-dimensional space.
+On the generic rank-$5$ stratum a rank restriction imposes $(8-5)^2=9$ real tangent constraints at each end.
+To see this, write the marginal as $\rho=XX^\dagger$ with $X$ of size $8\times5$.
+For $Q$ the projector onto the kernel of $\rho$, its tangent variation satisfies $Q\,\delta\rho\,Q=0$.
+The traceless marginal can vary in all $63$ directions in the ambient data before the rank constraint. At $N\geq6$ the two disjoint end windows use disjoint subsets of the ambient Pauli coordinates, so their nine restrictions apply independently.
+The differential rank of the observation map is at most $M-18=48N-99$.
+
+The maximal Schmidt ranks on cut $i$ are $b_i=\min(5,2^i,2^{N-i})$, with $b_0=b_N=1$.
+Subtracting virtual basis changes, normalization and phase gives the real dimension
+\begin{equation}
+ P=4\sum_{i=1}^{N} b_{i-1}b_i-2\sum_{i=1}^{N-1}b_i^2-2
+  =50N-192
+\end{equation}
+for $N\geq6$.
+The analytic observation map has locally constant rank at generic points where its differential attains its maximum rank.
+The constant-rank theorem therefore gives a nearby family of distinct physical states with identical three-site probabilities and real dimension at least $P-(48N-99)=2N-93$, which is positive for $N\geq47$.
+
+\paragraph{Second-order response at an enlarged fit bond.}
+For $N\geq8$ and a truth ket $\lvert\psi\rangle$ of bond $5$, choose $\lvert v\rangle$ as a product across three blocks.
+The first and last blocks each contain three sites, with their kets orthogonal to the corresponding reduced-state supports of $\lvert\psi\rangle$. The middle ket is a product over sites.
+Each three-site measurement traces out at least one complete end block, making its interference term between $\lvert\psi\rangle$ and $\lvert v\rangle$ vanish.
+The path $(\lvert\psi\rangle+t\lvert v\rangle)/\sqrt{1+t^2}$ increases the required bond by at most two.
+Its fidelity loss is $t^2/(1+t^2)$ and each measured probability changes by $O(t^2)$.
+For strictly positive true probabilities $p$, normalization cancels the linear term in the expansion of $D_{\rm KL}(p\|p+\delta p)$ and the leading term is $\tfrac12\sum_o\delta p(o)^2/p(o)$ for each basis.
+Thus the excess expected loss is $O(t^4)$ on this path.
+The calculation establishes one type of flat direction available to the fit and leaves the path taken by the optimizer undetermined.
+A tighter restart on the same data improves the saved fit and reduces its training excess, as reported in the additional diagnostics table.
+
+\paragraph{Conditional shot rates.}
+Let $S$ be the repetitions per basis. In a regular local model, a probability perturbation of order $S^{-1/2}$ leads to a fitted state-coordinate perturbation of the same order if the information matrix has a positive minimum eigenvalue and the usual moment bounds hold.
+Pure-state infidelity is quadratic in that coordinate, giving an inverse-shot contribution.
+For an extra direction $t$ invisible to first order, suppose the probability change at second order has a nonzero component outside the regular linear response and the projected noise is nondegenerate.
+The likelihood then fits $t^2$ on the scale $S^{-1/2}$, giving an inverse-square-root contribution to infidelity.
+Both statements are local. Representation error and finite optimization can also affect finite-range slopes.
+
+\paragraph{Noisy two-site data.}
+The two-site study varies initialization, convergence tolerance and objective at fixed exact training probabilities.
+The \texttt{data} start is constructed from the counts, \texttt{plus} uses a product state and \texttt{rand0} and \texttt{rand1} use random starts.
+The \texttt{rdm} variants fit local reduced density matrices, and \texttt{tight} denotes stricter stopping tolerances.
+Selection by three-site prediction error uses additional measurements.
+
+The averaging rule assigns equal weight to the density operators of all saved fits for each case. Window probabilities are linear in the density operator, so the averaged probabilities equal the mean of the fitted probabilities. The simulated truth is used to score the average after selection. The tables separately report an average restricted to non-data starts.
+
+\section{Communication controls}
+
+The original-gauge controls use critical Ising chains with two-site windows. At $N=22$ the full-information exact-data relay reaches mean whole-state fidelity $0.9847$.
+The rank-$3$, eight-bit boundary variant stays within $0.005$ of that result for every paired seed while using $8{,}400$ modeled boundary bits out of $7{,}848{,}400$ total bits. Shared tensor traffic for the halo context and fitted core updates accounts for most of the modeled total. The ablation tests the size of the contracted boundary summaries within that total.
+The exact cut-count controls at different chain and stretch lengths show that one coefficient for discarded boundary weight does not account for all the refit losses.
+For a fixed normalized positive boundary matrix, truncation and renormalization give trace-distance error equal to the discarded weight. The refit changes the tensors and can amplify the fixed-boundary error.
+
+\section{Additional figures}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=7in]{figures/fig5.pdf}
+  \caption{Pure benchmark and critical-chain relay checkpoints.
+    (a) Whole-state infidelity for simulated critical Ising targets with exact two-site data and target and fit cap $16$. The central and sequential relay fits use the same symmetry-free start. Published Guo--Yang Fig.~1(d) values are best along the optimization runs, selected using the true state, with read-off uncertainty of about $0.002$. The paired points score final fits, so checkpoint selection favors the published values. Crosses give the in-house Grad-LPDO runs.
+    (b) Training loss at the five saved pass numbers for the simulated $N=256$ critical XXZ relay with $\Delta=0.5$ and early stopping disabled.}
+\end{figure}
+
+At $N=22$ the paired central and sequential relay fits attain whole-state fidelities $0.9849$ and $0.9853$ on the pure critical Ising benchmark, against approximately $0.952$ from Guo and Yang's Fig.~1(d).
+The central and sequential relay use different amounts of fitting work.
+The plotted XXZ checkpoints show the loss increase from pass $3$ to pass $40$ at fixed training data.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=3.4in]{figures/fig6.pdf}
+  \caption{Five-site final-test loss for partner size $2$ minus that for partner size $1$ on IBM ring data. Differences use the rounded aggregate scores for all $15$ central cases and the sequential relay cases at $N\geq32$.}
+\end{figure}
+
+\section{Additional result tables}
+
+The tables retain the saved numerical precision. A printed zero in a whole-state fidelity column can represent a value below the displayed precision. An empty score is shown as a dash.
+BF denotes bit flip, AD amplitude damping, PD phase damping and DP depolarizing noise.
+The earlier $N=20$ amplitude-damping two-site fit failed during initialization. The later start study supplied four saved fits for that case.
+The recorded fit times compare the archived configurations and their attained fidelities.
+
+{\footnotesize
+\begin{longtable}{@{}p{0.25\linewidth}p{0.69\linewidth}@{}}
+\caption{Additional diagnostics and plotting details.}\\
+\toprule
+Case & Saved values and plotting conventions \\
+\midrule
+\endfirsthead
+\toprule
+Case & Saved values and plotting conventions \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Fig.~2 recovery sweep & The maps average three targets per cell at fit cap $16$. All $135$ fits have excess training loss below $10^{-7}$ nats. The three-site bond-$5$ row has mean $F=0.1534$ at $N=48$ and $0.0570$ at $N=64$. \\
+Fig.~2 numerical floor & The exact strip groups nine positive held-out divergences from $2.39\times10^{-19}$ to $5.57\times10^{-15}$ nats. One value of $-1.6\times10^{-18}$ nats is omitted from the log plot as numerical roundoff. \\
+Tighter restart & For the three-site bond-$5$ target at $N=24$ and seed $0$, $F$ increases from $0.33336$ to $0.33970$ and training excess drops from $1.57\times10^{-8}$ to $5.33\times10^{-11}$ nats in a tighter continuation. \\
+Finite-shot Ising & For independent-window shots the fitted slopes are approximately $-0.55$ to $-0.60$. At $N=1{,}024$ the whole-register design uses $1{,}023$ times fewer preparations at the same count per window and basis. \\
+IBM mixed fits & Across the aggregate table the correlator RMS spans $0.0113$--$0.0129$. At $N=64$ and $g=0.9$ both fits give $0.0117$, compared with a split-shot estimate of $0.0109$. \\
+Integrable quench & The $F=0.9$ crossing is bracketed by times $0.75$--$1$, $1.25$--$1.5$ and $1.5$--$2$ for windows of length $2$, $3$ and $4$, respectively. Failed fits have training excess at most $3\times10^{-6}$ nats and held-out KL of order $10^{-4}$--$10^{-2}$ nats. The log plot omits one KL value of $-1.5\times10^{-18}$ nats due to roundoff. \\
+Quench fields and entropy & The integrable evolution uses $(g,h_z)=(1,0)$ and the nonintegrable evolution uses $(1.05,0.5)$. At $t=2$ the middle-cut entropies for $N=32$ are $1.498$ and $1.902$ bits, respectively. \\
+Critical XXZ checkpoints & With early stopping disabled at $N=256$, the saved training losses are $1.32969$, $1.32509$, $1.32496$, $1.32535$ and $1.32544$ nats at passes $1$, $2$, $3$, $9$ and $40$, respectively. \\
+\end{longtable}
+
+\clearpage
+\input{supplement_tables}
+}
+
+\clearpage
+\section{Boundary refresh controls}
+
+We compared four versions of a sequential relay on simulated transverse-field Ising chains with bond-four fits to three-site measurements. Within each seed and shot budget, all versions used the same counts, the same learned starting state, overlapping stretches of width 20 with overlap 4, and four alternating sweeps with the same cap of 375 iterations per turn. The actual numbers of gradient evaluations could differ. The 50-qubit runs reuse ten seeds across three budgets and the 100-qubit runs reuse five across three budgets. Each group uses a fixed target at its chain length.
+
+The refreshed and stale arms both read the current core and halo tensors and write their updates into the shared chain. The stale arm keeps the boundary matrices that each learner first receives. The identity control instead substitutes normalized identity matrices for the boundaries. The isolated arm fits private cores and assembles them at the end by splitting the overlaps at their midpoints. The isolated comparison includes a change in how the cores are assembled, and differences between their tensor gauges can affect the assembled state.
+
+\begin{table}[htbp]
+\centering
+\caption{Paired whole-state fidelity differences for refreshed boundaries minus each control, in percentage points. The win count gives the pairs where the refreshed fit has higher fidelity.}
+\begin{tabular}{rlrrrr}
+\toprule
+$N$ & Control & Wins/pairs & Mean & Median & Range \\
+\midrule
+50 & Stale & 29/30 & 0.77 & 0.61 & -0.37 to 1.93 \\
+50 & Identity & 30/30 & 6.50 & 5.13 & 1.01 to 27.60 \\
+50 & Isolated & 29/30 & 1.03 & 0.96 & -0.30 to 2.43 \\
+100 & Stale & 15/15 & 1.20 & 1.10 & 0.46 to 1.95 \\
+100 & Identity & 15/15 & 20.00 & 13.60 & 11.07 to 72.89 \\
+100 & Isolated & 15/15 & 1.79 & 1.76 & 1.25 to 2.93 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The raw rows and sequential relay code are included in the \href{https://github.com/Rathin-D/stigmergic-quantum-state-tomography}{code and results release}.
+The local-shot budgets were 0.64, 1.6 and 6.4 million for 50 qubits, and 12.8, 51.2 and 204.8 million for 100 qubits. These controls used a different relay and data regime from the parallel scaling benchmark.
+
+A separate simulated test fitted two 24-qubit chains with four-site windows after a common global warmup. Fixed buffer tensors separated the trainable cores in every arm. The frozen arm held the boundaries at their warmup values, while the refreshed arm recomputed them at each turn. The central fit used the same mask of free coordinates. Validation selected between the warm start and each final fit, and held-out shots were reserved for scoring. The gapped case retained the warm start in all arms. In the critical case both regional fits improved on the warm start, with slightly higher fidelity and lower test loss for the frozen arm. Each case used one dataset.
+
+\begin{table}[htbp]
+\centering
+\caption{Validation-selected endpoints in the fixed-buffer test. Test loss is the negative log likelihood in nats per full-register outcome.}
+\begin{tabular}{lllrr}
+\toprule
+Chain & Fit & Selected & Fidelity & Test loss \\
+\midrule
+Gapped & Refreshed & Warmup & 0.994235 & 12.720074 \\
+Gapped & Frozen & Warmup & 0.994235 & 12.720074 \\
+Gapped & Central with mask & Warmup & 0.994235 & 12.720074 \\
+Critical & Refreshed & Final & 0.976770 & 13.101726 \\
+Critical & Frozen & Final & 0.977120 & 13.101140 \\
+Critical & Central with mask & Final & 0.975749 & 13.103394 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The fixed-buffer protocol, raw endpoints and timing caps are included in the \href{https://github.com/Rathin-D/stigmergic-quantum-state-tomography}{code and results release}.
+
+\end{document}

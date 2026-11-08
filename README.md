@@ -10,6 +10,7 @@ repository contains everything needed to check the numbers in the paper and to r
 
 | Folder | Contents |
 |---|---|
+| `manuscript/` | The manuscript and Supplemental Material: LaTeX sources, bibliography, figure PDFs and the compiled PDFs (`manuscript/compiled/`) |
 | `core/` | The `quantum_swarms` package: window-likelihood fitting, MPS start construction, whole-register readout simulation |
 | `benchmark/guo_yang/` | All experiment scripts (central fit, relay, scaling, noisy-state benchmark, IBM ring fits, quench, timing) |
 | `benchmark/guo_yang/results/` | The result tables cited in the paper. Each folder has a `FINDINGS.md` (setup, exact command, numbers, failures) and the raw summary tables |

@@ -1,0 +1,217 @@
+\documentclass[aps,prx,reprint,preprintnumbers,longbibliography,superscriptaddress,raggedbottom]{revtex4-2}
+\usepackage{amsmath,graphicx}
+\usepackage{newtxtext,newtxmath}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage{orcidlink}
+\raggedbottom
+
+\begin{document}
+\title{Stigmergic quantum state tomography}
+% Provisional byline. Add the remaining authors once the team confirms the order.
+\author{Rathindra Nath Das\,\texorpdfstring{\orcidlink{0000-0002-4766-7705}}{}}
+\affiliation{MIT Center for Theoretical Physics, a Leinweber Institute, Massachusetts Institute of Technology, Cambridge, MA 02139, USA}
+\affiliation{Institute for Theoretical Physics and Astrophysics and W\"urzburg-Dresden Cluster of Excellence ctd.qmat, Julius-Maximilians-Universit\"at W\"urzburg, Am Hubland, 97074 W\"urzburg, Germany}
+\affiliation{Department of Particle Physics and Astrophysics, Weizmann Institute of Science, Rehovot 7610001, Israel}
+\begin{abstract}
+Learning the state of a large quantum device from measurements on a few neighbouring qubits at a time is a central task in quantum characterization. We introduce stigmergic quantum state tomography, in which many learners each fit only the data from their own region of a chain. The learners never exchange messages. Each updates its own part of one shared matrix product state and responds to the changes the others have made, instead of all the data being fitted at once or separate regional states being reconciled afterwards. On gapped spin chains of up to 1,024 qubits this reaches the accuracy of a single global fit, and in exact-data timing tests on 64 processor cores it runs 5 to 13 times faster. In finite-shot simulations the accuracy per qubit hardly changes with system size. On Guo and Yang’s 22-qubit benchmark the fidelity rises from 95.2\% to 98.5\%, cutting the error by a factor of three, and with four-qubit windows our fits are more accurate for three of four noise channels. On IBM hardware data from 16 to 80 qubits, the fitted states predict unmeasured correlations with errors close to the statistical noise of the measurements. We prove that measurements on three neighbouring qubits cannot determine generic bond-5 states on chains of 47 or more qubits, and show that predictions for larger windows expose poor reconstructions even when the training fit is nearly perfect. Finally, with four-qubit windows the more entangled state after a nonintegrable quench is reconstructed far better than the state after an~integrable~one.
+
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Classical shadows show how much one can learn from a collection of randomized readouts~\cite{Huang2020Shadows}. The same records can estimate many observables, even when several global states are consistent with the data. In tomography, we ask for a single physical state that accounts for the measurements and can be used to predict others. A general density matrix on $N$ qubits has $4^N-1$ real parameters. To learn a large state, we need a model that uses fewer parameters and data that can distinguish the states in that model.
+
+Neural networks offer one way to restrict the fit~\cite{torlai2018neural}. For a chain, a matrix product state puts one tensor on each qubit, so the number of parameters grows linearly with length at fixed bond dimension. Fits to a single tensor network have used measurement likelihoods, discrepancies between local density matrices and overlaps estimated from shadows~\cite{baumgratz2013maximum,guo2024quantum,votto2026learning}. Alternating tensor-train updates can also minimize a global objective~\cite{Sofi2026}. The fit can converge even when the measurements leave several states possible. With a unique state, reconstruction can still be sensitive to small errors in the measured probabilities~\cite{Chen2013UDA,Fanizza2023Learning}.
+
+Tomography from local measurements has recovered structured states from small reduced density matrices~\cite{cramer2010efficient,baumgratz2013scalable,lidiak2022quantum}. Trapped-ion experiments have used it to follow states during their evolution~\cite{lanyon2017efficient,kurmapu2023reconstructing}, and a single register readout can supply data for several overlapping windows~\cite{Cotler2020Overlapping}. There are cases where these windows fix the entire state. For example, they may cover the terms of a parent Hamiltonian with a unique ground state~\cite{PerezGarcia2007MPS,Cirac2021RMP}. The spatial arrangement of the windows also offers a way to split the fit, since each learner can work with measurements from its own region.
+
+In federated averaging, clients fit full copies of a model using their own data. Global-variable consensus ADMM likewise coordinates full model copies~\cite{McMahan2017FedAvg,Boyd2011ADMM}. An approach to regional quantum tomography fits separate density operators and makes their reductions agree on the overlaps~\cite{Taherpour2026Distributed}. Other distributed tomography protocols address measurements across separate quantum processors~\cite{mattigvasquez2026rigorous}. Here, classical learners update disjoint stretches of one global model in each phase.
+
+Stigmergy means coordination only through a shared medium. Ants build nests without a blueprint by responding to the structure that nearby workers have already built~\cite{Khuong2016Stigmergy}. The shared chain plays that role here. When a learner writes back its fitted tensors, it changes what its neighbours read when they fit their own stretches.
+
+The update step is a data-local likelihood version of real-space parallel density-matrix renormalization group (DMRG), which divides the minimization of a Hamiltonian's energy across regions~\cite{Stoudenmire2013Parallel}. We compare with a central fit to the same data to test how restricting access affects accuracy.
+
+On hardware, we ask how well the fitted states predict measurements withheld from both fitting and model selection. We use published \texttt{ibm\_fez} readouts from periodic cluster-Ising circuits at $16$, $32$, $48$, $64$ and $80$ qubits and three couplings~\cite{Fischer2025QSEShadows,Fischer2026Zenodo}. Across all $15$ conditions, the central fits predict connected Pauli two-point correlations with root-mean-square errors of $0.0113$--$0.0129$. The errors vary little with ring size, and the sequential relay gives comparable predictions in every paired case. Five-site predictions on a separate validation split favour the mixed-state model throughout the scan. The mixed fits also yield more consistent five-site reduced states across starting seeds than the pure fits.
+
+Simulations with known targets let us track accuracy as the data budget and computing resources change. In finite-shot Ising tests the relay tracks central accuracy across shot budgets, with both fits reaching per-qubit fidelity near $0.9997$ at $1{,}024$ qubits at the highest budget. At matched shots per window and basis, periodic whole-register readout reuses outcomes across overlapping windows with comparable fidelity and fewer state preparations. The exact-data benchmarks separate fitting time from the cost of acquiring measurements. The critical-chain tests show where the relay can stall below the central fit.
+
+Stigmergic tomography divides reconstruction into regional likelihood fits to one shared state. Each learner sees only its region's measurements and coordinates with the others only through that state. Central tensor-network fits optimize all data jointly, while regional consensus methods reconcile separate density operators. We prove that three-site measurements cannot uniquely determine generic open-boundary bond-$5$ matrix product states on $47$ or more qubits. Predictions on larger, held-out windows can reveal reconstruction errors that a small training loss misses. With exact data on one $64$-core node, the relay fits $1{,}024$-qubit gapped Ising and XXZ chains $5$--$13$ times faster than the fastest tested whole-chain fit at equal or better per-qubit fidelity. In finite-shot Ising simulations, per-qubit fidelity varies little from $64$ to $1{,}024$ qubits. On Guo and Yang's $22$-qubit benchmark, the fidelity rises from 95.2\% to 98.5\%, cutting the error by a factor of three~\cite{guo2024quantum}. With four-site windows, central fits improve three of four noisy cases at matched partner size. On IBM hardware data from $16$ to $80$ qubits, the fitted states predict held-out correlations with errors comparable to the split-shot statistical uncertainty. In simulated Ising-chain quenches, changing the window size can reverse the fidelity ranking of two states with different bipartite entanglement. This motivates testing how the spatial distribution and many-body structure of correlations affect recovery.
+
+\section{The protocol}
+\begin{figure*}
+  \includegraphics[width=\textwidth]{figures/fig1.pdf}
+  \caption{\label{fig-concept}
+    Regional fitting and prediction in stigmergic tomography.
+    (a) Each learner receives counts from windows that touch its core.
+    (b) A learner minimizes its regional negative log likelihood using those counts, the core and fixed neighbouring tensors, and left and right boundary matrices. Even learners write their fitted cores into the shared matrix product state before odd learners receive refreshed tensors and boundaries.
+    (c) The schematic uses three-qubit training windows and four-qubit held-out windows. Two states can fit the same training data and predict different outcome probabilities on the larger window. We score held-out counts by negative log likelihood and exact probabilities by Kullback--Leibler divergence. Agreement on the larger windows can still leave several global states possible. Measuring them can require additional preparations, although compatible register readouts can supply both window sizes from the same preparations.}
+\end{figure*}
+
+The shared chain holds the current tensor at each qubit. A learner gets the measurement counts for windows that touch its core, so the same window may enter two neighbouring fits [Fig.~\ref{fig-concept}(a)]. It writes only its core. A neighbour can read those changes where its own stretch or fixed surroundings overlap the update. All coordination takes place through the shared state.
+
+For one parallel phase, the coordinator reads the current chain and contracts the tensors outside each learner's stretch into a left and a right boundary matrix~\cite{Stoudenmire2013Parallel,Secular2020ParallelTDVP}. These matrices carry information about the rest of the chain. The learner takes them together with its current core and the neighbouring tensors it needs to evaluate its windows. It holds those neighbouring tensors fixed during the fit. The even learners update disjoint cores first, and the odd learners fit after the even updates are written back and the boundaries refreshed [Fig.~\ref{fig-concept}(b)]. We call this sequence of regional fits the relay.
+
+The central fit starts from the same state and uses the same model and data. It fits every training window jointly, while a relay learner minimizes the loss over its own windows. For a window $w$ measured in Pauli basis $s$, the model assigns probability $p_{ws}(o)=\operatorname{tr}(\rho_w\Pi_{ws,o})$ to outcome $o$, with $\rho_w$ the fitted window state and $\Pi_{ws,o}$ the outcome projector. Given the counts $c_{ws}(o)$, we minimize the mean negative log likelihood
+\begin{equation}
+ \ell=-\frac{\sum_{w,s,o} c_{ws}(o)\log p_{ws}(o)}
+                 {\sum_{w,s,o} c_{ws}(o)} .
+ \label{eq:loss}
+\end{equation}
+For exact data, probabilities enter as counts with a common weight. A whole-register shot can contribute to several terms.
+
+Two candidate states may give the same probabilities on every training window and still disagree on a larger one [Fig.~\ref{fig-concept}(c)]. We therefore reserve windows one qubit longer for checking the predictions. We evaluate Eq.~\eqref{eq:loss} on their counts when we have shots. When we know their exact probabilities $q_{ws}(o)$, we take the mean Kullback--Leibler divergence from target to fit across the $M$ held-out window and basis pairs,
+\begin{equation}
+ D_{\mathrm{KL}}=\frac{1}{M}\sum_{w,s,o} q_{ws}(o)
+                \log\frac{q_{ws}(o)}{p_{ws}(o)} .
+ \label{eq:kl}
+\end{equation}
+Both scores use natural logarithms. In simulations we also subtract the target's loss on the same training data to obtain the excess training loss. If the central fit reaches a lower training loss, the relay has left room for optimization. If a fit already agrees closely with the training data and predicts larger windows poorly, the training measurements constrain those predictions only weakly at the tested precision.
+
+Where a pure reference state $|\psi_{\rm ref}\rangle$ is available, we compare the entire fitted state $\rho_{\rm fit}$ with it using the fidelity
+\begin{equation}
+ F = \langle\psi_{\rm ref}|\rho_{\rm fit}|\psi_{\rm ref}\rangle .
+ \label{eq:fidelity}
+\end{equation}
+The whole-state infidelity is $1-F$. When comparing different chain lengths we also give the per-qubit fidelity $F^{1/N}$ or its infidelity $1-F^{1/N}$.
+
+\section{Results}
+\noindent\textbf{When local data determine the state.}\enspace From four-site windows, the relay and the central fit recover the random pure states with mean whole-state fidelity above $0.997$. The shorter windows expose a different behaviour. A fit can reproduce the training probabilities closely and give poor predictions on the next larger window.
+
+\begin{figure*}
+  \includegraphics[width=\textwidth]{figures/fig2.pdf}
+  \caption{\label{fig-zone}
+    Recovery from exact Pauli-window probabilities of simulated pure states.
+    (a,b) Each cell averages whole-state fidelity [Eq.~\eqref{eq:fidelity}] over targets of the indicated length and bond.
+    (c) Each point represents a fit, colored by whole-state fidelity. Held-out error is the Kullback--Leibler divergence [Eq.~\eqref{eq:kl}] on windows one qubit larger than the training windows. The strip marked exact groups values at the numerical floor.}
+\end{figure*}
+
+\begin{figure*}
+  \includegraphics[width=\textwidth]{figures/fig3.pdf}
+  \caption{\label{fig-scaling}
+    Simulated scaling and noisy-state benchmarks.
+    (a) Per-qubit infidelity $1-F^{1/N}$ of central fits (lines) and relay fits (open markers) to a gapped Ising chain. The plots share the vertical scale. The left compares chain lengths and the right compares independent-window and whole-register sampling.
+    (b) Fit wall time for the relay and the central whole-chain fit on gapped Ising and XXZ chains [Eqs.~\eqref{eq:ising} and \eqref{eq:xxz}]. Curves show medians of successful pinned runs and open diamonds mark the unpinned central baselines.
+    (c) Normalized Hilbert--Schmidt infidelity of central likelihood fits and Guo and Yang's fits for noisy Heisenberg targets. The matched comparison uses partner size $\kappa=2$, with a separate depolarizing fit at $\kappa=4$. Published overlaps are maxima along the optimization trajectories and our points score final fits. Error bars show the read-off uncertainty~\cite{guo2024quantum}.}
+\end{figure*}
+
+\begin{figure*}
+  \includegraphics[width=\textwidth]{figures/fig4.pdf}
+  \caption{\label{fig-hardware}
+    IBM ring predictions, quench reconstruction and critical-chain timing.
+    (a) RMS errors of central mixed-state predictions for held-out connected Pauli two-point correlations. The bracket on the color scale marks the range of split-shot estimates of statistical uncertainty across the grid.
+    (b) Fitted overlap per qubit with the ideal ring state. Sequential relay fits are available at all but the smallest size.
+    (c) Whole-state fidelity and held-out KL error (log scale) for central fits after simulated integrable (solid) and nonintegrable (dashed, labeled ``Chaotic'') quenches. Colors mark window lengths, and bars bracket the integrable fidelity crossings. At $t=2$ the nonintegrable target has both higher middle-cut entropy and higher four-site reconstruction fidelity.
+    (d) Per-qubit fidelity versus fit time for the three endpoints on critical XXZ at $\Delta=0.5$ and $N=1{,}024$. Refinement time includes the relay fit.}
+\end{figure*}
+
+For three-site data, we can prove that this ambiguity is exact in a particular state family. Consider the manifold $\mathcal M$ of generic open pure matrix product states of bond $5$ on $N$ qubits, with maximal allowed Schmidt ranks and with normalization and phase removed. For $N\geq6$, let $\mathcal O$ give all the three-site marginals. Counting the independent constraints, including those at the ends of the chain, gives
+\begin{equation}
+ \dim\mathcal M=50N-192,\qquad
+ \operatorname{rank}(D\mathcal O)\leq 48N-99 .
+\end{equation}
+The observation map has locally constant rank at a generic point. By the constant-rank theorem there is a nearby family of distinct states with the same data and dimension at least $2N-93$. This lower bound is positive for $N\geq47$ (Supplemental Material~\cite{Supplemental}). The rightmost cells of the bond-$5$ row in Fig.~\ref{fig-zone}(a) fall in that regime. The entire map reports observed fidelities at the chosen fit cap and stopping tolerance. The bound leaves open where ambiguity first sets in at shorter lengths.
+
+A small training error can also come from weak sensitivity. In the enlarged fit model, a displacement $t$ in some directions changes the measured probabilities only at second order. For positive probabilities the excess expected loss then rises as $O(t^4)$. This leaves room for the held-out predictions to change appreciably while the training loss barely moves. In Fig.~\ref{fig-zone}(c), excess training loss stays below $10^{-7}$ nats even for fits with substantial held-out error. A restart with tighter tolerances also changes the observed fidelity (Supplemental Material~\cite{Supplemental}).
+
+The familiar block count asks whether the $2^L$ products of local tensors can span the $\chi^2$-dimensional space of virtual matrices~\cite{Cirac2021RMP,JiaCapel2024}. It gives a necessary condition for injectivity. When a parent Hamiltonian has a unique ground state, the marginals on its terms fix that state~\cite{Cirac2021RMP}. These statements concern different conditions from the numerical recovery in Fig.~\ref{fig-zone}. In the numerical tests, longer-window validation can select the target fit cap even when the whole-state fidelity remains low (Supplemental Material~\cite{Supplemental}).
+
+\noindent\textbf{Reconstruction at 1,024 qubits.}\enspace On the largest gapped Ising chain, both fits reach per-qubit fidelity of about $0.9997$ at the highest shot budget. At a fixed budget per window and basis, increasing the chain length changes per-qubit fidelity little across the tested sizes. Whole-state fidelity declines, which matters when the intended comparison is between the full states [Fig.~\ref{fig-scaling}(a) and Supplemental Material~\cite{Supplemental}].
+
+With exact window probabilities, the relay on the full node finishes fitting $5.0$ times faster for Ising and $12.7$ times faster for XXZ than the fastest tested central fit on that machine [Fig.~\ref{fig-scaling}(b)]. It also reaches slightly higher per-qubit fidelity on both chains from the same data and start. The central algorithm fits the whole chain jointly, while the relay fits one region per worker. The fastest central runs use the default thread settings without pinning. With pinning, adding cores beyond $16$--$32$ gives little further gain.
+
+On one core, fitting region by region already cuts the time by factors of $2.9$ on Ising and $5.6$ on XXZ. Each update solves a smaller fit with its surroundings held fixed. Using all cores then speeds up the relay's own runs by a further $13.8$ and $15.0$, respectively, relative to the single-core runs [Fig.~\ref{fig-scaling}(b) and Supplemental Material~\cite{Supplemental}].
+
+The finite-shot fits stay within about $2\times10^{-4}$ of each other in per-qubit fidelity. For independent windows, the central per-qubit infidelity falls approximately as $S^{-0.6}$ over the shot counts $S$ tested. The supplement derives an inverse-shot contribution in regular identifiable directions and an inverse-square-root contribution in directions visible only at second order~\cite{Supplemental}.
+
+A window budget also has a different meaning when several windows come from one readout. At $N=1{,}024$, the periodic whole-register design needs $1{,}023$ times fewer physical preparations than independent two-site readouts at matched shots per window and basis. The overlapping windows reuse correlated outcomes from those preparations. In these runs register readout gives central fits with comparable or lower per-qubit infidelity [Fig.~\ref{fig-scaling}(a)].
+
+Refreshing the boundary matrices in paired sequential Ising simulations raises mean whole-state fidelity by $0.8$--$1.2$ percentage points compared with keeping each learner's initial matrices. Both variants read and write the shared tensors. In a separate test with fixed buffers and a common global warm start, both variants retain the warm start on the gapped chain. On the critical chain, frozen boundaries give slightly higher fidelity and lower held-out loss (Supplemental Material~\cite{Supplemental}).
+
+\noindent\textbf{Comparison with locally purified tomography.}\enspace For a pure Ising target at $N=22$, the symmetry-free relay and central fits end at whole-state fidelities $0.9853$ and $0.9849$. Both likelihood fits improve on Guo and Yang's value of about $0.952$ from Fig.~1(d), read off with uncertainty $\pm0.002$~\cite{guo2024quantum}. Their values come from the best checkpoint along each trajectory, selected with the true state. Ours are final values, so checkpoint selection favours the published benchmark (Supplemental Fig.~S1a).
+
+The central likelihood fit improves on Guo and Yang's overlaps for bit flip, amplitude damping and phase damping on the $20$-qubit noisy Heisenberg targets with four-site windows [Fig.~\ref{fig-scaling}(c)]~\cite{guo2024quantum}. For depolarizing noise the normalized Hilbert--Schmidt overlaps [Eq.~\eqref{eq:hs}] are comparable at matched partner size within the read-off uncertainty. The depolarizing result improves when we use partner size $4$, the true number of noise operators. At the smaller chain length, Guo and Yang retain the higher overlap at matched partner size (Supplemental Material~\cite{Supplemental}).
+
+The comparison changes when we shorten the measurement window. Fits to the same two-site data can give different noisy states. Averaging the saved fits gives depolarizing overlap $0.940$, compared with about $0.956$ for Guo and Yang. The full two-site comparison is in the Supplemental Material~\cite{Supplemental}.
+
+\noindent\textbf{Held-out predictions on IBM data.}\enspace Across all $15$ size and coupling conditions, the central mixed-state fits predict independently measured connected Pauli two-point correlations with RMS errors of $0.0113$--$0.0129$ [Fig.~\ref{fig-hardware}(a)]. The error varies little from $16$ to $80$ qubits at each coupling. The data are random-Pauli readouts from periodic cluster-Ising circuits on \texttt{ibm\_fez}~\cite{Fischer2025QSEShadows,Fischer2026Zenodo}.
+
+The prediction errors are close to the statistical uncertainty estimated by splitting the final test shots within each basis. The resulting shot-noise estimates span $0.0109$--$0.0118$ across the grid. For example, at $N=64$ and $g=0.9$, both fits give an RMS error of $0.0117$ against a split-shot estimate of $0.0109$. The global device state is unknown, so this comparison tests the predictions for the scored observables.
+
+We fit four-site windows and use separate five-site validation shots to choose between the pure and mixed ansatzes. The validation selects the mixed ansatz throughout the scan. Across starts, mixed fits give more consistent five-site reduced states, and they agree better with local states estimated from the final test shots (Supplemental Material~\cite{Supplemental}). At every size with paired runs, the sequential relay and central fit give comparable correlator errors. The relay is slower in most of these mixed-state ring fits.
+
+The fitted overlap per qubit with the ideal ring state falls from the smallest to the largest ring at each coupling [Fig.~\ref{fig-hardware}(b)]. It compares the fitted model with a known ideal reference. Preparation errors and the model's extrapolation from local data can both affect it. In a simulated control with uniform sitewise depolarization, the corresponding overlap stays nearly constant.
+
+\noindent\textbf{Dynamical reconstructability after integrable and nonintegrable quenches.}\enspace Wider measurement windows delay the sharp loss of whole-state fidelity in central likelihood fits to exact quench data [Fig.~\ref{fig-hardware}(c)]. For the integrable evolution, the first crossing below $F=0.9$ occurs at about $t_\ast=0.9$, $1.4$ and $1.75$ for $L=2$, $3$ and $4$, respectively, in inverse coupling units. These estimates are bracketed by saved time points. The nonintegrable evolution gives different fidelity curves and crossings.
+
+At $N=32$ and $t=2$, the four-site fits give whole-state fidelities of $0.0028$ for the integrable quench and $0.8652$ for the nonintegrable quench. The middle-cut entropies of the target states are $1.498$ and $1.902$ bits, respectively [Eq.~\eqref{eq:entropy}]. In this comparison, the more entangled state is reconstructed with much higher fidelity.
+
+The four-site contrast at $t=2$ persists at $N=64$, where the integrable and nonintegrable fidelities are approximately zero and $0.767$, respectively. At the same time in the $32$-qubit chain, the integrable fit ranks higher with two- and three-site windows. It also leads at $t=0.75$ with two-site windows, with $F=0.9774$ versus $0.5900$.
+
+After the drop in whole-state fidelity, the training loss can remain close to the target state's loss while the KL error rises on held-out windows one site longer. Raising the fit bond cap gives the same breakdown, even though the target states at the crossover already fit within the smaller cap. The held-out error thus detects poor predictions even when the fit reproduces the training data to numerical precision (Supplemental Material~\cite{Supplemental}).
+
+\section{Discussion and outlook}
+\label{sec-limits}
+Each regional fit uses the surroundings as they were at the start of its phase. Once all the updated cores are in place, the surroundings have changed. The assembled training loss can therefore rise even when the individual updates improve their own objectives. In the critical XXZ run with early stopping disabled, the training loss rises again while the fidelity improves (Supplemental Material~\cite{Supplemental}). On the larger critical chain, the relay ends at per-qubit fidelity $0.990$. The central fit reaches $0.996$ and a lower training loss on the same data.
+
+Which fit gets there first depends on the accuracy we ask it to reach. The central run takes about $7$--$8$ times as long to reach the relay's per-qubit fidelity and $2$--$3$ times as long to reach its training loss. The comparison uses scored checkpoints from one session (Supplemental Material~\cite{Supplemental}). Starting a central refinement from the relay raises its per-qubit fidelity to $0.994$ [Fig.~\ref{fig-hardware}(d)]. The relay can thus provide an earlier starting point for a global refinement, even on a chain where the final central fit is more accurate.
+
+Middle-cut entropy grows in both quenches, yet the better reconstruction depends on the window size. The spatial distribution and operator content of these correlations may affect what a window can resolve. The integrable crossovers occur on a timescale of order $L/2$ for the three widths tested, suggesting a possible connection to the propagation of correlations. The two Hamiltonians differ in their fields as well as in their integrability, so the comparison cannot isolate the role of chaos. Conditioning and incomplete optimization may contribute to the observed failures. Whether the quenched states are uniquely determined by their local data, or whether a general relation connects integrability, entanglement and reconstructability, remains open.
+
+More optimization can help when the central fit has found a lower training loss. When distinct states give exactly the same data, as in the bond-$5$ example, resolving the ambiguity with more data requires measurements that distinguish them. Errors on the held-out windows could guide a decision about which regions to measure more broadly.
+
+With finite-shot data on gapped Ising chains, learners with regional data match central per-qubit accuracy up to $1{,}024$ qubits. The exact-data gapped benchmarks show that smaller fits can reduce fitting time even on one core, with further gains when the regional updates run concurrently. On IBM rings the mixed-state models predict held-out two-point correlations near the statistical precision of the measurements across the size and coupling scan, with similar errors from the sequential relay where tested.
+
+\section*{Methods}
+We measure each $L$-qubit window in tensor products of the Pauli bases, giving $3^L$ settings. The simulated data are either exact outcome probabilities or counts from repeated preparations. In independent-window sampling each shot goes to one window. In periodic whole-register sampling the same outcomes can enter several compatible windows. For the IBM rings we also fit windows that wrap around the chain. Within each basis we keep separate training, validation and final test shots~\cite{Fischer2025QSEShadows,Fischer2026Zenodo}.
+
+To choose the cyclic order, we compare the fixed layout rule with an order inferred from the training half of the $g=-0.9$ reference measurements. At every ring size, the training data alone select the permutation used in the archived fits.
+
+A matrix product state joins neighbouring tensors by virtual indices. The bond cap bounds the dimension of those indices~\cite{Cirac2021RMP}. They end at the boundaries of an open chain and contract cyclically on a ring. To represent a mixed state we add a partner of dimension $\kappa$ at each site and trace out the partners. Setting $\kappa=1$ gives the pure model~\cite{guo2024quantum}.
+
+In the Ising simulations, neighbouring sites couple through $Z$ and the transverse field $g$ acts along $X$. We use Pauli operators $X_i,Y_i,Z_i$ at site $i$ and measure energy in units of the coupling magnitude. The open-chain Hamiltonian is
+\begin{equation}
+ H_{\rm I}=-\sum_{i=1}^{N-1}Z_i Z_{i+1}+g\sum_{i=1}^{N}X_i .
+ \label{eq:ising}
+\end{equation}
+We use the ground state at $g=1.5$ for the gapped scaling tests. For a quench we start from $|0\rangle^{\otimes N}$ and evolve under $H_{\rm I}+h_z\sum_i Z_i$. The supplement gives the transverse and longitudinal fields for each evolution.
+
+The open XXZ chain has equal couplings along $X$ and $Y$. The anisotropy $\Delta$ sets the $Z$ coupling relative to them,
+\begin{equation}
+ H_{\rm XXZ}=\sum_{i=1}^{N-1}
+ (X_iX_{i+1}+Y_iY_{i+1}+\Delta Z_iZ_{i+1}) .
+ \label{eq:xxz}
+\end{equation}
+The ground-state timing and critical-chain tests use $\Delta=1.5$ and $\Delta=0.5$, respectively.
+
+We measure the entanglement of a pure quench target $|\psi\rangle$ across its middle bond using the entropy of the reduced state on the left half $A$,
+\begin{equation}
+ S_A=-\operatorname{tr}(\rho_A\log_2\rho_A),\quad
+ \rho_A=\operatorname{tr}_{\bar A}(|\psi\rangle\langle\psi|) .
+ \label{eq:entropy}
+\end{equation}
+The entropy is in bits. The eigenvalues entering it are the squared Schmidt coefficients across the cut.
+
+We use L-BFGS-B for both the central and regional likelihood fits. The pure benchmark also includes an open-chain relay that updates stretches sequentially, and the IBM relay updates the ring sequentially. The supplemental tables give the fit caps, acquisition budgets and validation rule~\cite{Supplemental}.
+
+We timed the gapped-chain fitting stage on one AMD EPYC 7B13 node with $64$ physical cores. The measured wall time excludes target and input construction and subsequent scoring. For each pinned job we restricted a fresh process to the first $K$ physical cores. The central fit used $K$ threads, and the relay used $K$ single-threaded workers and a coordinator. The unpinned central jobs used the library defaults and could use all logical CPUs.
+
+For noisy targets, we follow Guo and Yang and compare the fitted and target states by their normalized Hilbert--Schmidt overlap~\cite{guo2024quantum},
+\begin{equation}
+ f_{\rm HS}=\frac{\operatorname{tr}(\rho_{\rm fit}\rho_{\rm target})}
+                 {\sqrt{\operatorname{tr}(\rho_{\rm fit}^2)
+                         \operatorname{tr}(\rho_{\rm target}^2)}} .
+ \label{eq:hs}
+\end{equation}
+Figure~\ref{fig-scaling}(c) shows the corresponding infidelity $1-f_{\rm HS}$. For the IBM test we estimate connected Pauli correlations $\langle P_iQ_j\rangle-\langle P_i\rangle\langle Q_j\rangle$ from the final test shots. We report the root mean square of the differences from the fitted model's predictions for the scored pairs, up to separation $20$ in the chosen order. We estimate shot uncertainty by splitting the final shots into two equal groups within each basis, taking the RMS difference between the two correlator estimates and dividing by two to reference the full test sample.
+
+\begin{acknowledgments}
+AI tools were used to assist in developing the numerical code. The authors have verified all code and results and take full responsibility for the contents of this work. R.N.D.’s work leading to this publication was supported by the PRIME programme of the German Academic Exchange Service (DAAD) with funds from the German Federal Ministry of Research, Technology and Space (BMFTR). R.N.D. is also supported by Germany’s Excellence Strategy through the Würzburg-Dresden Cluster of Excellence on Complexity, Topology and Dynamics in Quantum Matter—ctd.qmat (EXC 2147, project-id 390858490).
+\end{acknowledgments}
+
+\section*{Data availability}
+Code, result tables and figure scripts are available at \url{https://github.com/Rathin-D/stigmergic-quantum-state-tomography} (release v1.0-submission). The measured IBM data are available from Fischer et al.~\cite{Fischer2026Zenodo}.
+
+\bibliography{refs}
+
+\end{document}
