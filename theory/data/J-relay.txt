@@ -1,0 +1,31 @@
+: XXZ results (complete; capped at N = 1,024 except a few N = 2,048 rows from before the cap)
+Tables: `xxz-d{0.5,1,1.5}-L2-exact-w12/summary.md`, `xxz-d0.5-tol1e-9/summary.md`. Exact 2-site data, bond 16,
+stretch width 12. Each (N, worker count) ran in its own process (Python's process pools crashed when several large
+pools lived in one process: SemLock FileNotFoundError; fixed by running them separately).
+
+- Gapped chain (Delta = 1.5): relay = central. Per site 0.99832 vs 0.99912 (N = 256), 0.99880 vs 0.99876 (512),
+  0.99890 vs 0.99872 (1,024). Speed-up vs one stitcher at N = 1,024: 6.4x (8), 12.6x (32), 15.2x (64).
+- Critical chains (Delta = 1 and 0.5), negative first: the relay ends well above the central fit's training loss
+  (excess 1.7e-4 to 9.3e-4 vs 1e-6 to 1e-5) and behind it in fidelity at small N: Delta = 0.5, N = 256: per site
+  0.9639 vs 0.9955; Delta = 1, N = 512: 0.9837 vs 0.9944. At N = 1,024 the gap is small (Delta = 1: 0.99248 vs
+  0.99311) and at N = 2,048 the relay is ahead (0.99341 vs 0.99207). The relay stops after 4-9 passes.
+- A 100x stricter stopping rule (1e-9 instead of 1e-7, Delta = 0.5, N = 256) gives the identical result after the same
+  4 passes: the training loss stops going down after pass 3 (it stalls or oscillates), so the early stop is not the
+  cause. To test: the relay without early stopping (40 passes), and the order of updates.
+- Speed-ups at N = 1,024 with 64 stitchers: 14.0x (Delta = 0.5), 15.2x (Delta = 1), 15.2x (Delta = 1.5).
+- Central fit for Delta = 0.5 at N = 1,024 did not finish: one attempt ran 2.5 h on about 32 cores, a second was cut
+  at 1 h. Not understood (thread overload on 128 cores is the main suspect; the same fit at N = 512 took 12 min).
+  Row missing; to be run on the Mac.
+
+## Part 3 (Mac, 2026-11-04): the relay on the critical chain without early stopping
+`scaling.py --target xxz --anisotropy 0.5 --L 2 --ns 256 --workers 12 --tol -1 --skip-central --label
+xxz-d0.5-nostop` (40 passes, training loss recorded after every pass).
+- Training loss per shot: 1.32969 (pass 1), 1.32509, 1.32496 (pass 3, the minimum), then it RISES slowly and
+  fluctuates: 1.32505, 1.32518, 1.32535 (pass 9), ... 1.32544 (pass 40). So the relay is not a descent method on
+  this chain: after pass 3 the stitchers' local updates (each fitted to its own windows with fixed boundary
+  environments) increase the global loss. The early stop at pass 4 was therefore correct.
+- After 40 passes: per site 0.98376 (vs 0.96390 after 4 passes; central fit 0.99550), excess training loss 1.3e-3
+  (vs 3.2e-4 after 4 passes). Fidelity improved while the training loss got worse.
+- Reading: on critical chains the parallel relay of width-12 stretches does not converge to the central optimum.
+  Candidate fixes: accept an update only if the loss over the stitcher's halo windows and its neighbours' does not
+  rise; larger overlap; a few final iterations of the central fit ("polish"). To test.

@@ -1,0 +1,26 @@
+[
+ {
+  "n": 256,
+  "method": "central",
+  "seconds": 33.110807457997,
+  "nit": 572,
+  "cap_reached": false,
+  "fidelity": 0.973900784341671,
+  "per_site": 0.9998967012550043,
+  "excess_train_loss": 5.346896858604566e-08,
+  "heldout_kl": 4.873925493939401e-06
+ },
+ {
+  "n": 256,
+  "method": "relay-8",
+  "seconds": 42.33910483296495,
+  "passes_done": 11,
+  "stretches": 26,
+  "seconds_inside_stitchers": 253.5411157089984,
+  "workers": 8,
+  "fidelity": 0.9703156265209355,
+  "per_site": 0.9998822964891407,
+  "excess_train_loss": 1.0632011648858963e-07,
+  "heldout_kl": 6.886978012472371e-06
+ }
+]

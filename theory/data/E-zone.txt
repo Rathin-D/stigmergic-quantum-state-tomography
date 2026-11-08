@@ -1,0 +1,9 @@
+width 3 chi 2 per_site_x1e4 [0.   0.   0.   0.01 0.  ] late_size_ratio 0.0 adjacent_bond_ratio_at_N64 None
+width 3 chi 3 per_site_x1e4 [3.1 4.5 5.4 5.4 6.2] late_size_ratio 1.1481481481481481 adjacent_bond_ratio_at_N64 None
+width 3 chi 4 per_site_x1e4 [24. 40. 62. 68. 71.] late_size_ratio 1.0441176470588236 adjacent_bond_ratio_at_N64 11.451612903225806
+width 3 chi 5 per_site_x1e4 [138. 282. 364. 539. 545.] late_size_ratio 1.0111317254174397 adjacent_bond_ratio_at_N64 7.676056338028169
+width 4 chi 4 per_site_x1e4 [0.1  0.19 0.17 0.22 0.34] late_size_ratio 1.5454545454545456 adjacent_bond_ratio_at_N64 None
+width 4 chi 5 per_site_x1e4 [0.23 0.44 0.55 0.91 0.93] late_size_ratio 1.021978021978022 adjacent_bond_ratio_at_N64 2.735294117647059
+width 4 chi 6 per_site_x1e4 [0.44 1.5  2.8  3.4  4.2 ] late_size_ratio 1.2352941176470589 adjacent_bond_ratio_at_N64 4.516129032258064
+width 4 chi 7 per_site_x1e4 [ 1.5  6.3 14.  19.  24. ] late_size_ratio 1.263157894736842 adjacent_bond_ratio_at_N64 5.714285714285714
+width 4 chi 8 per_site_x1e4 [ 2.9 30.  61.  76.  94. ] late_size_ratio 1.236842105263158 adjacent_bond_ratio_at_N64 3.9166666666666665

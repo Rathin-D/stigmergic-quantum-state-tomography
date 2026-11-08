@@ -1,0 +1,65 @@
+[
+ {
+  "n": 1024,
+  "method": "central",
+  "seconds": 274.7272134670002,
+  "nit": 446,
+  "cap_reached": false,
+  "fidelity": 0.8760547823118635,
+  "per_site": 0.9998707831020396,
+  "excess_train_loss": 1.226252721586718e-07,
+  "heldout_kl": 8.962418438985816e-06
+ },
+ {
+  "n": 1024,
+  "method": "relay-1",
+  "seconds": 869.9308146479998,
+  "passes_done": 6,
+  "stretches": 103,
+  "seconds_inside_stitchers": 866.7185315069928,
+  "workers": 1,
+  "fidelity": 0.8772633651447829,
+  "per_site": 0.9998721292412405,
+  "excess_train_loss": 1.8384024236262064e-07,
+  "heldout_kl": 1.1026901077039385e-05
+ },
+ {
+  "n": 1024,
+  "method": "relay-8",
+  "seconds": 135.01692440800025,
+  "passes_done": 6,
+  "stretches": 103,
+  "seconds_inside_stitchers": 974.7904488100012,
+  "workers": 8,
+  "fidelity": 0.8772633651447829,
+  "per_site": 0.9998721292412405,
+  "excess_train_loss": 1.8384024236262064e-07,
+  "heldout_kl": 1.1026901077039385e-05
+ },
+ {
+  "n": 1024,
+  "method": "relay-32",
+  "seconds": 71.97574383200026,
+  "passes_done": 6,
+  "stretches": 103,
+  "seconds_inside_stitchers": 1690.7289255370029,
+  "workers": 32,
+  "fidelity": 0.8772633651447829,
+  "per_site": 0.9998721292412405,
+  "excess_train_loss": 1.8384024236262064e-07,
+  "heldout_kl": 1.1026901077039385e-05
+ },
+ {
+  "n": 1024,
+  "method": "relay-64",
+  "seconds": 62.1666540870001,
+  "passes_done": 6,
+  "stretches": 103,
+  "seconds_inside_stitchers": 2513.828222306999,
+  "workers": 64,
+  "fidelity": 0.8772633651447829,
+  "per_site": 0.9998721292412405,
+  "excess_train_loss": 1.8384024236262064e-07,
+  "heldout_kl": 1.1026901077039385e-05
+ }
+]

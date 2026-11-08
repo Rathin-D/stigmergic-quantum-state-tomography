@@ -1,0 +1,28 @@
+N 10 L 2 Paulis 111 pure_immersion_lower_bound 1534 purification_upper_bound 9726 generic_physical_fibre_lower_bound 1423
+N 10 L 4 Paulis 1407 pure_immersion_lower_bound 1534 purification_upper_bound 9726 generic_physical_fibre_lower_bound 127
+N 20 L 2 Paulis 231 pure_immersion_lower_bound 6654 purification_upper_bound 25086 generic_physical_fibre_lower_bound 6423
+N 20 L 4 Paulis 3327 pure_immersion_lower_bound 6654 purification_upper_bound 25086 generic_physical_fibre_lower_bound 3327
+N 40 L 2 Paulis 471 pure_immersion_lower_bound 16894 purification_upper_bound 55806 generic_physical_fibre_lower_bound 16423
+N 40 L 4 Paulis 7167 pure_immersion_lower_bound 16894 purification_upper_bound 55806 generic_physical_fibre_lower_bound 9727
+# Noisy states in Guo-Yang's Fig. 3 setting (SIMULATED)
+
+Run: `gy_noisy.py --hans ../hans --jobs 2` on the Mac, 2026-11-03 (about 30 min). Target: Heisenberg ground state
+(open, D0 = 16) with one noise channel (eps = 0.01; depolarizing also 0.05) on every qubit; EXACT window data;
+our mixed model, bond 16, partner size kappa; central fit from the data-built start (two relay checks). f = their
+normalized Hilbert-Schmidt fidelity; Uhlmann fidelity at N = 10. Table: `summary.md`.
+
+## Results
+- Their stated benchmark (text of the paper): 4-site windows give f > 0.985 for depolarizing noise up to N = 20.
+  Ours, same setting: N = 20 f = 0.9917 (kappa = 2, their Kraus dimension) and 0.9976 (kappa = 4); N = 10: 0.9973 /
+  0.9994. At N = 40 (beyond their sizes): 0.978 / 0.986.
+- 4-site windows, other channels, kappa = 2: N = 20 f = 0.9974 (bit flip), 0.9990 (amplitude damping), 0.9991
+  (phase damping); N = 40: 0.984 / 0.993 / 0.992.
+- 2-site windows (their main setting) are much weaker: N = 20 f = 0.90-0.97 (depolarizing 0.897), N = 40 0.68-0.91.
+  These fits stop after 500-2,000 iterations with held-out KL 4e-5 to 3e-4, so part of the loss may be the fit
+  (to check). Their L = 2 values must be read off their Fig. 3 for a comparison; not done yet.
+- Partner size 4 (= the true number of Kraus operators for depolarizing noise) beats 2 with 4-site windows,
+  clearly at stronger noise (eps = 0.05: N = 20 0.963 vs 0.881).
+- Pure model on noisy data (control, L = 2): f = 0.951 / 0.878 / 0.719 at N = 10 / 20 / 40, below the mixed model.
+- Relay vs central (L = 2, depolarizing 0.01, kappa = 2): N = 20 0.915 vs 0.897; N = 40 0.673 vs 0.680.
+- Failures: N = 20 and 40, amplitude damping, L = 2: the data-built start's eigen-solver (ARPACK) did not converge;
+  no fit. To rerun with another start seed.

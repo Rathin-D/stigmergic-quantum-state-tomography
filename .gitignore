@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv/
+experiments/
+*.log
+.DS_Store
+paper/figures/fig*.pdf
+paper/figures/fig*.png
+paper/supplement_tables.tex

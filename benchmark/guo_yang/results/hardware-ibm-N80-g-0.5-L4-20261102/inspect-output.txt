@@ -1,0 +1,16 @@
+target (exact ideal state)   held-out vs target: 4-site +0.0000, 5-site +0.0000 per shot | fidelity with target 1.00e+00 (per qubit 1.0000) | purity per qubit 1.0000
+L4-b8-kappa1-central-s0      held-out vs target: 4-site -0.2083, 5-site -0.3313 per shot | fidelity with target 1.16e-07 (per qubit 0.8190) | purity per qubit 1.0000
+L4-b8-kappa1-central-s1      held-out vs target: 4-site -0.2083, 5-site -0.3313 per shot | fidelity with target 1.40e-05 (per qubit 0.8696) | purity per qubit 1.0000
+L4-b8-kappa1-relay12-s0      held-out vs target: 4-site -0.2082, 5-site -0.3311 per shot | fidelity with target 1.79e-05 (per qubit 0.8723) | purity per qubit 1.0000
+L4-b8-kappa1-relay12-s1      held-out vs target: 4-site -0.2082, 5-site -0.3311 per shot | fidelity with target 1.58e-05 (per qubit 0.8709) | purity per qubit 1.0000
+L4-b8-kappa2-central-s0      held-out vs target: 4-site -0.2083, 5-site -0.3320 per shot | fidelity with target 1.09e-06 (per qubit 0.8423) | purity per qubit 0.8101
+L4-b8-kappa2-central-s1      held-out vs target: 4-site -0.2083, 5-site -0.3320 per shot | fidelity with target 8.95e-07 (per qubit 0.8402) | purity per qubit 0.8089
+L4-b8-kappa4-central-s0      held-out vs target: 4-site -0.2082, 5-site -0.3320 per shot | fidelity with target 1.01e-06 (per qubit 0.8415) | purity per qubit 0.7990
+L4-b8-kappa4-central-s1      held-out vs target: 4-site -0.2082, 5-site -0.3320 per shot | fidelity with target 7.67e-07 (per qubit 0.8386) | purity per qubit 0.7959
+agreement L4-b8-kappa1-central seed 0 vs 1: 0.0000
+agreement L4-b8-kappa1-relay12 seed 0 vs 1: 0.0001
+agreement L4-b8-kappa2-central seed 0 vs 1: 0.0950
+agreement L4-b8-kappa4-central seed 0 vs 1: 0.2491
+measured <Z_i Z_i+1> along the chain: [0.26, 0.23, 0.24, 0.07, 0.04, -0.01, 0.01, -0.0, 0.3, 0.31, 0.29, 0.16, 0.28, 0.28, 0.25, 0.18, 0.26, 0.26, 0.23, 0.12, 0.12, 0.13, 0.14, 0.2, 0.25, 0.19, 0.22, 0.16, 0.3, 0.34, 0.25, 0.2, 0.28, 0.29, 0.27, 0.25, 0.31, 0.27, 0.25, 0.25, 0.31, 0.3, 0.27, 0.21, 0.28, 0.28, 0.25, 0.19, 0.25, 0.25, 0.24, 0.23, 0.29, 0.28, 0.27, 0.24, 0.29, 0.28, 0.27, 0.2, 0.28, 0.27, 0.23, 0.13, 0.2, 0.19, 0.23, 0.15, 0.28, 0.29, 0.24, 0.26, 0.31, 0.28, 0.26, 0.21, 0.3, 0.27, 0.27]
+measured <Z_i X_i+1 Z_i+2> along the chain: [-0.62, -0.63, -0.16, -0.02, -0.01, 0.02, 0.01, -0.02, -0.61, -0.63, -0.53, -0.42, -0.6, -0.62, -0.42, -0.37, -0.56, -0.52, -0.36, -0.12, -0.25, -0.34, -0.33, -0.18, -0.46, -0.5, -0.46, -0.38, -0.64, -0.68, -0.6, -0.51, -0.64, -0.69, -0.59, -0.47, -0.66, -0.64, -0.61, -0.48, -0.71, -0.7, -0.61, -0.5, -0.61, -0.63, -0.5, -0.34, -0.47, -0.56, -0.5, -0.35, -0.62, -0.64, -0.48, -0.4, -0.62, -0.67, -0.6, -0.5, -0.61, -0.66, -0.43, -0.25, -0.39, -0.37, -0.31, -0.23, -0.56, -0.57, -0.46, -0.44, -0.67, -0.73, -0.61, -0.54, -0.7, -0.71]
+median <ZZ> 0.253, median <ZXZ> -0.516; triples with <ZXZ> > -0.25: [2, 3, 4, 5, 6, 7, 19, 23, 67]

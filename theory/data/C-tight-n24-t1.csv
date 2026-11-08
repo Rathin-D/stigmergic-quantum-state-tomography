@@ -1,0 +1,2 @@
+n,L,chi,seed,start_seed,requested_bond,actual_bond,iterations,status,cap,fidelity,per_site_fidelity,prior_fidelity,excess,heldout_kl,seconds
+24,3,5,1,0,16,16,12000,1,True,0.7002997003353776,0.9852660029520541,0.6956004140785707,2.2552582024104595e-10,0.0008708754814775964,236.6003047080012

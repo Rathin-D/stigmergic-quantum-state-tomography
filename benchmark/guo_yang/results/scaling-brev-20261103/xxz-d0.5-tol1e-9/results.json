@@ -1,0 +1,15 @@
+[
+ {
+  "n": 256,
+  "method": "relay-8",
+  "seconds": 33.00567712900374,
+  "passes_done": 4,
+  "stretches": 26,
+  "seconds_inside_stitchers": 200.73365530701994,
+  "workers": 8,
+  "fidelity": 8.158726077860692e-05,
+  "per_site": 0.9638951050839247,
+  "excess_train_loss": 0.0003150844616688353,
+  "heldout_kl": 0.0006498727808109613
+ }
+]

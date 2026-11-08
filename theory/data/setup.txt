@@ -1,0 +1,18 @@
+1. Exact quantities against dense linear algebra (6 sites, bond 3, partner 2)
+  OK   2-site density matrices: max difference 1.12e-16
+  OK   2-site Born tables: max difference 1.11e-16
+  OK   3-site density matrices: max difference 5.55e-17
+  OK   3-site Born tables: max difference 1.67e-16
+  OK   <psi|rho|psi>: max difference 0.00e+00
+  OK   purity tr rho^2: max difference 2.78e-17
+  OK   tr rho1 rho2 (different chains): max difference 1.39e-17
+  OK   connected correlators: max difference 1.11e-16
+  OK   purity of a pure chain is 1: max difference 1.11e-15
+2. Partner size 1 reproduces the pure-state code
+  OK   loss at the start: max difference 0.00e+00
+  OK   gradient at the start: max difference 0.00e+00
+  OK   central fit: final loss: max difference 0.00e+00
+  OK   central fit: final tensors: max difference 0.00e+00
+  OK   correlators vs hardware_joshi: max difference 5.00e-16
+  OK   held-out loss vs pure code: max difference 0.00e+00
+ALL OK

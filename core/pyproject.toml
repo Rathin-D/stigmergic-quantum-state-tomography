@@ -1,0 +1,36 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "quantum-swarms"
+version = "0.1.0"
+description = "Reproducible, budgeted local quantum tomography and stigmergy experiments"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = ["numpy>=2.0,<3", "scipy>=1.14,<2", "matplotlib>=3.9,<4"]
+
+[project.optional-dependencies]
+research = ["quimb>=1.8,<2", "jax[cpu]>=0.4.30,<1", "optax>=0.2,<1"]
+
+[project.scripts]
+quantum-swarm = "quantum_swarms.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "ruff>=0.12,<1"]
+sources = ["pymupdf>=1.26,<3", "beautifulsoup4>=4.12,<5", "playwright>=1.50,<2"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/quantum_swarms"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["./lab.py", "./model.py", "./swarm.py", "./controls.py", "./bench.py", "./bench_hotspot.py", "./demo.py", "./diag_fit.py", "./test_lab.py", "./quick_test_model.py", "./time50.py", "./time50b.py", "./time50c.py", "./heldout.py", "./docs/build.py", "./docs/render.py", "./docs/build_design.py", "examples", "knowledge/sources/raw", "findings/hans/*/runs/*/source", "findings/hans/*/audit"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
