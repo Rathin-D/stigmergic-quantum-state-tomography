@@ -22,6 +22,7 @@ from quantum_swarms.local_relay import strips
 
 METHODS = ("whole", "full_blocks", "live_blocks", "serial_relay", "parallel_relay")
 STOP = None
+LOCAL_ITERS, PASS_LIMIT, WHOLE_ITERS = 30, 4, 4000
 
 
 def provenance():
@@ -124,7 +125,7 @@ def worker_init(cores, stop):
     os.sched_setaffinity(0, {cores.get()})
 
 
-def local_fit(packet):
+def local_fit(packet, iters):
     cpu, wall = time.process_time(), time.monotonic()
     with allow_two_site_windows():
         problem = WindowLikelihood(packet, eta=1e-9)
@@ -134,7 +135,7 @@ def local_fit(packet):
                 raise Limit
 
         guarded = Guard(problem, check)
-        x, info = optimize(guarded, 1e6, maxiter=30)
+        x, info = optimize(guarded, 1e6, maxiter=iters)
     return problem.tensors(x), {**info, "pid": os.getpid(), "total_cpu_seconds": time.process_time() - cpu,
           "total_wall_seconds": time.monotonic() - wall, "scope_sites": len(packet.tensors),
           "peak_process_rss_kib": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss}
@@ -145,13 +146,14 @@ def observed(chain, counts):
     return float(-np.sum(counts * np.log(p)) / counts.sum())
 
 
-def fit(folder, method, cores):
+def fit(folder, method, cores, smoke=False):
     out = folder / method
     out.mkdir(exist_ok=False)
     source = provenance()
     prep = json.loads((folder / "preparation.json").read_text())
     n = prep["n"]
-    limit = 60 * n / 256
+    limit = 90 if smoke else 60 * n / 256
+    local_iters, passes, whole_iters = (2, 1, 2) if smoke else (LOCAL_ITERS, PASS_LIMIT, WHOLE_ITERS)
     meter = Meter(limit)
     chain = load(folder / "initial.npz")
     with np.load(folder / "counts.npz") as z:
@@ -175,7 +177,7 @@ def fit(folder, method, cores):
     try:
         if method == "whole":
             problem = DenseObjective(chain, counts)
-            x, info = optimize(Guard(problem, check), max(.001, limit - meter.used()))
+            x, info = optimize(Guard(problem, check), max(.001, limit - meter.used()), maxiter=whole_iters)
             chain = problem.tensors(x)
             turns.append(info)
             loss = observed(chain, counts)
@@ -190,7 +192,7 @@ def fit(folder, method, cores):
                     queue.put(core)
                 pool = cf.ProcessPoolExecutor(max_workers=len(cores), mp_context=ctx,
                                              initializer=worker_init, initargs=(queue, stop))
-            for sweep in range(4):
+            for sweep in range(passes):
                 cache = SweepCache(chain)
                 if method in ("live_blocks", "full_blocks"):
                     order = range(len(plan)) if sweep % 2 == 0 else reversed(range(len(plan)))
@@ -200,7 +202,7 @@ def fit(folder, method, cores):
                         first, last = plan[block]
                         if method == "full_blocks":
                             problem = DenseObjective(chain, counts, first, last)
-                            x, info = optimize(Guard(problem, check), max(.001, limit - meter.used()), maxiter=30)
+                            x, info = optimize(Guard(problem, check), max(.001, limit - meter.used()), maxiter=local_iters)
                             core = problem.tensors(x)
                             info.update(scope_sites=n)
                         else:
@@ -208,7 +210,7 @@ def fit(folder, method, cores):
                                 packet = cache.packet(chain, counts, first, last)
                                 problem = WindowLikelihood(packet, eta=1e-9)
                             payloads.append(packet.payload)
-                            x, info = optimize(Guard(problem, check), max(.001, limit - meter.used()), maxiter=30)
+                            x, info = optimize(Guard(problem, check), max(.001, limit - meter.used()), maxiter=local_iters)
                             core = problem.tensors(x)
                             info.update(scope_sites=len(packet.tensors))
                         chain[first:last + 1] = core
@@ -230,7 +232,7 @@ def fit(folder, method, cores):
                             while pending or cursor < len(tasks):
                                 while cursor < len(tasks) and len(pending) < len(cores) and not meter.exhausted():
                                     task = tasks[cursor]
-                                    future = pool.submit(local_fit, task[3])
+                                    future = pool.submit(local_fit, task[3], local_iters)
                                     pending[future] = task[:3]
                                     cursor += 1
                                 meter.pids = [p.pid for p in pool._processes.values()]
@@ -250,7 +252,7 @@ def fit(folder, method, cores):
                                     break
                                 with allow_two_site_windows():
                                     problem = WindowLikelihood(packet, eta=1e-9)
-                                x, info = optimize(Guard(problem, check), max(.001, limit - meter.used()), maxiter=30)
+                                x, info = optimize(Guard(problem, check), max(.001, limit - meter.used()), maxiter=local_iters)
                                 updates.append((block, first, last, problem.tensors(x)))
                                 turns.append({"pass": sweep + 1, "block": block,
                                               "scope_sites": len(packet.tensors), **info})
@@ -277,6 +279,7 @@ def fit(folder, method, cores):
     own_cpu = time.process_time() - meter.cpu
     write(out / "fixed.json", {"method": method, "n": n, "family": prep["family"],
           "kind": "SIMULATED_EXACT_PROBABILITY", "physical_copies": 0,
+          "smoke_fixture": smoke, "local_maxiter": local_iters, "max_sweeps": passes,
           "candidate_sha256": sha(out / "candidate.npz"), "source": source,
           "initial_sha256": sha(folder / "initial.npz"), "counts_sha256": sha(folder / "counts.npz"),
           "cpu_limit_seconds": limit, "parent_cpu_seconds": own_cpu,
@@ -335,6 +338,7 @@ if __name__ == "__main__":
     parser.add_argument("--n", type=int)
     parser.add_argument("--method", choices=METHODS)
     parser.add_argument("--cores", default="0,2")
+    parser.add_argument("--smoke", action="store_true")
     args = parser.parse_args()
     cores = [int(c) for c in args.cores.split(',')]
     os.sched_setaffinity(0, set(cores))
@@ -345,6 +349,6 @@ if __name__ == "__main__":
     elif args.mode == "fit":
         if args.method is None:
             parser.error("fit requires --method")
-        fit(args.folder, args.method, cores)
+        fit(args.folder, args.method, cores, args.smoke)
     else:
         score(args.folder)
