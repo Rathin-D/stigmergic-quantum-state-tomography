@@ -318,8 +318,9 @@ def fit(folder, arm):
 
 
 def logs(tensors, axes, bits):
-    return np.stack([joint_log_probabilities(tensors, ''.join('XYZ'[a] for a in row), values, eta=1e-9)
-                     for row, values in zip(axes, bits, strict=True)])
+    raw = np.stack([joint_log_probabilities(tensors, ''.join('XYZ'[a] for a in row), values)
+                    for row, values in zip(axes, bits, strict=True)])
+    return np.logaddexp(np.log1p(-1e-9) + raw, np.log(1e-9) - bits.shape[-1] * np.log(2))
 
 
 def freeze(folder):

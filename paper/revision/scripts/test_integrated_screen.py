@@ -6,6 +6,7 @@ from integrated_screen import (
     WindowLikelihood,
     gate,
     gate_gain,
+    logs,
     make_local_packet,
     marginal_probabilities,
 )
@@ -72,3 +73,16 @@ def test_raw_observation_gate_detects_wrong_marginals_but_not_hidden_ghz_phase()
     b = gate(ghz(32, -1).tensors, axes, train, validation)
     assert not a["escalate"] and not b["escalate"]
     np.testing.assert_allclose(a["gain"], b["gain"], atol=1e-12)
+
+
+def test_final_log_evaluation_uses_normalized_uniform_hedge():
+    state = random_mps(4, 3, 53)
+    axes = patterns(4, 2)
+    bits = np.random.default_rng(54).integers(0, 2, (9, 13, 4), dtype=np.uint8)
+    actual = logs(state.tensors, axes, bits)
+    psi = state.to_dense()
+    for i, row in enumerate(axes):
+        u = basis(''.join('XYZ'[a] for a in row))
+        p = (1 - 1e-9) * np.abs(u.conj().T @ psi)**2 + 1e-9 / 16
+        ids = bits[i] @ (2 ** np.arange(3, -1, -1))
+        np.testing.assert_allclose(actual[i], np.log(p[ids]), atol=1e-13)
