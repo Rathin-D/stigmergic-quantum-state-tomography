@@ -4,6 +4,7 @@ import numpy as np
 from integrated_screen import (
     MaskedProblem,
     WindowLikelihood,
+    gate,
     gate_gain,
     make_local_packet,
     marginal_probabilities,
@@ -55,3 +56,19 @@ def test_gate_responds_to_predictive_gain_and_preserves_physical_shots():
     assert not gate_gain(noise + .001)["escalate"]
     expected = np.sqrt(noise.var(axis=1, ddof=1).sum() / (81**2 * 128))
     np.testing.assert_allclose(gate_gain(noise)["paired_stratified_se"], expected)
+
+
+def test_raw_observation_gate_detects_wrong_marginals_but_not_hidden_ghz_phase():
+    from quantum_swarms.physics import ghz
+
+    axes = np.full((1, 32), 2, dtype=np.uint8)
+    train = np.zeros((1, 1000, 32), dtype=np.uint8)
+    train[:, 500:] = 1
+    validation = np.zeros((1, 128, 32), dtype=np.uint8)
+    validation[:, 64:] = 1
+    plus = [np.array([1, 1], dtype=complex).reshape(1, 2, 1) / np.sqrt(2)] * 32
+    assert gate(plus, axes, train, validation)["escalate"]
+    a = gate(ghz(32).tensors, axes, train, validation)
+    b = gate(ghz(32, -1).tensors, axes, train, validation)
+    assert not a["escalate"] and not b["escalate"]
+    np.testing.assert_allclose(a["gain"], b["gain"], atol=1e-12)
