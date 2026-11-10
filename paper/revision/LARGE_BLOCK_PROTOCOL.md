@@ -35,8 +35,8 @@ Five methods distinguish algorithm, scheduling and execution:
    order, executed by two single-thread worker processes. Run at every case.
 
 The first, second, third and fifth methods give the three-size Ising curve; all
-five run in the N1024 XXZ contrast. Total:18 primary method/case runs. Timing jobs
-are sequential, with no concurrent fitting launched by this benchmark. All jobs
+five run in the N1024 XXZ contrast. Total:18 primary method/case runs. Method order is shuffled before preparation using split_v1
+SeedSequence([20261110,5,N,family_index]). Timing jobs are sequential, with no concurrent fitting launched by this benchmark. All jobs
 have access to physical cores represented by logical CPUs0 and2 (distinct SMT
 pairs on this host). Kernels use one BLAS/XLA thread; parallel workers are pinned
 one per core. Record host load and parent/worker CPU and RSS during every run.
