@@ -232,4 +232,16 @@ The fixed-buffer protocol, raw endpoints and timing caps are included in the \hr
 \caption{Matched-record rescue on two simulated $32$-qubit development preparations. Both estimators receive the same acquired records, model shapes, initial candidates and fitting ceilings. The local objective retains four-site marginals; the joint objective fits complete outcome strings. Bars show validation-selected whole-state squared fidelity; they are not independent-target error bars. All fitting endpoints are work-capped.}
 \end{figure}
 
+
+\section{Central block and observed-gate development controls}
+A separate development screen compares a full-observation central block optimizer, fixed local relay, always-full-record fitting and a validation-guided hybrid on three $N=32$ preparations. All use the same complex bond-at-most-$8$ model, training-derived start and $240$-process-CPU-second ceiling. The central blocks minimize the entire four-site observed objective with an exact masked global gradient; the relay uses touching-window objectives and an even/odd schedule replayed serially. This control is not a reproduction of the $64$-core $N=1{,}024$ timing experiment.
+
+The hybrid first uses about $45$ CPU seconds of relay fitting. A frozen gate compares its eight-site predictive log score with a training-only Jeffreys-smoothed histogram on reserved validation shots, retaining complete-shot uncertainty. The gate declines refinement in all three cases and misses the two poor global quench reconstructions. On the complex gapped control it reaches $F=0.986795$ with $46.01$ attributed CPU seconds, compared with $0.996740$ at $240.04$ seconds for always-full-record fitting. This single-case saving does not establish a general adaptive advantage. A separate GHZ-sign fixture confirms an exact blind spot for such regional checks.
+
+The two quench training acquisitions are reused; validation and final-test records are fresh. The new gapped control uses locally rotated bounded-DMRG preparation. Each case allocates $207{,}360$ physical copies across training, validation and test. Selection uses a separate validation half from the gate; all selected hashes freeze before target/test scoring. The shorter work budget and different model cap distinguish this screen from Fig.~S3; its joint fidelities do not replace the earlier rescue values. These development results motivate a check containing genuinely nonlocal predictive information, such as a charged full-record probe, rather than an unqualified global-fidelity claim from regional agreement.
+\input{revision_integrated.tex}
+
+\bibliographystyle{unsrt}
+\bibliography{refs}
+
 \end{document}

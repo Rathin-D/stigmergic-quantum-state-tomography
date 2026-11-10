@@ -1,0 +1,828 @@
+{
+  "arm": "fixed_relay",
+  "info": {
+    "prefix": {
+      "cpu_seconds": 45.136541412,
+      "wall_seconds": 58.622481449041516,
+      "history": [
+        {
+          "sweep": 0,
+          "global_training_nll": 2.706162097071195,
+          "cpu_seconds": 41.853260829
+        },
+        {
+          "sweep": 1,
+          "global_training_nll": 2.705922626638885,
+          "cpu_seconds": 45.13630178
+        }
+      ],
+      "turns": [
+        {
+          "sweep": 0,
+          "block": 0,
+          "nll": 2.7010331765639415,
+          "iterations": 150,
+          "evaluations": 156,
+          "reason": "scipy_return",
+          "success": false,
+          "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+          "cpu_seconds": 9.455591091,
+          "wall_seconds": 12.834133865777403
+        },
+        {
+          "sweep": 0,
+          "block": 2,
+          "nll": 2.7182327889670894,
+          "iterations": 150,
+          "evaluations": 155,
+          "reason": "scipy_return",
+          "success": false,
+          "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+          "cpu_seconds": 9.773031980000003,
+          "wall_seconds": 12.10817518690601
+        },
+        {
+          "sweep": 0,
+          "block": 1,
+          "nll": 2.7131191794669993,
+          "iterations": 150,
+          "evaluations": 157,
+          "reason": "scipy_return",
+          "success": false,
+          "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+          "cpu_seconds": 4.622595683,
+          "wall_seconds": 5.856408613268286
+        },
+        {
+          "sweep": 0,
+          "block": 3,
+          "nll": 2.6999898772044,
+          "iterations": 150,
+          "evaluations": 152,
+          "reason": "scipy_return",
+          "success": false,
+          "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+          "cpu_seconds": 8.405647560999995,
+          "wall_seconds": 11.49157052487135
+        },
+        {
+          "sweep": 1,
+          "block": 0,
+          "nll": 2.7003308730677493,
+          "iterations": 150,
+          "evaluations": 158,
+          "reason": "scipy_return",
+          "success": false,
+          "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+          "cpu_seconds": 2.773653700000004,
+          "wall_seconds": 3.0061131552793086
+        },
+        {
+          "sweep": 1,
+          "block": 2,
+          "nll": 2.712551409683625,
+          "iterations": 10,
+          "evaluations": 14,
+          "reason": "cpu_limit",
+          "success": false,
+          "message": "Last accepted iterate; interrupted trial discarded",
+          "cpu_seconds": 0.37500476299999974,
+          "wall_seconds": 0.7786910152062774
+        }
+      ],
+      "packet_array_content_bytes": 739440,
+      "stop": "cpu_limit"
+    },
+    "continuation": {
+      "cpu_seconds": 194.97885935800002,
+      "wall_seconds": 236.29097616439685,
+      "history": [
+        {
+          "sweep": 0,
+          "global_training_nll": 2.7051323142720856,
+          "cpu_seconds": 15.649085159999998
+        },
+        {
+          "sweep": 1,
+          "global_training_nll": 2.7049850198321703,
+          "cpu_seconds": 31.926666881000003
+        },
+        {
+          "sweep": 2,
+          "global_training_nll": 2.7049260077985204,
+          "cpu_seconds": 48.27386014
+        },
+        {
+          "sweep": 3,
+          "global_training_nll": 2.7048935178285407,
+          "cpu_seconds": 64.612889204
+        },
+        {
+          "sweep": 4,
+          "global_training_nll": 2.7048700338799354,
+          "cpu_seconds": 81.032053021
+        },
+        {
+          "sweep": 5,
+          "global_training_nll": 2.7048565016172277,
+          "cpu_seconds": 97.06986345099999
+        },
+        {
+          "sweep": 6,
+          "global_training_nll": 2.704844310503908,
+          "cpu_seconds": 113.329931334
+        },
+        {
+          "sweep": 7,
+          "global_training_nll": 2.704836833191332,
+          "cpu_seconds": 129.617221063
+        },
+        {
+          "sweep": 8,
+          "global_training_nll": 2.7048297174318074,
+          "cpu_seconds": 145.264664612
+        },
+        {
+          "sweep": 9,
+          "global_training_nll": 2.704824127149733,
+          "cpu_seconds": 161.103233396
+        },
+        {
+          "sweep": 10,
+          "global_training_nll": 2.7048197006385446,
+          "cpu_seconds": 176.45271571
+        },
+        {
+          "sweep": 11,
+          "global_training_nll": 2.7048147962339617,
+          "cpu_seconds": 191.419252884
+        },
+        {
+          "sweep": 12,
+          "global_training_nll": 2.704813388665478,
+          "cpu_seconds": 194.97860998700003
+        }
+      ],
+      "turns": [
+        {
+          "sweep": 0,
+          "block": 0,
+          "nll": 2.7002532424512746,
+          "iterations": 150,
+          "evaluations": 159,
+          "reason": "scipy_return",
+          "success": false,
+          "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+          "cpu_seconds": 3.2541555419999995,
+          "wall_seconds": 4.002483228221536
+        },
+        {
+          "sweep": 0,
+          "block": 2,
+          "nll": 2.7112931026728293,
+          "iterations": 150,
+          "evaluations": 158,
+          "reason": "scipy_return",
+          "success": false,
+          "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+          "cpu_seconds": 4.373784224000005,
+          "wall_seconds": 5.6012184037826955
+        },
+        {
+          "sweep": 0,
+          "block": 1,
+          "nll": 2.7120946164234465,
+          "iterations": 150,
+          "evaluations": 168,
+          "reason": "scipy_return",
+          "success": false,
+          "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+          "cpu_seconds": 4.573344664000004,
+          "wall_seconds": 5.380568899214268
+        },
+        {
+          "sweep": 0,
+          "block": 3,
+          "nll": 2.6996037033287412,
+          "iterations": 150,
+          "evaluations": 158,
+          "reason": "scipy_return",
+          "success": false,
+          "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+          "cpu_seconds": 3.299535691999999,
+          "wall_seconds": 3.6346569061279297
+        },
+        {
+          "sweep": 1,
+          "block": 0,
+          "nll": 2.700140477828909,
+          "iterations": 150,
+          "evaluations": 162,
+          "reason": "scipy_return",
+          "success": false,
+          "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+          "cpu_seconds": 3.3098000550000037,
+          "wall_seconds": 4.108175214380026
+        },
+        {
+          "sweep": 1,
+          "block": 2,
+          "nll": 2.710912010051883,
+          "iterations": 150,
+          "evaluations": 162,
+          "reason": "scipy_return",
+          "success": false,
+          "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+          "cpu_seconds": 4.561134091,
+          "wall_seconds": 5.54573079617694
+        },
+        {
+          "sweep": 1,
+          "block": 1,
+          "nll": 2.711908392532273,
+          "iterations": 150,
+          "evaluations": 163,
+          "reason": "scipy_return",
+          "success": false,
+          "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+          "cpu_seconds": 4.813599776999993,
+          "wall_seconds": 5.780139122158289
+        },
+        {
+          "sweep": 1,
+          "block": 3,
+          "nll": 2.699535829089311,
+          "iterations": 150,
+          "evaluations": 157,
+          "reason": "scipy_return",
+          "success": false,
+          "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+          "cpu_seconds": 3.427700107000007,
+          "wall_seconds": 4.166819436009973
+        },
+        {
+          "sweep": 2,
+          "block": 0,
+          "nll": 2.7000906977148826,
+          "iterations": 150,
+          "evaluations": 157,
+          "reason": "scipy_return",
+          "success": false,
+          "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+          "cpu_seconds": 3.278198778999993,
+          "wall_seconds": 4.178658802993596
+        },
+        {
+          "sweep": 2,
+          "block": 2,
+          "nll": 2.7108234627476087,
+          "iterations": 150,
+          "evaluations": 163,
+          "reason": "scipy_return",
+          "success": false,
+          "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+          "cpu_seconds": 4.766958367000001,
+          "wall_seconds": 5.963833272922784
+        },
+        {
+          "sweep": 2,
+          "block": 1,
+          "nll": 2.711840859598288,
+          "iterations": 150,
+          "evaluations": 166,
+          "reason": "scipy_return",
+          "success": false,
+          "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+          "cpu_seconds": 4.791525843000002,
+          "wall_seconds": 5.939800980035216
+        },
+        {
+          "sweep": 2,
+          "block": 3,
+          "nll": 2.699507777540209,
+          "iterations": 150,
+          "evaluations": 157,
+          "reason": "scipy_return",
+          "success": false,
+          "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+          "cpu_seconds": 3.3444545449999907,
+          "wall_seconds": 4.670963735785335
+        },
+        {
+          "sweep": 3,
+          "block": 0,
+          "nll": 2.7000640403228453,
+          "iterations": 150,
+          "evaluations": 159,
+          "reason": "scipy_return",
+          "success": false,
+          "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+          "cpu_seconds": 3.2500842590000047,
+          "wall_seconds": 4.806929939892143
+        },
+        {
+          "sweep": 3,
+          "block": 2,
+          "nll": 2.7107814197916333,
+          "iterations": 150,
+          "evaluations": 166,
+          "reason": "scipy_return",
+          "success": false,
+          "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+          "cpu_seconds": 4.838777528999998,
+          "wall_seconds": 5.847199711948633
+        },
+        {
+          "sweep": 3,
+          "block": 1,
+          "nll": 2.711797428278325,
+          "iterations": 150,
+          "evaluations": 166,
+          "reason": "scipy_return",
+          "success": false,
+          "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+          "cpu_seconds": 4.765314157000006,
+          "wall_seconds": 6.427129419986159
+        },
+        {
+          "sweep": 3,
+          "block": 3,
+          "nll": 2.699493981499754,
+          "iterations": 150,
+          "evaluations": 156,
+          "reason": "scipy_return",
+          "success": false,
+          "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+          "cpu_seconds": 3.3226986960000033,
+          "wall_seconds": 4.154552713036537
+        },
+        {
+          "sweep": 4,
+          "block": 0,
+          "nll": 2.7000513418715646,
+          "iterations": 150,
+          "evaluations": 162,
+          "reason": "scipy_return",
+          "success": false,
+          "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+          "cpu_seconds": 3.3301717900000085,
+          "wall_seconds": 4.658270542975515
+        },
+        {
+          "sweep": 4,
+          "block": 2,
+          "nll": 2.710750071642825,
+          "iterations": 150,
+          "evaluations": 166,
+          "reason": "scipy_return",
+          "success": false,
+          "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+          "cpu_seconds": 4.780089396000008,
+          "wall_seconds": 6.292968628462404
+        },
+        {
+          "sweep": 4,
+          "block": 1,
+          "nll": 2.711762621494056,
+          "iterations": 150,
+          "evaluations": 165,
+          "reason": "scipy_return",
+          "success": false,
+          "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+          "cpu_seconds": 4.82614473400001,
+          "wall_seconds": 6.455570731777698
+        },
+        {
+          "sweep": 4,
+          "block": 3,
+          "nll": 2.6994834126857543,
+          "iterations": 150,
+          "evaluations": 160,
+          "reason": "scipy_return",
+          "success": false,
+          "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+          "cpu_seconds": 3.321949317000005,
+          "wall_seconds": 6.027200311888009
+        },
+        {
+          "sweep": 5,
+          "block": 0,
+          "nll": 2.7000431038289756,
+          "iterations": 150,
+          "evaluations": 155,
+          "reason": "scipy_return",
+          "success": false,
+          "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+          "cpu_seconds": 3.2206041270000014,
+          "wall_seconds": 4.25285738427192
+        },
+        {
+          "sweep": 5,
+          "block": 2,
+          "nll": 2.710729084042042,
+          "iterations": 150,
+          "evaluations": 163,
+          "reason": "scipy_return",
+          "success": false,
+          "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+          "cpu_seconds": 4.577035514000016,
+          "wall_seconds": 7.851638351101428
+        },
+        {
+          "sweep": 5,
+          "block": 1,
+          "nll": 2.7117410450446893,
+          "iterations": 150,
+          "evaluations": 161,
+          "reason": "scipy_return",
+          "success": false,
+          "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+          "cpu_seconds": 4.636963363999996,
+          "wall_seconds": 5.679869900923222
+        },
+        {
+          "sweep": 5,
+          "block": 3,
+          "nll": 2.699476306910512,
+          "iterations": 150,
+          "evaluations": 159,
+          "reason": "scipy_return",
+          "success": false,
+          "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+          "cpu_seconds": 3.439605852999989,
+          "wall_seconds": 4.161240917164832
+        },
+        {
+          "sweep": 6,
+          "block": 0,
+          "nll": 2.700037385978955,
+          "iterations": 150,
+          "evaluations": 157,
+          "reason": "scipy_return",
+          "success": false,
+          "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+          "cpu_seconds": 3.2425302789999932,
+          "wall_seconds": 4.558468692936003
+        },
+        {
+          "sweep": 6,
+          "block": 2,
+          "nll": 2.7107126391313154,
+          "iterations": 150,
+          "evaluations": 160,
+          "reason": "scipy_return",
+          "success": false,
+          "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+          "cpu_seconds": 4.720018850000002,
+          "wall_seconds": 6.219335197005421
+        },
+        {
+          "sweep": 6,
+          "block": 1,
+          "nll": 2.7117255761008985,
+          "iterations": 150,
+          "evaluations": 165,
+          "reason": "scipy_return",
+          "success": false,
+          "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+          "cpu_seconds": 4.668907221000012,
+          "wall_seconds": 5.9714431329630315
+        },
+        {
+          "sweep": 6,
+          "block": 3,
+          "nll": 2.6994699298575298,
+          "iterations": 150,
+          "evaluations": 158,
+          "reason": "scipy_return",
+          "success": false,
+          "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+          "cpu_seconds": 3.4722718460000124,
+          "wall_seconds": 4.056535351090133
+        },
+        {
+          "sweep": 7,
+          "block": 0,
+          "nll": 2.7000339973213627,
+          "iterations": 150,
+          "evaluations": 159,
+          "reason": "scipy_return",
+          "success": false,
+          "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+          "cpu_seconds": 3.4040922560000126,
+          "wall_seconds": 4.035836374852806
+        },
+        {
+          "sweep": 7,
+          "block": 2,
+          "nll": 2.7107010260510402,
+          "iterations": 150,
+          "evaluations": 160,
+          "reason": "scipy_return",
+          "success": false,
+          "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+          "cpu_seconds": 4.655637976999998,
+          "wall_seconds": 5.37445353763178
+        },
+        {
+          "sweep": 7,
+          "block": 1,
+          "nll": 2.711714714250776,
+          "iterations": 150,
+          "evaluations": 162,
+          "reason": "scipy_return",
+          "success": false,
+          "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+          "cpu_seconds": 4.71347922999999,
+          "wall_seconds": 5.373766363132745
+        },
+        {
+          "sweep": 7,
+          "block": 3,
+          "nll": 2.6994649757530578,
+          "iterations": 150,
+          "evaluations": 159,
+          "reason": "scipy_return",
+          "success": false,
+          "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+          "cpu_seconds": 3.3519617299999993,
+          "wall_seconds": 3.5420166891999543
+        },
+        {
+          "sweep": 8,
+          "block": 0,
+          "nll": 2.7000307341686907,
+          "iterations": 150,
+          "evaluations": 157,
+          "reason": "scipy_return",
+          "success": false,
+          "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+          "cpu_seconds": 3.254846162000007,
+          "wall_seconds": 3.3887546779587865
+        },
+        {
+          "sweep": 8,
+          "block": 2,
+          "nll": 2.710692177170821,
+          "iterations": 150,
+          "evaluations": 163,
+          "reason": "scipy_return",
+          "success": false,
+          "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+          "cpu_seconds": 4.571122497000005,
+          "wall_seconds": 4.7995889550074935
+        },
+        {
+          "sweep": 8,
+          "block": 1,
+          "nll": 2.7117066670524683,
+          "iterations": 150,
+          "evaluations": 157,
+          "reason": "scipy_return",
+          "success": false,
+          "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+          "cpu_seconds": 4.398447854000011,
+          "wall_seconds": 4.506979405879974
+        },
+        {
+          "sweep": 8,
+          "block": 3,
+          "nll": 2.699460734089062,
+          "iterations": 150,
+          "evaluations": 158,
+          "reason": "scipy_return",
+          "success": false,
+          "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+          "cpu_seconds": 3.267800345999973,
+          "wall_seconds": 3.365624910220504
+        },
+        {
+          "sweep": 9,
+          "block": 0,
+          "nll": 2.7000285524792296,
+          "iterations": 150,
+          "evaluations": 158,
+          "reason": "scipy_return",
+          "success": false,
+          "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+          "cpu_seconds": 3.2327954619999844,
+          "wall_seconds": 3.4664226449094713
+        },
+        {
+          "sweep": 9,
+          "block": 2,
+          "nll": 2.710684458768808,
+          "iterations": 150,
+          "evaluations": 161,
+          "reason": "scipy_return",
+          "success": false,
+          "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+          "cpu_seconds": 4.428389511999995,
+          "wall_seconds": 4.610675266012549
+        },
+        {
+          "sweep": 9,
+          "block": 1,
+          "nll": 2.711700191792799,
+          "iterations": 150,
+          "evaluations": 167,
+          "reason": "scipy_return",
+          "success": false,
+          "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+          "cpu_seconds": 4.7512089820000085,
+          "wall_seconds": 4.952338590752333
+        },
+        {
+          "sweep": 9,
+          "block": 3,
+          "nll": 2.6994576362383977,
+          "iterations": 150,
+          "evaluations": 157,
+          "reason": "scipy_return",
+          "success": false,
+          "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+          "cpu_seconds": 3.2687737509999977,
+          "wall_seconds": 3.332409004215151
+        },
+        {
+          "sweep": 10,
+          "block": 0,
+          "nll": 2.70002655716252,
+          "iterations": 150,
+          "evaluations": 158,
+          "reason": "scipy_return",
+          "success": false,
+          "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+          "cpu_seconds": 3.162512571999997,
+          "wall_seconds": 3.9264955329708755
+        },
+        {
+          "sweep": 10,
+          "block": 2,
+          "nll": 2.7106773250350926,
+          "iterations": 150,
+          "evaluations": 165,
+          "reason": "scipy_return",
+          "success": false,
+          "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+          "cpu_seconds": 4.444525056000003,
+          "wall_seconds": 4.918992876075208
+        },
+        {
+          "sweep": 10,
+          "block": 1,
+          "nll": 2.7116944620757257,
+          "iterations": 150,
+          "evaluations": 165,
+          "reason": "scipy_return",
+          "success": false,
+          "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+          "cpu_seconds": 4.488545039000002,
+          "wall_seconds": 4.567226081620902
+        },
+        {
+          "sweep": 10,
+          "block": 3,
+          "nll": 2.699454840283984,
+          "iterations": 150,
+          "evaluations": 159,
+          "reason": "scipy_return",
+          "success": false,
+          "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+          "cpu_seconds": 3.1047188860000006,
+          "wall_seconds": 3.266543885692954
+        },
+        {
+          "sweep": 11,
+          "block": 0,
+          "nll": 2.7000246991273755,
+          "iterations": 150,
+          "evaluations": 158,
+          "reason": "scipy_return",
+          "success": false,
+          "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+          "cpu_seconds": 3.0907085540000026,
+          "wall_seconds": 3.388223629910499
+        },
+        {
+          "sweep": 11,
+          "block": 2,
+          "nll": 2.710670946291293,
+          "iterations": 150,
+          "evaluations": 162,
+          "reason": "scipy_return",
+          "success": false,
+          "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+          "cpu_seconds": 4.168644788000023,
+          "wall_seconds": 4.3558328612707555
+        },
+        {
+          "sweep": 11,
+          "block": 1,
+          "nll": 2.711690046609825,
+          "iterations": 150,
+          "evaluations": 163,
+          "reason": "scipy_return",
+          "success": false,
+          "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+          "cpu_seconds": 4.383799371999999,
+          "wall_seconds": 5.0301394439302385
+        },
+        {
+          "sweep": 11,
+          "block": 3,
+          "nll": 2.6994523715648002,
+          "iterations": 150,
+          "evaluations": 158,
+          "reason": "scipy_return",
+          "success": false,
+          "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+          "cpu_seconds": 3.173059950999999,
+          "wall_seconds": 3.460049563087523
+        },
+        {
+          "sweep": 12,
+          "block": 0,
+          "nll": 2.700023135348701,
+          "iterations": 150,
+          "evaluations": 161,
+          "reason": "scipy_return",
+          "success": false,
+          "message": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+          "cpu_seconds": 3.158084527999989,
+          "wall_seconds": 3.629187363665551
+        },
+        {
+          "sweep": 12,
+          "block": 2,
+          "nll": 2.710676264120095,
+          "iterations": 6,
+          "evaluations": 10,
+          "reason": "cpu_limit",
+          "success": false,
+          "message": "Last accepted iterate; interrupted trial discarded",
+          "cpu_seconds": 0.26232769999998595,
+          "wall_seconds": 0.2970310333184898
+        }
+      ],
+      "packet_array_content_bytes": 6162000,
+      "stop": "cpu_limit"
+    }
+  },
+  "gate": null,
+  "charged_prefix_cpu_seconds": 0.0,
+  "own_cpu_seconds": 240.162172791,
+  "attributed_cpu_seconds": 240.16218059599998,
+  "wall_seconds": 294.9640505150892,
+  "peak_process_rss_kib": 553240,
+  "full_record_training_access": false,
+  "global_training_bitpacked_bytes": 0,
+  "source": {
+    "commit": "55d012669082cff0e3cb43f9c119757870eb15d5",
+    "engine_commit": "ff56fb9a6f53d027f373ec1c319afce36c967815",
+    "script_sha256": "42134365e11842d4b1c202d747b85ec61b451d8f4058a6418506387e66a541fa",
+    "protocol_sha256": "63c32ea35677aaf175b0f7a0738ad3475f2dde392d91d5565fc75da88e62795e",
+    "engine_source_sha256": {
+      "src/quantum_swarms/physics.py": "772878a67d51097dd5a6fecb431ecb4cc2b77fcf31c05affc1d4bf40e5c863b8",
+      "src/quantum_swarms/pauli_summary.py": "6dcfd983cf02ef99bd80f8a03e92c906b46617925d1962ac15d6d9322bbe23db",
+      "src/quantum_swarms/bayesian_design.py": "a435112874f3671eeeed63ab9db06837110a9a0564b70412487e85d19833b4da",
+      "src/quantum_swarms/_source_paths.py": "397c12e1f939192e5674f85a0e5c337c1316994cb2cb8af0ae88da72a43efa91",
+      "src/quantum_swarms/_window_widths.py": "3f5f4c6bb1e39e20319728b2167d5e7136ac4df3e72e5428abd036cd49ce5d2c",
+      "src/quantum_swarms/board.py": "648c5693da237fdd3a31a7f6f35501ce74c21a674c9d8209664a96c480343de7",
+      "src/quantum_swarms/reporting.py": "96c0cd67baa3a384b5939a950d115dc2080540fafc33a8eb0aed309781a6c68d",
+      "src/quantum_swarms/context_sharing.py": "98cf7f10cdfe1c413512dbacf6a2cf207330d7bc13c26753f0322b57b833a0c9",
+      "src/quantum_swarms/parallel_readout.py": "e648057f59efa51d40e6dd0f45cf939a6ee5d770940a37b7c4f46f3dc8e73a9c",
+      "src/quantum_swarms/__init__.py": "c220fa88fd94d2cf81672484a623e86eb6872119ef5209bdb461e4f2f9a635ba",
+      "src/quantum_swarms/window_fit.py": "48b4920182e638cfcf01cb481e58bfb357854e63b955e6c3e6369356b07a9dd5",
+      "src/quantum_swarms/bitstring_fit.py": "0632cc76e9cb816c9b6236bc276f2bc6bf37688819ccbd35f8566423b142a6c8",
+      "src/quantum_swarms/model.py": "ddc068e180c50ad3f1fd1fbf70763f2c320887bfff0b2617b4450d545cd70e0a",
+      "src/quantum_swarms/lab.py": "ce1fffdef2c11acbe6e5d75386f425411f3a4c06def186cfc0ddd146f29ad8b5",
+      "src/quantum_swarms/verdicts.py": "8afcf03add689d8288f401e7cb2bb29fe72df08daff7204c84ea76187a331d7a",
+      "src/quantum_swarms/joint_mps.py": "c0d9762cb3edd4ed798f92d3f54655a3882f314812b8bd084e811d5b4c961397",
+      "src/quantum_swarms/local_relay.py": "9f72fbba41dc880dc59e7a9bce8579dbf723c942679585dfa0b121ed3eb837d1",
+      "src/quantum_swarms/controls.py": "21fa6cf5740db9955cb898e379ab3094ffa38f7b9b43a7c4a937fc3784648b54",
+      "src/quantum_swarms/provenance.py": "b602b9f378952bd6cb3df90d633db3384a73cb21260df11d2f4f103939576455",
+      "src/quantum_swarms/regional_mixed.py": "f6049ee82f2941342ee21cf035341f6b68f6292cd23865320a6a09e11b424c52",
+      "src/quantum_swarms/constructive_init.py": "81b9718542ed250b11ccd1a59304e252e8d2a5a736f2194b6318fc4c0463a1dc",
+      "src/quantum_swarms/simulation.py": "4f4626c834d5768a5944594c82aa67e5f54a96cda9ac67559e643a8fe9132165",
+      "src/quantum_swarms/cli.py": "2cae1b707e1290d42f53dd0168ff37a65416e9b543f6fe94664fd0367c3d5b5b",
+      "src/quantum_swarms/worker_execution.py": "5afb3514eb56cca4445ca90442aac37e3147f1306d7590bf0efad0bbc525bce9",
+      "src/quantum_swarms/parity_projection.py": "be2abb9053a2f916098352532935935b0ba1446c5d89d4a41d64dbcfdbaaa3be",
+      "src/quantum_swarms/regional_queries.py": "12564e30ad458ccac15021e5a30424c29d8aaf67f103870131e13f8c980f6f26",
+      "src/quantum_swarms/transfer_targets.py": "ab3829d4dd154660fd60ef53b4256f55cdc58bf289160ea7297e8b37ae21e0af",
+      "src/quantum_swarms/mps_backend.py": "0c8eb58c15dcc6030f71848d68aa8627f953f6b967d98899ef8f7f10fb06fe31",
+      "src/quantum_swarms/information.py": "2d33a09923cd66f0506207b48a71568234b0e54799792d3e3fa7a83fe043101a",
+      "src/quantum_swarms/recoverability.py": "ef48853a637d2282e2944f20c57eff8ae71d9b7cd49158c1a44a3abf0cd0cf3e",
+      "src/quantum_swarms/agents.py": "9a157a631649fcccb00e39bf55432729810f46024ee8084c6870e36a72c26c77"
+    },
+    "affinity": [
+      1
+    ],
+    "load": [
+      34.7216796875,
+      34.04931640625,
+      29.36669921875
+    ]
+  },
+  "candidate_sha256": "71b013838599821d8cc0fb933d10fe33802e07286692b201836dd5568a3462cd"
+}

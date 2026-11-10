@@ -42,3 +42,30 @@ core. Use a separate checkout of that exact commit for reproduction.
 New protocols, commands, results and remaining limitations belong here. Learners
 receive training data only; validation decisions freeze before privileged scoring.
 Shared-host CPU work is measured, but controlled wall-time scaling is not claimed.
+
+## Reproduce new work
+
+Check out the pinned public engine and run its `uv sync --extra research --locked`.
+Set `QS_ENGINE_ROOT` to that checkout's absolute path and use its Python environment:
+
+```bash
+export QS_ENGINE_ROOT=/absolute/path/to/quantumSwarms-at-ff56fb9
+"$QS_ENGINE_ROOT/.venv/bin/python" paper/revision/scripts/integrated_screen.py prepare --case integrable --folder experiments/revision-new/integrable
+"$QS_ENGINE_ROOT/.venv/bin/python" paper/revision/scripts/integrated_screen.py fit --arm central_block --folder experiments/revision-new/integrable
+"$QS_ENGINE_ROOT/.venv/bin/python" paper/revision/scripts/integrated_screen.py fit --arm fixed_relay --folder experiments/revision-new/integrable
+# Complete those baselines for integrable, chaotic and gapped_complex first.
+"$QS_ENGINE_ROOT/.venv/bin/python" paper/revision/scripts/integrated_screen.py fit --arm adaptive --folder experiments/revision-new/integrable
+"$QS_ENGINE_ROOT/.venv/bin/python" paper/revision/scripts/integrated_screen.py fit --arm joint --folder experiments/revision-new/integrable
+# After all four arms in all three cases: freeze every selection before scoring.
+"$QS_ENGINE_ROOT/.venv/bin/python" paper/revision/scripts/integrated_screen.py freeze --folder experiments/revision-new/integrable
+"$QS_ENGINE_ROOT/.venv/bin/python" paper/revision/scripts/integrated_screen.py score --folder experiments/revision-new/integrable
+```
+
+The archived launch JSONs preserve all executed arguments/affinities. New output
+folders refuse silent overwriting. Data/acquisition belong to `prepare`; fitting
+does not open the trusted reference. This is process/API discipline, not a
+filesystem security boundary. The hybrid runner can read archived full records
+to form regional histograms even when its gate does not invoke full-record
+likelihood. Its metadata's full-record flag describes likelihood use, not an
+absence of filesystem access. Packet bytes are array-content accounting; no
+network traffic, private storage or total communication reduction is measured.

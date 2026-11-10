@@ -1,0 +1,22 @@
+{
+  "python": "3.12.3",
+  "platform": "Linux-6.8.0-142-generic-x86_64-with-glibc2.39",
+  "packages": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "jax": "0.12.0.1",
+    "quimb": "1.15.0",
+    "matplotlib": "3.11.2"
+  },
+  "engine_repository": "https://github.com/hcekne/quantumSwarms",
+  "engine_path_at_execution": "/home/aihans/worktrees/quantumSwarms-bitstrings",
+  "engine_commit": "ff56fb9a6f53d027f373ec1c319afce36c967815",
+  "fit_affinity": [
+    0,
+    1,
+    2
+  ],
+  "max_concurrent_runs": 3,
+  "blas_threads": 1,
+  "no_provider_calls": true
+}

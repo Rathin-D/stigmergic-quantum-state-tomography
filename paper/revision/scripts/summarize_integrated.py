@@ -6,6 +6,7 @@ import importlib.metadata
 import json
 import platform
 import shutil
+import subprocess
 from pathlib import Path
 
 import matplotlib
@@ -45,12 +46,13 @@ def summarize(folder, out):
           "allocation_copies": 622080})
     fig, axes = plt.subplots(1, 3, figsize=(11, 3.9), layout="constrained")
     colors = {"central_block": "#8758a3", "fixed_relay": "#b46046", "joint": "#167b85", "adaptive": "#286bb5"}
+    labels = {"central_block": "Central blocks", "fixed_relay": "Fixed local relay",
+              "joint": "Always full-record", "adaptive": "Observed gate"}
+    markers = {"central_block": "s", "fixed_relay": "o", "joint": "D", "adaptive": "^"}
     for ax, case in zip(axes, CASES, strict=True):
         for row in (r for r in rows if r["case"] == case):
-            ax.scatter(row["cpu_seconds"], row["fidelity"], s=65, color=colors[row["arm"]], label=row["arm"])
-            ax.annotate(row["arm"], (row["cpu_seconds"], row["fidelity"]),
-                        xytext=(-5, 7 if row["arm"] in ("joint", "central_block") else -14),
-                        textcoords="offset points", ha="right", fontsize=7)
+            ax.scatter(row["cpu_seconds"], row["fidelity"], s=65, color=colors[row["arm"]],
+                       marker=markers[row["arm"]], label=labels[row["arm"]], alpha=.9)
         ax.set_title(case.replace("_", " "))
         ax.set_ylim(-.04, 1.08)
         ax.set_xlim(0, max(265, max(r["cpu_seconds"] for r in rows) + 10))
@@ -58,6 +60,7 @@ def summarize(folder, out):
         ax.grid(alpha=.2)
         ax.spines[["top", "right"]].set_visible(False)
     axes[0].set_ylabel("Whole-state squared fidelity")
+    axes[0].legend(loc="center left", fontsize=8)
     fig.suptitle("SIMULATED development: quality versus charged computation\n"
                  "One acquisition per preparation; serial schedule replay; shared host", fontsize=11)
     fig.savefig(out / "quality-cost.png", dpi=170)
@@ -78,6 +81,29 @@ def summarize(folder, out):
           "no_provider_calls": True})
     for p in (out / "source").rglob("*.py"):
         assert sha(p) == sha(ROOT / p.relative_to(out / "source"))
+    # Fit launches precede a heldout-API fix; preserve their exact code versions.
+    launch_sources = []
+    for case in CASES:
+        launch_sources.append(json.loads((folder / case / "source.json").read_text()))
+        launch_sources.extend(json.loads((folder / case / arm / "fit.json").read_text())["source"]
+                              for arm in ARMS)
+    checked = set()
+    for record in launch_sources:
+        for name, expected in (("paper/revision/scripts/integrated_screen.py", record["script_sha256"]),
+                               ("paper/revision/INTEGRATED_PROTOCOL.md", record["protocol_sha256"])):
+            key = (record["commit"], name)
+            if key in checked:
+                continue
+            blob = subprocess.check_output(["git", "show", record["commit"] + ":" + name], cwd=ROOT)
+            import hashlib
+
+            assert hashlib.sha256(blob).hexdigest() == expected
+            dest = out / "source_versions" / record["commit"] / name
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_bytes(blob)
+            checked.add(key)
+    for name, expected in launch_sources[0]["engine_source_sha256"].items():
+        assert sha(ENGINE / name) == expected
     write(out / "checksums.json", {str(p.relative_to(out)): sha(p) for p in out.rglob("*")
                                    if p.is_file() and p.name != "checksums.json"})
     print(json.dumps(rows, indent=2))

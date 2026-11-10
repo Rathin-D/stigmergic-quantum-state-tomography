@@ -1,0 +1,53 @@
+[
+  {
+    "case": "integrable",
+    "returncode": 0,
+    "seconds": 9.007728629745543,
+    "command": [
+      "taskset",
+      "-c",
+      "0",
+      "/home/aihans/worktrees/quantumSwarms-bitstrings/.venv/bin/python",
+      "paper/revision/scripts/integrated_screen.py",
+      "prepare",
+      "--case",
+      "integrable",
+      "--folder",
+      "experiments/revision-20261110/integrable"
+    ]
+  },
+  {
+    "case": "chaotic",
+    "returncode": 0,
+    "seconds": 8.99468030501157,
+    "command": [
+      "taskset",
+      "-c",
+      "1",
+      "/home/aihans/worktrees/quantumSwarms-bitstrings/.venv/bin/python",
+      "paper/revision/scripts/integrated_screen.py",
+      "prepare",
+      "--case",
+      "chaotic",
+      "--folder",
+      "experiments/revision-20261110/chaotic"
+    ]
+  },
+  {
+    "case": "gapped_complex",
+    "returncode": 0,
+    "seconds": 13.381852515041828,
+    "command": [
+      "taskset",
+      "-c",
+      "2",
+      "/home/aihans/worktrees/quantumSwarms-bitstrings/.venv/bin/python",
+      "paper/revision/scripts/integrated_screen.py",
+      "prepare",
+      "--case",
+      "gapped_complex",
+      "--folder",
+      "experiments/revision-20261110/gapped_complex"
+    ]
+  }
+]

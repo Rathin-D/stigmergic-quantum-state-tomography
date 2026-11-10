@@ -1,0 +1,9 @@
+{"sweep": 0, "global_training_nll": 2.174045300373285, "cpu_seconds": 42.866907854}
+{"sweep": 1, "global_training_nll": 2.174045477482812, "cpu_seconds": 45.13335525}
+{"sweep": 0, "global_training_nll": 2.174038777669479, "cpu_seconds": 14.750524489}
+{"sweep": 1, "global_training_nll": 2.1740331723056165, "cpu_seconds": 29.595834597}
+{"sweep": 2, "global_training_nll": 2.1740300678742677, "cpu_seconds": 44.700676767}
+{"sweep": 3, "global_training_nll": 2.174027571322464, "cpu_seconds": 59.69863806600001}
+{"sweep": 4, "global_training_nll": 2.1740260254440718, "cpu_seconds": 74.31334121700002}
+{"sweep": 5, "global_training_nll": 2.1740256355402425, "cpu_seconds": 88.953054385}
+{"sweep": 6, "global_training_nll": 2.174025677027519, "cpu_seconds": 103.83409721500001}
