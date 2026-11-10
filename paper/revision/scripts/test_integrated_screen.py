@@ -1,0 +1,57 @@
+"""Independent numerical checks for new policy/control code."""
+
+import numpy as np
+from integrated_screen import (
+    MaskedProblem,
+    WindowLikelihood,
+    gate_gain,
+    make_local_packet,
+    marginal_probabilities,
+)
+from quantum_swarms.bitstring_fit import local_counts, patterns
+from quantum_swarms.physics import MPS, basis
+from quantum_swarms.transfer_targets import random_mps
+
+
+def test_masked_global_gradient_and_frozen_coordinates():
+    state = random_mps(6, 3, 109).tensors
+    axes = patterns(6, 4)
+    bits = np.random.default_rng(5).integers(0, 2, (81, 20, 6), dtype=np.uint8)
+    problem = WindowLikelihood(make_local_packet(state, local_counts(bits, axes, 4), 0, 5), eta=1e-9)
+    masked = MaskedProblem(problem, 2, 3)
+    rng = np.random.default_rng(21)
+    x = masked.initial_vector + .01 * rng.normal(size=masked.initial_vector.shape)
+    direction = rng.normal(size=x.shape)
+    _, grad = masked.value_and_grad(x)
+    h = 1e-6
+    numerical = (masked.value_and_grad(x + h * direction)[0]
+                 - masked.value_and_grad(x - h * direction)[0]) / (2 * h)
+    np.testing.assert_allclose(grad @ direction, numerical, rtol=1e-6, atol=2e-8)
+    tensors = problem.tensors(masked.vector(x))
+    for i in (0, 1, 4, 5):
+        np.testing.assert_array_equal(tensors[i], state[i])
+    full_x = masked.vector(x)
+    value, gradient = problem.value_and_grad(full_x)
+    np.testing.assert_allclose(masked.value_and_grad(x)[0], value)
+    np.testing.assert_array_equal(masked.value_and_grad(x)[1], gradient[masked.slice])
+
+
+def test_regional_predictions_match_independent_dense_projectors():
+    state = random_mps(8, 3, 913).tensors
+    axes = np.random.default_rng(14).integers(0, 3, (3, 8))
+    p = marginal_probabilities(state, 0, axes)
+    psi = MPS(state).to_dense()
+    for j, row in enumerate(axes):
+        u = basis(''.join('XYZ'[a] for a in row))
+        expected = (1 - 1e-9) * abs(u.conj().T @ psi)**2 + 1e-9 / 256
+        np.testing.assert_allclose(p[j], expected, atol=1e-13)
+
+
+def test_gate_responds_to_predictive_gain_and_preserves_physical_shots():
+    rng = np.random.default_rng(80)
+    noise = rng.normal(scale=.05, size=(81, 128))
+    assert gate_gain(noise + .08)["escalate"]
+    assert not gate_gain(noise - .08)["escalate"]
+    assert not gate_gain(noise + .001)["escalate"]
+    expected = np.sqrt(noise.var(axis=1, ddof=1).sum() / (81**2 * 128))
+    np.testing.assert_allclose(gate_gain(noise)["paired_stratified_se"], expected)
