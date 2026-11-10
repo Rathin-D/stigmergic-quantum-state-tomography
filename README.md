@@ -6,6 +6,10 @@ Regional learners, each with access only to the measurement data of its own stre
 disjoint parts of one shared matrix product state (MPS) and coordinate only through that shared state. This
 repository contains everything needed to check the numbers in the paper and to regenerate its figures.
 
+The [current revision programme](paper/revision/README.md) includes the
+[large-system central controls and matched two-worker benchmarks](paper/revision/LARGE_BLOCK_RESULTS.md),
+with full inputs, endpoints and generated manuscript tables.
+
 ## Layout
 
 | Folder | Contents |
@@ -16,6 +20,7 @@ repository contains everything needed to check the numbers in the paper and to r
 | `benchmark/guo_yang/results/` | The result tables cited in the paper. Each folder has a `FINDINGS.md` (setup, exact command, numbers, failures) and the raw summary tables |
 | `paper/figures/` | One script per figure (`make_figN.py`), each reading only the committed result tables |
 | `paper/NUMBERS.md` | Every number quoted in the paper, with the file and table it comes from |
+| `paper/revision/` | Matched-record rescue, central-block controls, frozen protocols, new results and validation |
 | `theory/` | Checks for the identifiability results (dimension count for the N >= 47 ambiguity, second-order flatness, shot law), with their data |
 | `benchmark/paper_assets/style/` | The matplotlib style used by all figures |
 
@@ -29,7 +34,8 @@ pip install -r requirements.txt
 python benchmark/guo_yang/test_mixed_fit.py --hans core      # should end with ALL OK
 ```
 
-All scripts take `--hans core` (the path of the core package).
+The original benchmark scripts use `--hans core` (the path of the core package).
+Revision scripts use the [pinned numerical environment](paper/revision/README.md#reproduction-and-sources).
 
 ## Regenerate the figures
 
@@ -54,6 +60,7 @@ ranges, labels) are collected at the top of each script. `make_fig1.py` builds t
 | IBM ring predictions (Fig. 4a,b) | `hardware-ibm-ring-20261103`, `hardware-ibm-scan-20261103`, `mixed-sim-ibm-20261103`, `ring-sim-20261103` | `ibm_ring.py`, `hardware_ibm.py`, `ring_fit.py` |
 | Quench reconstruction (Fig. 4c) | `quench-20261104` | `overnight.py` (plan `quench`), `families.py` |
 | Boundary communication studies (Supplement) | `comm-*` | `comm_test.py` |
+| N256–1024 central-block and identical-output execution controls (Supplement) | `paper/revision/results/large-blocks-20261110` | `paper/revision/scripts/run_large_blocks.py` |
 
 Labels used throughout the tables: SIMULATED (known target state) and MEASURED (IBM hardware data). Per-qubit
 fidelity is F^(1/N); whole-state fidelity F is reported alongside it.

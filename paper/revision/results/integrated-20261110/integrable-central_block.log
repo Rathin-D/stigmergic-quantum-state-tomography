@@ -1,0 +1,5 @@
+{"sweep": 0, "global_training_nll": 2.5417534394203574, "cpu_seconds": 49.462653481000004}
+{"sweep": 1, "global_training_nll": 2.5409365526832777, "cpu_seconds": 97.834658637}
+{"sweep": 2, "global_training_nll": 2.5407865114373, "cpu_seconds": 146.24192531699998}
+{"sweep": 3, "global_training_nll": 2.540730144393923, "cpu_seconds": 194.661560229}
+{"sweep": 4, "global_training_nll": 2.5407012820369643, "cpu_seconds": 240.18362774599998}

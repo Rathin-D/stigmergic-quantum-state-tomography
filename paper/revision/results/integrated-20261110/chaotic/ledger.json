@@ -1,0 +1,38 @@
+{
+  "kind": "SIMULATED_DEVELOPMENT",
+  "case": "chaotic",
+  "rng_scheme": "split_v1",
+  "training_copies_replayed": 165888,
+  "phases": {
+    "train": {
+      "copies": 165888,
+      "seed": "replayed original November 8 training stream",
+      "sha256": "b4292f12200773cc1742fc14e5d5ada8781531cf08511ee7ebecd41a8e57b2d2"
+    },
+    "validation": {
+      "copies": 20736,
+      "seed": [
+        20261110,
+        2,
+        1,
+        0
+      ],
+      "sha256": "cb71c1ca46803da435860de9c8fca76546d7455121480c2a0b17a8d736092730"
+    },
+    "test": {
+      "copies": 20736,
+      "seed": [
+        20261110,
+        3,
+        1,
+        0
+      ],
+      "sha256": "9f57670834e7f73ec8ace47fec82d92e6cac3e91a8cb41c6efd10c4c6c8b9625"
+    }
+  },
+  "all_arms_share_acquisitions": true,
+  "allocation_copies": 207360,
+  "new_copies": 41472,
+  "cpu_seconds": 4.903548815,
+  "wall_seconds": 6.848985231947154
+}

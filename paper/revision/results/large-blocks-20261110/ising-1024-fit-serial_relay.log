@@ -1,0 +1,4 @@
+{"pass": 1, "training_nll": 1.0618676147159098, "cpu_seconds": 65.816515141, "wall_seconds": 60.58766244072467}
+{"pass": 2, "training_nll": 1.0616353803859884, "cpu_seconds": 107.499038669, "wall_seconds": 102.83402748592198}
+{"pass": 3, "training_nll": 1.0616315268401597, "cpu_seconds": 150.058730492, "wall_seconds": 146.70637522777542}
+{"pass": 4, "training_nll": 1.061630250600456, "cpu_seconds": 192.150328716, "wall_seconds": 189.77209332305938}

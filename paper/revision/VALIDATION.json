@@ -1,0 +1,62 @@
+{
+  "imported_evidence_hashes_verified": true,
+  "nominal_cap32_jobs_verified": 18,
+  "actual_max_bond_in_those_jobs": 16,
+  "new_control_policy_tests_passed": 5,
+  "numerical_checks": [
+    "masked full-observation gradient finite differences and frozen-coordinate preservation",
+    "regional Born probabilities versus independent dense projectors",
+    "paired gate score and physical-shot variance",
+    "raw-observation discrepancy detection and GHZ-sign blind-spot fixture"
+  ],
+  "pdf_compiler": "Tectonic0.17.0 official release, x86_64 musl binary",
+  "pdf_sources_built": [
+    "main.tex",
+    "supplement.tex"
+  ],
+  "pdf_text_inspection": {
+    "main_pages": 8,
+    "supplement_pages": 23,
+    "replacement_characters": 0,
+    "new_evidence_numbers_present": true,
+    "rescue_figure_visually_inspected": true,
+    "unresolved_citations": 0
+  },
+  "legacy_historical_full_suite": "Public numerical dependency passed952 tests before this revision; not a new full-suite reproduction in this manuscript repository.",
+  "primary_development_results": "All12 arm/case outcomes frozen and scored; regional gate failed hard cases; no confirmation panel launched.",
+  "independent_fidelity_crosschecks": {
+    "selected_quimb_fidelity_crosschecks": 12,
+    "maximum_absolute_error": 4.107825191113079e-15,
+    "no_new_fits_or_copies": true
+  },
+  "editorial_revision": "Contribution-first summaries; repeated caveats consolidated; numerical evidence preserved.",
+  "large_system_controls": {
+    "primary_fits": 18,
+    "kernel_cache_tests_passed": 5,
+    "scaled_overlap_tests_passed": 3,
+    "n64_smoke_methods": 5,
+    "byte_identical_n1024_execution_pairs": 2,
+    "selected_fidelity_checks": 18,
+    "maximum_absolute_fidelity_discrepancy": 1.6986412276764895e-14,
+    "frozen_checkpoint_hashes_verified": 61,
+    "kind": "SIMULATED_EXACT_PROBABILITY",
+    "physical_copies": 0,
+    "fitting_cpu_seconds": 2863.258224529,
+    "pdf_checks": {
+      "manuscript": {
+        "pages": 8,
+        "replacement_characters": 0,
+        "unresolved_citation_markers": 0,
+        "new_execution_numbers_present": true
+      },
+      "supplement": {
+        "pages": 23,
+        "replacement_characters": 0,
+        "unresolved_citation_markers": 0,
+        "new_execution_numbers_present": true,
+        "table_page": 23
+      },
+      "new_figure_and_tables_visually_inspected": true
+    }
+  }
+}

@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/aihans/worktrees/stigmergic-qst-manuscript/paper/revision/scripts/integrated_screen.py", line 382, in <module>
+    freeze(args.folder)
+  File "/home/aihans/worktrees/stigmergic-qst-manuscript/paper/revision/scripts/integrated_screen.py", line 339, in freeze
+    "validation_nll": float(-logs(load(path), axes, bits).mean())}
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/aihans/worktrees/stigmergic-qst-manuscript/paper/revision/scripts/integrated_screen.py", line 321, in logs
+    return np.stack([joint_log_probabilities(tensors, ''.join('XYZ'[a] for a in row), values, eta=1e-9)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: joint_log_probabilities() got an unexpected keyword argument 'eta'

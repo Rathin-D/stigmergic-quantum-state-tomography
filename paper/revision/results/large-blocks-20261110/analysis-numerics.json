@@ -1,0 +1,11 @@
+{
+  "written_utc": "2026-11-10T17:30:21.006833+00:00",
+  "before_panel_scoring": true,
+  "reason": "Use scaled overlap contractions to retain log fidelity and geometric per-site fidelity when whole-state float64 fidelity underflows. Primary fitting, endpoint selection and matching-prefix rule unchanged.",
+  "source_sha256": {
+    "summarize_large_blocks.py": "0ef4745463d9a86828cf72db43192c0439d31de5de422f25c5338b967cf8e07d",
+    "verify_large_blocks.py": "db7742bd22c2dfef7d869e1c1df0380a6321c834ca9b91c52a0519d66466ce5f",
+    "test_large_overlap.py": "a81c2399c6429555f026ca0f6892216f8ece4c2fc160bd2f5da1f15bfbc53d66",
+    "make_large_block_tables.py": "111e7206394fdf654de589c802663095a2bf961aa5e76f0b52e11b6756051e72"
+  }
+}

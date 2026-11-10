@@ -1,0 +1,9 @@
+{
+  "methods": {
+    "serial_relay": "e3ea5b30b1ef12bd5dee8312c6be3e1e5681e48e9e0e0ed342c9baf7b7d310bc",
+    "whole": "0216d52f29ca2afbd3e21c00119259db525dd5979bd711f827c5c260a552d89d",
+    "full_blocks": "e5c5a2611a4dee412da6e8c00d9a77dd1935a681c11962282f393d72430d4ab0",
+    "parallel_relay": "e3ea5b30b1ef12bd5dee8312c6be3e1e5681e48e9e0e0ed342c9baf7b7d310bc",
+    "live_blocks": "adaed4117a36b6e414a0b103d149b84aa814defa963c7a3871942345a740ef25"
+  }
+}

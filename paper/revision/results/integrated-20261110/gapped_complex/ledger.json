@@ -1,0 +1,43 @@
+{
+  "kind": "SIMULATED_DEVELOPMENT",
+  "case": "gapped_complex",
+  "rng_scheme": "split_v1",
+  "training_copies_replayed": 0,
+  "phases": {
+    "train": {
+      "copies": 165888,
+      "seed": [
+        20261110,
+        1,
+        2,
+        0
+      ],
+      "sha256": "a9e2d6ba13866970db1233c1456a84e852fe7959bb11c3b4a4185819aae21f04"
+    },
+    "validation": {
+      "copies": 20736,
+      "seed": [
+        20261110,
+        2,
+        2,
+        0
+      ],
+      "sha256": "2b4dcde05ea9d82f2e48ddbc7d04d984d3b0068a57a38222a81e00f5af6cf91b"
+    },
+    "test": {
+      "copies": 20736,
+      "seed": [
+        20261110,
+        3,
+        2,
+        0
+      ],
+      "sha256": "c23627095c496ffd8c7e1940bec69db49402fb235a91189ef67626caf1483cea"
+    }
+  },
+  "all_arms_share_acquisitions": true,
+  "allocation_copies": 207360,
+  "new_copies": 207360,
+  "cpu_seconds": 9.020332188000001,
+  "wall_seconds": 11.716857707127929
+}

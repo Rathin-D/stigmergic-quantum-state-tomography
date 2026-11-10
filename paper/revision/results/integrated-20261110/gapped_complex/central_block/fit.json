@@ -1,0 +1,334 @@
+{
+  "arm": "central_block",
+  "info": {
+    "cpu_seconds": 240.195930114,
+    "wall_seconds": 343.47296887170523,
+    "history": [
+      {
+        "sweep": 0,
+        "global_training_nll": 2.174047083663112,
+        "cpu_seconds": 49.086732277
+      },
+      {
+        "sweep": 1,
+        "global_training_nll": 2.174040566944835,
+        "cpu_seconds": 97.568259446
+      },
+      {
+        "sweep": 2,
+        "global_training_nll": 2.1740358548916823,
+        "cpu_seconds": 145.994906292
+      },
+      {
+        "sweep": 3,
+        "global_training_nll": 2.174032711838585,
+        "cpu_seconds": 194.318365939
+      },
+      {
+        "sweep": 4,
+        "global_training_nll": 2.174030551504863,
+        "cpu_seconds": 240.19566849999998
+      }
+    ],
+    "turns": [
+      {
+        "sweep": 0,
+        "block": 0,
+        "nll": 2.174970480304084,
+        "iterations": 55,
+        "evaluations": 60,
+        "reason": "cpu_limit",
+        "success": false,
+        "message": "Last accepted iterate; interrupted trial discarded",
+        "cpu_seconds": 12.021668629999999,
+        "wall_seconds": 20.38465054286644
+      },
+      {
+        "sweep": 0,
+        "block": 1,
+        "nll": 2.1746495969793185,
+        "iterations": 106,
+        "evaluations": 114,
+        "reason": "cpu_limit",
+        "success": false,
+        "message": "Last accepted iterate; interrupted trial discarded",
+        "cpu_seconds": 12.032478458000002,
+        "wall_seconds": 15.761657757684588
+      },
+      {
+        "sweep": 0,
+        "block": 2,
+        "nll": 2.17419918725035,
+        "iterations": 106,
+        "evaluations": 115,
+        "reason": "cpu_limit",
+        "success": false,
+        "message": "Last accepted iterate; interrupted trial discarded",
+        "cpu_seconds": 12.032423734999998,
+        "wall_seconds": 18.127495129127055
+      },
+      {
+        "sweep": 0,
+        "block": 3,
+        "nll": 2.174047083663112,
+        "iterations": 114,
+        "evaluations": 123,
+        "reason": "cpu_limit",
+        "success": false,
+        "message": "Last accepted iterate; interrupted trial discarded",
+        "cpu_seconds": 12.063027116,
+        "wall_seconds": 18.432951346039772
+      },
+      {
+        "sweep": 1,
+        "block": 3,
+        "nll": 2.174045339003021,
+        "iterations": 115,
+        "evaluations": 121,
+        "reason": "cpu_limit",
+        "success": false,
+        "message": "Last accepted iterate; interrupted trial discarded",
+        "cpu_seconds": 12.102533995000002,
+        "wall_seconds": 18.354139948729426
+      },
+      {
+        "sweep": 1,
+        "block": 2,
+        "nll": 2.1740433257778204,
+        "iterations": 106,
+        "evaluations": 114,
+        "reason": "cpu_limit",
+        "success": false,
+        "message": "Last accepted iterate; interrupted trial discarded",
+        "cpu_seconds": 12.079588019000006,
+        "wall_seconds": 16.903169142082334
+      },
+      {
+        "sweep": 1,
+        "block": 1,
+        "nll": 2.1740418245476563,
+        "iterations": 108,
+        "evaluations": 114,
+        "reason": "cpu_limit",
+        "success": false,
+        "message": "Last accepted iterate; interrupted trial discarded",
+        "cpu_seconds": 12.062257200000005,
+        "wall_seconds": 16.775941277854145
+      },
+      {
+        "sweep": 1,
+        "block": 0,
+        "nll": 2.174040566944835,
+        "iterations": 105,
+        "evaluations": 114,
+        "reason": "cpu_limit",
+        "success": false,
+        "message": "Last accepted iterate; interrupted trial discarded",
+        "cpu_seconds": 12.071763403000006,
+        "wall_seconds": 13.01309866597876
+      },
+      {
+        "sweep": 2,
+        "block": 0,
+        "nll": 2.1740394022051066,
+        "iterations": 104,
+        "evaluations": 113,
+        "reason": "cpu_limit",
+        "success": false,
+        "message": "Last accepted iterate; interrupted trial discarded",
+        "cpu_seconds": 12.00633625399999,
+        "wall_seconds": 16.34325425559655
+      },
+      {
+        "sweep": 2,
+        "block": 1,
+        "nll": 2.1740385507329316,
+        "iterations": 106,
+        "evaluations": 114,
+        "reason": "cpu_limit",
+        "success": false,
+        "message": "Last accepted iterate; interrupted trial discarded",
+        "cpu_seconds": 12.10582362800001,
+        "wall_seconds": 17.21839143289253
+      },
+      {
+        "sweep": 2,
+        "block": 2,
+        "nll": 2.1740365857171944,
+        "iterations": 130,
+        "evaluations": 138,
+        "reason": "cpu_limit",
+        "success": false,
+        "message": "Last accepted iterate; interrupted trial discarded",
+        "cpu_seconds": 12.061842765999998,
+        "wall_seconds": 24.360182151198387
+      },
+      {
+        "sweep": 2,
+        "block": 3,
+        "nll": 2.1740358548916823,
+        "iterations": 106,
+        "evaluations": 115,
+        "reason": "cpu_limit",
+        "success": false,
+        "message": "Last accepted iterate; interrupted trial discarded",
+        "cpu_seconds": 12.083558675999996,
+        "wall_seconds": 13.965844274964184
+      },
+      {
+        "sweep": 3,
+        "block": 3,
+        "nll": 2.1740352122434534,
+        "iterations": 105,
+        "evaluations": 113,
+        "reason": "cpu_limit",
+        "success": false,
+        "message": "Last accepted iterate; interrupted trial discarded",
+        "cpu_seconds": 12.030644789999997,
+        "wall_seconds": 15.139027955010533
+      },
+      {
+        "sweep": 3,
+        "block": 2,
+        "nll": 2.1740341935352663,
+        "iterations": 111,
+        "evaluations": 120,
+        "reason": "cpu_limit",
+        "success": false,
+        "message": "Last accepted iterate; interrupted trial discarded",
+        "cpu_seconds": 12.072204714999998,
+        "wall_seconds": 20.775018017273396
+      },
+      {
+        "sweep": 3,
+        "block": 1,
+        "nll": 2.174033489904985,
+        "iterations": 105,
+        "evaluations": 112,
+        "reason": "cpu_limit",
+        "success": false,
+        "message": "Last accepted iterate; interrupted trial discarded",
+        "cpu_seconds": 12.016616058000011,
+        "wall_seconds": 15.736106414347887
+      },
+      {
+        "sweep": 3,
+        "block": 0,
+        "nll": 2.174032711838585,
+        "iterations": 117,
+        "evaluations": 124,
+        "reason": "cpu_limit",
+        "success": false,
+        "message": "Last accepted iterate; interrupted trial discarded",
+        "cpu_seconds": 12.068649533000013,
+        "wall_seconds": 20.743124997243285
+      },
+      {
+        "sweep": 4,
+        "block": 0,
+        "nll": 2.1740321786966628,
+        "iterations": 108,
+        "evaluations": 116,
+        "reason": "cpu_limit",
+        "success": false,
+        "message": "Last accepted iterate; interrupted trial discarded",
+        "cpu_seconds": 12.014277204999985,
+        "wall_seconds": 15.953889423981309
+      },
+      {
+        "sweep": 4,
+        "block": 1,
+        "nll": 2.1740316918230156,
+        "iterations": 105,
+        "evaluations": 114,
+        "reason": "cpu_limit",
+        "success": false,
+        "message": "Last accepted iterate; interrupted trial discarded",
+        "cpu_seconds": 12.10581886,
+        "wall_seconds": 15.274137516971678
+      },
+      {
+        "sweep": 4,
+        "block": 2,
+        "nll": 2.1740309597646394,
+        "iterations": 110,
+        "evaluations": 116,
+        "reason": "cpu_limit",
+        "success": false,
+        "message": "Last accepted iterate; interrupted trial discarded",
+        "cpu_seconds": 12.102214879999991,
+        "wall_seconds": 14.664564944803715
+      },
+      {
+        "sweep": 4,
+        "block": 3,
+        "nll": 2.174030551504863,
+        "iterations": 86,
+        "evaluations": 94,
+        "reason": "cpu_limit",
+        "success": false,
+        "message": "Last accepted iterate; interrupted trial discarded",
+        "cpu_seconds": 9.494863443000014,
+        "wall_seconds": 13.03741528140381
+      }
+    ],
+    "packet_array_content_bytes": 0,
+    "stop": "cpu_limit"
+  },
+  "gate": null,
+  "charged_prefix_cpu_seconds": 0.0,
+  "own_cpu_seconds": 240.22087610100002,
+  "attributed_cpu_seconds": 240.22088203200002,
+  "wall_seconds": 343.50522377714515,
+  "peak_process_rss_kib": 489416,
+  "full_record_training_access": false,
+  "global_training_bitpacked_bytes": 0,
+  "source": {
+    "commit": "876ce7b802f37901de9ec43eafb258b7dcdc40e2",
+    "engine_commit": "ff56fb9a6f53d027f373ec1c319afce36c967815",
+    "script_sha256": "42134365e11842d4b1c202d747b85ec61b451d8f4058a6418506387e66a541fa",
+    "protocol_sha256": "63c32ea35677aaf175b0f7a0738ad3475f2dde392d91d5565fc75da88e62795e",
+    "engine_source_sha256": {
+      "src/quantum_swarms/physics.py": "772878a67d51097dd5a6fecb431ecb4cc2b77fcf31c05affc1d4bf40e5c863b8",
+      "src/quantum_swarms/pauli_summary.py": "6dcfd983cf02ef99bd80f8a03e92c906b46617925d1962ac15d6d9322bbe23db",
+      "src/quantum_swarms/bayesian_design.py": "a435112874f3671eeeed63ab9db06837110a9a0564b70412487e85d19833b4da",
+      "src/quantum_swarms/_source_paths.py": "397c12e1f939192e5674f85a0e5c337c1316994cb2cb8af0ae88da72a43efa91",
+      "src/quantum_swarms/_window_widths.py": "3f5f4c6bb1e39e20319728b2167d5e7136ac4df3e72e5428abd036cd49ce5d2c",
+      "src/quantum_swarms/board.py": "648c5693da237fdd3a31a7f6f35501ce74c21a674c9d8209664a96c480343de7",
+      "src/quantum_swarms/reporting.py": "96c0cd67baa3a384b5939a950d115dc2080540fafc33a8eb0aed309781a6c68d",
+      "src/quantum_swarms/context_sharing.py": "98cf7f10cdfe1c413512dbacf6a2cf207330d7bc13c26753f0322b57b833a0c9",
+      "src/quantum_swarms/parallel_readout.py": "e648057f59efa51d40e6dd0f45cf939a6ee5d770940a37b7c4f46f3dc8e73a9c",
+      "src/quantum_swarms/__init__.py": "c220fa88fd94d2cf81672484a623e86eb6872119ef5209bdb461e4f2f9a635ba",
+      "src/quantum_swarms/window_fit.py": "48b4920182e638cfcf01cb481e58bfb357854e63b955e6c3e6369356b07a9dd5",
+      "src/quantum_swarms/bitstring_fit.py": "0632cc76e9cb816c9b6236bc276f2bc6bf37688819ccbd35f8566423b142a6c8",
+      "src/quantum_swarms/model.py": "ddc068e180c50ad3f1fd1fbf70763f2c320887bfff0b2617b4450d545cd70e0a",
+      "src/quantum_swarms/lab.py": "ce1fffdef2c11acbe6e5d75386f425411f3a4c06def186cfc0ddd146f29ad8b5",
+      "src/quantum_swarms/verdicts.py": "8afcf03add689d8288f401e7cb2bb29fe72df08daff7204c84ea76187a331d7a",
+      "src/quantum_swarms/joint_mps.py": "c0d9762cb3edd4ed798f92d3f54655a3882f314812b8bd084e811d5b4c961397",
+      "src/quantum_swarms/local_relay.py": "9f72fbba41dc880dc59e7a9bce8579dbf723c942679585dfa0b121ed3eb837d1",
+      "src/quantum_swarms/controls.py": "21fa6cf5740db9955cb898e379ab3094ffa38f7b9b43a7c4a937fc3784648b54",
+      "src/quantum_swarms/provenance.py": "b602b9f378952bd6cb3df90d633db3384a73cb21260df11d2f4f103939576455",
+      "src/quantum_swarms/regional_mixed.py": "f6049ee82f2941342ee21cf035341f6b68f6292cd23865320a6a09e11b424c52",
+      "src/quantum_swarms/constructive_init.py": "81b9718542ed250b11ccd1a59304e252e8d2a5a736f2194b6318fc4c0463a1dc",
+      "src/quantum_swarms/simulation.py": "4f4626c834d5768a5944594c82aa67e5f54a96cda9ac67559e643a8fe9132165",
+      "src/quantum_swarms/cli.py": "2cae1b707e1290d42f53dd0168ff37a65416e9b543f6fe94664fd0367c3d5b5b",
+      "src/quantum_swarms/worker_execution.py": "5afb3514eb56cca4445ca90442aac37e3147f1306d7590bf0efad0bbc525bce9",
+      "src/quantum_swarms/parity_projection.py": "be2abb9053a2f916098352532935935b0ba1446c5d89d4a41d64dbcfdbaaa3be",
+      "src/quantum_swarms/regional_queries.py": "12564e30ad458ccac15021e5a30424c29d8aaf67f103870131e13f8c980f6f26",
+      "src/quantum_swarms/transfer_targets.py": "ab3829d4dd154660fd60ef53b4256f55cdc58bf289160ea7297e8b37ae21e0af",
+      "src/quantum_swarms/mps_backend.py": "0c8eb58c15dcc6030f71848d68aa8627f953f6b967d98899ef8f7f10fb06fe31",
+      "src/quantum_swarms/information.py": "2d33a09923cd66f0506207b48a71568234b0e54799792d3e3fa7a83fe043101a",
+      "src/quantum_swarms/recoverability.py": "ef48853a637d2282e2944f20c57eff8ae71d9b7cd49158c1a44a3abf0cd0cf3e",
+      "src/quantum_swarms/agents.py": "9a157a631649fcccb00e39bf55432729810f46024ee8084c6870e36a72c26c77"
+    },
+    "affinity": [
+      2
+    ],
+    "load": [
+      32.79296875,
+      31.041015625,
+      26.623046875
+    ]
+  },
+  "candidate_sha256": "3ba7c75ec80efc31122abb913145d28bdfad0c85dd9a993ecb9c6140a91031c1"
+}

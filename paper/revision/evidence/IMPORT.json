@@ -1,0 +1,21 @@
+{
+  "kind": "IMPORTED_PREVIOUSLY_EXECUTED_SIMULATED_EVIDENCE",
+  "source_repository": "https://github.com/hcekne/quantumSwarms",
+  "source_commit": "ff56fb9a6f53d027f373ec1c319afce36c967815",
+  "files": {
+    "research/recoverability/JOINT_MPS_RESULTS.md": "d6d9ee36c55f2844c09855a3021374a44821d6e9557ea6859d9edc20db54c027",
+    "research/recoverability/JOINT_MPS_PROTOCOL.md": "64033a35f37cecb9ffa791519c3631907e3788736603cf4734841f1f7eaefb11",
+    "findings/recoverability/20261104/historical-audit.json": "5a738988e1bbba04518493b79f550f16bd2b66c25b2dc3cac07a3db76c7ecfb8",
+    "findings/recoverability/joint-mps-20261108/integrable/results.json": "e4a949e1b956a4b2fe12da0e7a316f0f2077dd8619694295f58fb7524d5d4342",
+    "findings/recoverability/joint-mps-20261108/integrable/selection.json": "f65c70f08071ecec7abc1768516a69774719e0b2d893af62828913ac58c60227",
+    "findings/recoverability/joint-mps-20261108/integrable/ledger.json": "fcf5130d687d6629ab91ed566158f1ae13f3410ea8064a3b91c898ad456a7884",
+    "findings/recoverability/joint-mps-20261108/integrable/initialization.json": "4037f94aa9263f943994869c05094479d193efc14901867937239d2dc2d012ce",
+    "findings/recoverability/joint-mps-20261108/integrable/preparation-source.json": "483007a1c51981ded566a7763eb9f68cfbe329722cacbe424508c5f20f95b518",
+    "findings/recoverability/joint-mps-20261108/chaotic/results.json": "69ff8b045a1a21d38d06f1442857c3c68d31a0fdc4f58c0ab68bd270fd51b713",
+    "findings/recoverability/joint-mps-20261108/chaotic/selection.json": "229d6dd1e62eaa771e65e3ea5d75c9f6ddc6cf47b8f580a7c1196a7632639c83",
+    "findings/recoverability/joint-mps-20261108/chaotic/ledger.json": "8c64ac5d139975b331bbd1ea918b6d39f6cb395f2a7fed194df91e33f708e82b",
+    "findings/recoverability/joint-mps-20261108/chaotic/initialization.json": "a7c8d48a86f29045d6fa336511b252a6dee6e46f1d8b1e96aeb5c7d1c3f30a6f",
+    "findings/recoverability/joint-mps-20261108/chaotic/preparation-source.json": "0082f5028897c53604364dca38e94f6c7592ef1b809158d7efbc4a7583ce2e8c"
+  },
+  "note": "Import and plotting do not independently reproduce the numerical study."
+}

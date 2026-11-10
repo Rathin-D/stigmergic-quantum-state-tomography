@@ -1,0 +1,116 @@
+[
+  [
+    {
+      "case": "integrable",
+      "arm": "adaptive",
+      "returncode": 0,
+      "wall_seconds": 2.883369578048587,
+      "command": [
+        "taskset",
+        "-c",
+        "0",
+        "/home/aihans/worktrees/quantumSwarms-bitstrings/.venv/bin/python",
+        "paper/revision/scripts/integrated_screen.py",
+        "fit",
+        "--arm",
+        "adaptive",
+        "--folder",
+        "experiments/revision-20261110/integrable"
+      ]
+    },
+    {
+      "case": "integrable",
+      "arm": "joint",
+      "returncode": 0,
+      "wall_seconds": 321.81131725013256,
+      "command": [
+        "taskset",
+        "-c",
+        "0",
+        "/home/aihans/worktrees/quantumSwarms-bitstrings/.venv/bin/python",
+        "paper/revision/scripts/integrated_screen.py",
+        "fit",
+        "--arm",
+        "joint",
+        "--folder",
+        "experiments/revision-20261110/integrable"
+      ]
+    }
+  ],
+  [
+    {
+      "case": "chaotic",
+      "arm": "adaptive",
+      "returncode": 0,
+      "wall_seconds": 3.069028878118843,
+      "command": [
+        "taskset",
+        "-c",
+        "1",
+        "/home/aihans/worktrees/quantumSwarms-bitstrings/.venv/bin/python",
+        "paper/revision/scripts/integrated_screen.py",
+        "fit",
+        "--arm",
+        "adaptive",
+        "--folder",
+        "experiments/revision-20261110/chaotic"
+      ]
+    },
+    {
+      "case": "chaotic",
+      "arm": "joint",
+      "returncode": 0,
+      "wall_seconds": 319.8618057067506,
+      "command": [
+        "taskset",
+        "-c",
+        "1",
+        "/home/aihans/worktrees/quantumSwarms-bitstrings/.venv/bin/python",
+        "paper/revision/scripts/integrated_screen.py",
+        "fit",
+        "--arm",
+        "joint",
+        "--folder",
+        "experiments/revision-20261110/chaotic"
+      ]
+    }
+  ],
+  [
+    {
+      "case": "gapped_complex",
+      "arm": "adaptive",
+      "returncode": 0,
+      "wall_seconds": 2.811223976314068,
+      "command": [
+        "taskset",
+        "-c",
+        "2",
+        "/home/aihans/worktrees/quantumSwarms-bitstrings/.venv/bin/python",
+        "paper/revision/scripts/integrated_screen.py",
+        "fit",
+        "--arm",
+        "adaptive",
+        "--folder",
+        "experiments/revision-20261110/gapped_complex"
+      ]
+    },
+    {
+      "case": "gapped_complex",
+      "arm": "joint",
+      "returncode": 0,
+      "wall_seconds": 326.000119949691,
+      "command": [
+        "taskset",
+        "-c",
+        "2",
+        "/home/aihans/worktrees/quantumSwarms-bitstrings/.venv/bin/python",
+        "paper/revision/scripts/integrated_screen.py",
+        "fit",
+        "--arm",
+        "joint",
+        "--folder",
+        "experiments/revision-20261110/gapped_complex"
+      ]
+    }
+  ]
+]

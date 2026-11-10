@@ -1,0 +1,92 @@
+[
+  {
+    "case": "integrable",
+    "mode": "freeze",
+    "returncode": 0,
+    "command": [
+      "taskset",
+      "-c",
+      "0",
+      "/home/aihans/worktrees/quantumSwarms-bitstrings/.venv/bin/python",
+      "paper/revision/scripts/integrated_screen.py",
+      "freeze",
+      "--folder",
+      "experiments/revision-20261110/integrable"
+    ]
+  },
+  {
+    "case": "chaotic",
+    "mode": "freeze",
+    "returncode": 0,
+    "command": [
+      "taskset",
+      "-c",
+      "1",
+      "/home/aihans/worktrees/quantumSwarms-bitstrings/.venv/bin/python",
+      "paper/revision/scripts/integrated_screen.py",
+      "freeze",
+      "--folder",
+      "experiments/revision-20261110/chaotic"
+    ]
+  },
+  {
+    "case": "gapped_complex",
+    "mode": "freeze",
+    "returncode": 0,
+    "command": [
+      "taskset",
+      "-c",
+      "2",
+      "/home/aihans/worktrees/quantumSwarms-bitstrings/.venv/bin/python",
+      "paper/revision/scripts/integrated_screen.py",
+      "freeze",
+      "--folder",
+      "experiments/revision-20261110/gapped_complex"
+    ]
+  },
+  {
+    "case": "integrable",
+    "mode": "score",
+    "returncode": 0,
+    "command": [
+      "taskset",
+      "-c",
+      "0",
+      "/home/aihans/worktrees/quantumSwarms-bitstrings/.venv/bin/python",
+      "paper/revision/scripts/integrated_screen.py",
+      "score",
+      "--folder",
+      "experiments/revision-20261110/integrable"
+    ]
+  },
+  {
+    "case": "chaotic",
+    "mode": "score",
+    "returncode": 0,
+    "command": [
+      "taskset",
+      "-c",
+      "1",
+      "/home/aihans/worktrees/quantumSwarms-bitstrings/.venv/bin/python",
+      "paper/revision/scripts/integrated_screen.py",
+      "score",
+      "--folder",
+      "experiments/revision-20261110/chaotic"
+    ]
+  },
+  {
+    "case": "gapped_complex",
+    "mode": "score",
+    "returncode": 0,
+    "command": [
+      "taskset",
+      "-c",
+      "2",
+      "/home/aihans/worktrees/quantumSwarms-bitstrings/.venv/bin/python",
+      "paper/revision/scripts/integrated_screen.py",
+      "score",
+      "--folder",
+      "experiments/revision-20261110/gapped_complex"
+    ]
+  }
+]

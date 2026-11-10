@@ -1,0 +1,21 @@
+{
+  "kernel_cache_tests": {
+    "passed": 5,
+    "command": "OPENBLAS_NUM_THREADS=1 taskset -c 0 <engine-python> -m pytest -q paper/revision/scripts/test_large_blocks.py",
+    "executed_before_primary_preparation": true
+  },
+  "scaled_overlap_tests": {
+    "passed": 3,
+    "seconds": 1.49,
+    "command": "OPENBLAS_NUM_THREADS=1 taskset -c 0 <engine-python> -m pytest -q paper/revision/scripts/test_large_overlap.py",
+    "fitting_completed_before_execution": true
+  },
+  "smoke": {
+    "methods": 5,
+    "n": 64,
+    "all_return_codes": 0,
+    "serial_parallel_candidate_bytes_match": true,
+    "updates_per_relay": 7
+  },
+  "throughput_kind": "SYNTHETIC_FIXTURE_THROUGHPUT; N128, complex bond16, random seed618, uniform numeric weights; no fitting or fidelity scoring"
+}

@@ -1,0 +1,18 @@
+{
+  "python": "3.12.3",
+  "platform": "Linux-6.8.0-142-generic-x86_64-with-glibc2.39",
+  "packages": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "jax": "0.12.0.1",
+    "quimb": "1.15.0",
+    "jaxlib": "0.12.0.1",
+    "numba": "0.68.1",
+    "cotengra": "0.8.3",
+    "opt_einsum": "3.4.0"
+  },
+  "hardware": "AMD Ryzen7 PRO6850U,8 physical cores,16 logical; per-job affinity0,2",
+  "sampling": "CPU includes parent and workers; RSS aggregate is sampled; per-process peaks also retained",
+  "clock_scope": "Fit clock starts after parent imports and source hashing; includes input loading, JIT and worker startup. launch_wall_seconds also includes CLI bootstrap.",
+  "repeat_count_per_primary_cell": 1
+}
