@@ -138,6 +138,10 @@ def optimize(problem, seconds, maxiter=4000):
     def callback(intermediate_result):
         state.update(x=intermediate_result.x.copy(), nll=float(intermediate_result.fun),
                      iterations=state["iterations"] + 1)
+        if time.process_time() - cpu - state.get("printed_cpu", 0) >= 30:
+            print(json.dumps({"optimizer_cpu_seconds": time.process_time() - cpu,
+                              "training_nll": state["nll"], "iterations": state["iterations"]}), flush=True)
+            state["printed_cpu"] = time.process_time() - cpu
         check()
 
     try:
@@ -211,6 +215,7 @@ def local_stage(start, counts, seconds, *, central=False, prefix_callback=None):
         loss = full.value_and_grad(full.initial_vector)[0]
         history.append({"sweep": sweep, "global_training_nll": loss,
                         "cpu_seconds": time.process_time() - cpu})
+        print(json.dumps(history[-1]), flush=True)
         if loss < best_loss:
             best_loss, best = loss, [t.copy() for t in chain]
         if prefix_callback and not prefix_done and time.process_time() - cpu >= 45:
