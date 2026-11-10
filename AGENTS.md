@@ -12,3 +12,7 @@ fidelity, per-site rescaling and mixed-state overlaps must stay distinct.
 
 Use topic branches and review PRs. Preserve unfinished work and ignored runs.
 Delete merged source branches after PRs merge; never force-delete active research.
+
+Lead summaries with the contribution, measured results and next steps. State
+experimental scope once alongside the relevant result; put detailed methodology
+in the linked protocol. Keep the prose direct and avoid repeated caveats.

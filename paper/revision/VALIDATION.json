@@ -28,5 +28,6 @@
     "selected_quimb_fidelity_crosschecks": 12,
     "maximum_absolute_error": 4.107825191113079e-15,
     "no_new_fits_or_copies": true
-  }
+  },
+  "editorial_revision": "Contribution-first summaries; repeated caveats consolidated; numerical evidence preserved."
 }

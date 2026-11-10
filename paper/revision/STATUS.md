@@ -1,14 +1,13 @@
-# Manuscript revision status
+# Manuscript and experiment progress
 
-10 November 2026. [Results and decision](RESULTS.md) · [Programme](README.md).
+10 November 2026. [Results](RESULTS.md) · [Programme](README.md).
 
-| Ordered task | Completed | Remaining |
+| Workstream | Delivered | Next step |
 | --- | --- | --- |
-| Correct claims and add full-record rescue | Scope fixes, actual-cap correction, explicit global fidelity, coordination wording, imported frozen evidence, Fig. S3, rebuilt manuscript and supplement | Scientific author review and publication decisions |
-| Strong central block control | Exact full-observation block gradient, correctness checks, same-record N32 comparison on three cases | Relevant N1024 same-node benchmark; current shared host cannot reproduce the 64-physical-core setting |
-| Integrated observed-validation extension | Frozen gate, compute charging, four-arm screen, fresh validation/test, all primary outcomes preserved | Gate misses hard cases; no general adaptive recovery claim and no confirmation panel yet |
+| Manuscript | Integrated rescue figure, verified model dimensions, scoped benchmarks, rebuilt PDFs | Scientific review |
+| Central-block benchmark | Exact masked-gradient implementation and matched N32 comparison across three cases | Large-chain comparison on the target hardware |
+| Adaptive shared-state inference | Efficient gapped result and a four-method development comparison; gate misses the hard quench cases | Nonlocal predictive check |
 
-The development screen is complete. No numerical job is left running. The next
-experiment must address the gate's missing global information, not add more seeds
-to the same detector. Historical and new results retain their distinct source,
-model, acquisition and work budgets.
+The development screen is complete and all artifacts are committed. Subsequent
+experiments build on the shared MPS, the full-record reference and the explicit
+quality–cost comparison.

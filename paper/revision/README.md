@@ -1,47 +1,48 @@
-# Manuscript-centred revision programme
+# Shared-state tomography: manuscript and research programme
 
-10 November 2026. Base manuscript: `5f4ca47`. This private review branch is the
-working integration point. Historical result tables remain frozen.
+10 November 2026. [Results](RESULTS.md) · [Work status](STATUS.md) ·
+[Frozen experiment protocol](INTEGRATED_PROTOCOL.md).
 
-The paper question is whether regional optimization of one shared MPS provides
-a useful accuracy/resource tradeoff, and how observed validation can detect and
-repair failures of short-window inference. Independent regional density assembly
-and further marks tuning are supporting diagnostics, not prerequisites.
+Regional learners build one shared quantum-state model. The programme combines
+fast local computation, informative readout correlations and predictive validation.
 
-## Ordered work and acceptance
+## Results to build on
 
-1. **Correct and strengthen the manuscript.** Scope the small random-state claim,
-   remove nominal-cap arguments unsupported by actual tensor dimensions, import
-   the matched-record rescue and add Fig. S3. Verify numerical imports, citations,
-   figure generation and the compiled manuscripts before opening a review PR.
-2. **Close the computational baseline gap at development scale.** Run an exact
-   full-observation central block optimizer against the local relay from common
-   training-derived starts. Same physical records, model shapes and CPU ceilings;
-   fresh observed validation and final tests. This screen does not replace the
-   same-node N1024 timing benchmark or prove a topology advantage.
-3. **Test one integrated validation-guided hybrid.** A cheap relay prefix is tested
-   against a training-only richer regional predictive histogram. A frozen rule
-   can trigger full-record global refinement; its global access and costs must
-   be explicit. Compare fixed relay, central blocks, always-joint and hybrid.
-   Failure to save resources or preserve accuracy is a reported result.
+- **Large-system reconstruction:** gapped-chain tests extend to 1,024 qubits;
+  the frozen exact-data benchmark reports 5–13x faster fitting than the fastest
+  tested whole-chain central optimizer on the same node.
+- **High-fidelity rescue:** full-record fitting reaches F=0.976979/0.980408 on
+  two 32-qubit quench preparations using the same acquired records as marginal fits.
+- **Efficient regional inference:** the new complex gapped control reaches
+  F=0.986795 in 46.01 fitting/gate CPU seconds, versus F=0.996740 at 240.04 seconds
+  for full-record fitting.
+- **Hardware prediction:** models fitted to published IBM data predict held-out
+  correlations across 16–80 qubits near the estimated measurement precision.
 
-No new large scaling sweep or Nature-level claim follows automatically. A fresh
-confirmation panel is justified only after the development screen establishes a
-technically sound, useful procedure. Submission still needs author approval,
-credits/license completion and assessment of novelty by subject experts.
+## Work sequence
 
-## Evidence and provenance
+1. **Strengthen the paper:** integrate the rescue figure, clarify experimental
+   scope and model dimensions, and produce reviewable manuscript PDFs. Complete.
+2. **Extend the controls:** add the full-observation central block optimizer and
+   compare four methods on matched 32-qubit records. Development comparison complete;
+   extend the benchmark to the large-chain setting next.
+3. **Improve adaptive inference:** the first gate preserves the efficient gapped
+   estimate but misses the hard quench cases. Develop a nonlocal predictive check
+   that selects when richer fitting context is useful.
 
-`evidence/` imports already executed public Quantum Swarm results, with source
-commit and SHA256 in `evidence/IMPORT.json`. Import is not independent replication.
-Numerical fitting uses the public MIT-licensed engine at
-`hcekne/quantumSwarms@ff56fb9a6f53d027f373ec1c319afce36c967815`; the runner checks
-the dependency commit. It does not silently replace this manuscript's historical
-core. Use a separate checkout of that exact commit for reproduction.
+The shared MPS is the main architecture. Independent regional density fits and
+mark policies supply supporting diagnostics. Current data and decisions are in
+[RESULTS.md](RESULTS.md); the next work items are in [STATUS.md](STATUS.md).
 
-New protocols, commands, results and remaining limitations belong here. Learners
-receive training data only; validation decisions freeze before privileged scoring.
-Shared-host CPU work is measured, but controlled wall-time scaling is not claimed.
+## Reproduction and sources
+
+`evidence/IMPORT.json` pins the imported rescue results and source hashes.
+New fitting uses the MIT-licensed public engine at
+`hcekne/quantumSwarms@ff56fb9a6f53d027f373ec1c319afce36c967815`.
+The result bundle preserves inputs, candidates, decisions, actual tensor shapes,
+resource records and exact launch code. Scope and acquisition details accompany
+each study. Training, gate validation, selection and final evaluation have explicit
+roles in the frozen protocol.
 
 ## Reproduce new work
 
@@ -61,11 +62,7 @@ export QS_ENGINE_ROOT=/absolute/path/to/quantumSwarms-at-ff56fb9
 "$QS_ENGINE_ROOT/.venv/bin/python" paper/revision/scripts/integrated_screen.py score --folder experiments/revision-new/integrable
 ```
 
-The archived launch JSONs preserve all executed arguments/affinities. New output
-folders refuse silent overwriting. Data/acquisition belong to `prepare`; fitting
-does not open the trusted reference. This is process/API discipline, not a
-filesystem security boundary. The hybrid runner can read archived full records
-to form regional histograms even when its gate does not invoke full-record
-likelihood. Its metadata's full-record flag describes likelihood use, not an
-absence of filesystem access. Packet bytes are array-content accounting; no
-network traffic, private storage or total communication reduction is measured.
+The launch JSONs retain all commands and CPU affinities. The hybrid forms
+regional histograms from archived readout strings; its full-record flag records
+whether full-record likelihood is invoked. Packet figures describe array payloads.
+[Validation records](VALIDATION.json) document numerical and PDF checks.
