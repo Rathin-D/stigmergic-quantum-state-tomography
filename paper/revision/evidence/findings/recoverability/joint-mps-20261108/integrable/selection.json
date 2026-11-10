@@ -1,0 +1,101 @@
+{
+  "chosen": {
+    "local": {
+      "method": "local",
+      "candidate": "local-0/candidate.npz",
+      "sha256": "6f1dde8dbf8bb240fdab46be614abeda37cef6b8dcde685afa7c57168a773e75",
+      "validation_nll": 20.787051288737523
+    },
+    "joint": {
+      "method": "joint",
+      "candidate": "joint-1/candidate.npz",
+      "sha256": "c37b2473d6a517d7243c6db3dd592f765958648da8e30b3526a3d810a2622153",
+      "validation_nll": 19.457083699522112
+    }
+  },
+  "all_candidates": [
+    {
+      "method": "local",
+      "candidate": "local-0/candidate.npz",
+      "sha256": "6f1dde8dbf8bb240fdab46be614abeda37cef6b8dcde685afa7c57168a773e75",
+      "validation_nll": 20.787051288737523
+    },
+    {
+      "method": "local",
+      "candidate": "local-1/candidate.npz",
+      "sha256": "11e928a2708c817e80a3805ae6f8648b7def0c92913d491ef38a548a729ee009",
+      "validation_nll": 20.797965930400885
+    },
+    {
+      "method": "local",
+      "candidate": "start-0.npz",
+      "sha256": "4e230fd2911ebf48d58341ad7f68e98237666708083156bebcaedf6d6812ca4c",
+      "validation_nll": 22.168759636231574
+    },
+    {
+      "method": "local",
+      "candidate": "start-1.npz",
+      "sha256": "9cd634ef1386f63631558d72d742c4c98de4eec78e9ac41e411f3ca222d44a5d",
+      "validation_nll": 22.164096245541604
+    },
+    {
+      "method": "joint",
+      "candidate": "joint-0/candidate.npz",
+      "sha256": "9456dac873b02f436f07b4cd60be5b3f9fc86323195509e75c1a886816e6af6c",
+      "validation_nll": 19.457799397068683
+    },
+    {
+      "method": "joint",
+      "candidate": "joint-1/candidate.npz",
+      "sha256": "c37b2473d6a517d7243c6db3dd592f765958648da8e30b3526a3d810a2622153",
+      "validation_nll": 19.457083699522112
+    },
+    {
+      "method": "joint",
+      "candidate": "start-0.npz",
+      "sha256": "4e230fd2911ebf48d58341ad7f68e98237666708083156bebcaedf6d6812ca4c",
+      "validation_nll": 22.168759636231574
+    },
+    {
+      "method": "joint",
+      "candidate": "start-1.npz",
+      "sha256": "9cd634ef1386f63631558d72d742c4c98de4eec78e9ac41e411f3ca222d44a5d",
+      "validation_nll": 22.164096245541604
+    }
+  ],
+  "rule": "Minimum joint validation NLL; stable candidate order for ties",
+  "validation_sha256": "26f6975303cd1b3021be22a6973d1c199d0a28b497797acfdad469f512fdd56d",
+  "cpu_seconds": 13.193889663,
+  "wall_seconds": 13.197652127128094,
+  "commit": "59e2617f4c16bab91ec494ddf01ac17dc4a69b53",
+  "source_sha256": {
+    "src/quantum_swarms/joint_mps.py": "0013d55b670594083264059e55917cfd0f410457d46413244ee6683a1f07e658",
+    "src/quantum_swarms/window_fit.py": "48b4920182e638cfcf01cb481e58bfb357854e63b955e6c3e6369356b07a9dd5",
+    "src/quantum_swarms/parallel_readout.py": "e648057f59efa51d40e6dd0f45cf939a6ee5d770940a37b7c4f46f3dc8e73a9c",
+    "src/quantum_swarms/constructive_init.py": "81b9718542ed250b11ccd1a59304e252e8d2a5a736f2194b6318fc4c0463a1dc",
+    "src/quantum_swarms/bitstring_fit.py": "0632cc76e9cb816c9b6236bc276f2bc6bf37688819ccbd35f8566423b142a6c8",
+    "scripts/research/joint_mps_rescue.py": "1ef4b23f09390761337bde067eaa28a46fa43d982f52d66b7ce8f66c10932e5a",
+    "scripts/research/run_joint_mps_rescue.py": "2e8ddcbf58f33b0f6dd9716a63067486b255338275e629c1c94de250c0eb6899",
+    "research/recoverability/JOINT_MPS_PROTOCOL.md": "64033a35f37cecb9ffa791519c3631907e3788736603cf4734841f1f7eaefb11"
+  },
+  "python": "3.12.3",
+  "versions": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "jax": "0.12.0.1",
+    "quimb": "1.15.0"
+  },
+  "affinity": [
+    3
+  ],
+  "load": [
+    11.22705078125,
+    11.3984375,
+    10.01318359375
+  ],
+  "threads": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  }
+}

@@ -1,0 +1,229 @@
+{
+  "kind": "SIMULATED_FINITE_SHOT_DEVELOPMENT",
+  "selected": {
+    "local": {
+      "method": "local",
+      "candidate": "local-0/candidate.npz",
+      "sha256": "2eae55e3061fd8ca4cb5fe814b7d9b2b16444a621cd924e42675ea86c523d330",
+      "validation_nll": 21.61409996250318,
+      "fidelity": 0.1316548896641421,
+      "test_nll": 21.62133315801187
+    },
+    "joint": {
+      "method": "joint",
+      "candidate": "joint-0/candidate.npz",
+      "sha256": "6534cd420a09632c8b83546ba2b3b8e79ca28470084c4ddee7e09f67abc9909c",
+      "validation_nll": 20.587785091949613,
+      "fidelity": 0.9804082421933329,
+      "test_nll": 20.59874623332732
+    }
+  },
+  "all_candidates": {
+    "local-0/candidate.npz": {
+      "fidelity": 0.1316548896641421,
+      "test_nll": 21.62133315801187,
+      "sha256": "2eae55e3061fd8ca4cb5fe814b7d9b2b16444a621cd924e42675ea86c523d330"
+    },
+    "local-1/candidate.npz": {
+      "fidelity": 0.13112930232007713,
+      "test_nll": 21.632782206853896,
+      "sha256": "0115395bf396d29e13c128685bf5812f3e603b56f700c86b66ff763c3c664148"
+    },
+    "start-0.npz": {
+      "fidelity": 0.0024620491992861566,
+      "test_nll": 25.24067481630652,
+      "sha256": "99f677c21afd54420749f403bcb9b492bf5181f7dedc4ecff0aa8035fcb91577"
+    },
+    "start-1.npz": {
+      "fidelity": 0.002427698626809382,
+      "test_nll": 25.227849918435563,
+      "sha256": "aa337cf870cad3d5c15c0f46eb5dab27611720d106b408cfc41435a7636801ea"
+    },
+    "joint-0/candidate.npz": {
+      "fidelity": 0.9804082421933329,
+      "test_nll": 20.59874623332732,
+      "sha256": "6534cd420a09632c8b83546ba2b3b8e79ca28470084c4ddee7e09f67abc9909c"
+    },
+    "joint-1/candidate.npz": {
+      "fidelity": 0.978017695266934,
+      "test_nll": 20.600991097511233,
+      "sha256": "916c4150a9d188ea1bb985723fe4cf45e72c4b810f5b584c649ed598c89a456e"
+    }
+  },
+  "paired_prediction": {
+    "local_minus_joint_test_nll": 1.0225869246845525,
+    "stratified_paired_se": 0.010656918808793898,
+    "scope": "Conditional descriptive uncertainty over whole shots, fixed basis strata"
+  },
+  "joint_minus_local_fidelity": 0.8487533525291908,
+  "selection_sha256": "229d6dd1e62eaa771e65e3ea5d75c9f6ddc6cf47b8f580a7c1196a7632639c83",
+  "ledger": {
+    "kind": "SIMULATED_FINITE_SHOT",
+    "family": "chaotic",
+    "rng_scheme": "split_v1",
+    "qubits": 32,
+    "patterns": [
+      "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+      "XXXYXXXYXXXYXXXYXXXYXXXYXXXYXXXY",
+      "XXXZXXXZXXXZXXXZXXXZXXXZXXXZXXXZ",
+      "XXYXXXYXXXYXXXYXXXYXXXYXXXYXXXYX",
+      "XXYYXXYYXXYYXXYYXXYYXXYYXXYYXXYY",
+      "XXYZXXYZXXYZXXYZXXYZXXYZXXYZXXYZ",
+      "XXZXXXZXXXZXXXZXXXZXXXZXXXZXXXZX",
+      "XXZYXXZYXXZYXXZYXXZYXXZYXXZYXXZY",
+      "XXZZXXZZXXZZXXZZXXZZXXZZXXZZXXZZ",
+      "XYXXXYXXXYXXXYXXXYXXXYXXXYXXXYXX",
+      "XYXYXYXYXYXYXYXYXYXYXYXYXYXYXYXY",
+      "XYXZXYXZXYXZXYXZXYXZXYXZXYXZXYXZ",
+      "XYYXXYYXXYYXXYYXXYYXXYYXXYYXXYYX",
+      "XYYYXYYYXYYYXYYYXYYYXYYYXYYYXYYY",
+      "XYYZXYYZXYYZXYYZXYYZXYYZXYYZXYYZ",
+      "XYZXXYZXXYZXXYZXXYZXXYZXXYZXXYZX",
+      "XYZYXYZYXYZYXYZYXYZYXYZYXYZYXYZY",
+      "XYZZXYZZXYZZXYZZXYZZXYZZXYZZXYZZ",
+      "XZXXXZXXXZXXXZXXXZXXXZXXXZXXXZXX",
+      "XZXYXZXYXZXYXZXYXZXYXZXYXZXYXZXY",
+      "XZXZXZXZXZXZXZXZXZXZXZXZXZXZXZXZ",
+      "XZYXXZYXXZYXXZYXXZYXXZYXXZYXXZYX",
+      "XZYYXZYYXZYYXZYYXZYYXZYYXZYYXZYY",
+      "XZYZXZYZXZYZXZYZXZYZXZYZXZYZXZYZ",
+      "XZZXXZZXXZZXXZZXXZZXXZZXXZZXXZZX",
+      "XZZYXZZYXZZYXZZYXZZYXZZYXZZYXZZY",
+      "XZZZXZZZXZZZXZZZXZZZXZZZXZZZXZZZ",
+      "YXXXYXXXYXXXYXXXYXXXYXXXYXXXYXXX",
+      "YXXYYXXYYXXYYXXYYXXYYXXYYXXYYXXY",
+      "YXXZYXXZYXXZYXXZYXXZYXXZYXXZYXXZ",
+      "YXYXYXYXYXYXYXYXYXYXYXYXYXYXYXYX",
+      "YXYYYXYYYXYYYXYYYXYYYXYYYXYYYXYY",
+      "YXYZYXYZYXYZYXYZYXYZYXYZYXYZYXYZ",
+      "YXZXYXZXYXZXYXZXYXZXYXZXYXZXYXZX",
+      "YXZYYXZYYXZYYXZYYXZYYXZYYXZYYXZY",
+      "YXZZYXZZYXZZYXZZYXZZYXZZYXZZYXZZ",
+      "YYXXYYXXYYXXYYXXYYXXYYXXYYXXYYXX",
+      "YYXYYYXYYYXYYYXYYYXYYYXYYYXYYYXY",
+      "YYXZYYXZYYXZYYXZYYXZYYXZYYXZYYXZ",
+      "YYYXYYYXYYYXYYYXYYYXYYYXYYYXYYYX",
+      "YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY",
+      "YYYZYYYZYYYZYYYZYYYZYYYZYYYZYYYZ",
+      "YYZXYYZXYYZXYYZXYYZXYYZXYYZXYYZX",
+      "YYZYYYZYYYZYYYZYYYZYYYZYYYZYYYZY",
+      "YYZZYYZZYYZZYYZZYYZZYYZZYYZZYYZZ",
+      "YZXXYZXXYZXXYZXXYZXXYZXXYZXXYZXX",
+      "YZXYYZXYYZXYYZXYYZXYYZXYYZXYYZXY",
+      "YZXZYZXZYZXZYZXZYZXZYZXZYZXZYZXZ",
+      "YZYXYZYXYZYXYZYXYZYXYZYXYZYXYZYX",
+      "YZYYYZYYYZYYYZYYYZYYYZYYYZYYYZYY",
+      "YZYZYZYZYZYZYZYZYZYZYZYZYZYZYZYZ",
+      "YZZXYZZXYZZXYZZXYZZXYZZXYZZXYZZX",
+      "YZZYYZZYYZZYYZZYYZZYYZZYYZZYYZZY",
+      "YZZZYZZZYZZZYZZZYZZZYZZZYZZZYZZZ",
+      "ZXXXZXXXZXXXZXXXZXXXZXXXZXXXZXXX",
+      "ZXXYZXXYZXXYZXXYZXXYZXXYZXXYZXXY",
+      "ZXXZZXXZZXXZZXXZZXXZZXXZZXXZZXXZ",
+      "ZXYXZXYXZXYXZXYXZXYXZXYXZXYXZXYX",
+      "ZXYYZXYYZXYYZXYYZXYYZXYYZXYYZXYY",
+      "ZXYZZXYZZXYZZXYZZXYZZXYZZXYZZXYZ",
+      "ZXZXZXZXZXZXZXZXZXZXZXZXZXZXZXZX",
+      "ZXZYZXZYZXZYZXZYZXZYZXZYZXZYZXZY",
+      "ZXZZZXZZZXZZZXZZZXZZZXZZZXZZZXZZ",
+      "ZYXXZYXXZYXXZYXXZYXXZYXXZYXXZYXX",
+      "ZYXYZYXYZYXYZYXYZYXYZYXYZYXYZYXY",
+      "ZYXZZYXZZYXZZYXZZYXZZYXZZYXZZYXZ",
+      "ZYYXZYYXZYYXZYYXZYYXZYYXZYYXZYYX",
+      "ZYYYZYYYZYYYZYYYZYYYZYYYZYYYZYYY",
+      "ZYYZZYYZZYYZZYYZZYYZZYYZZYYZZYYZ",
+      "ZYZXZYZXZYZXZYZXZYZXZYZXZYZXZYZX",
+      "ZYZYZYZYZYZYZYZYZYZYZYZYZYZYZYZY",
+      "ZYZZZYZZZYZZZYZZZYZZZYZZZYZZZYZZ",
+      "ZZXXZZXXZZXXZZXXZZXXZZXXZZXXZZXX",
+      "ZZXYZZXYZZXYZZXYZZXYZZXYZZXYZZXY",
+      "ZZXZZZXZZZXZZZXZZZXZZZXZZZXZZZXZ",
+      "ZZYXZZYXZZYXZZYXZZYXZZYXZZYXZZYX",
+      "ZZYYZZYYZZYYZZYYZZYYZZYYZZYYZZYY",
+      "ZZYZZZYZZZYZZZYZZZYZZZYZZZYZZZYZ",
+      "ZZZXZZZXZZZXZZZXZZZXZZZXZZZXZZZX",
+      "ZZZYZZZYZZZYZZZYZZZYZZZYZZZYZZZY",
+      "ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ"
+    ],
+    "target_sha256": "129a3cb3cdff473b3d3c88abf2546daf2b06966d39351ad3a041c69c26c0fbfe",
+    "phases": {
+      "train": {
+        "copies": 165888,
+        "seed": [
+          20261108,
+          1,
+          1,
+          0
+        ],
+        "shots_per_pattern": 2048,
+        "file": "train.npz",
+        "sha256": "b4292f12200773cc1742fc14e5d5ada8781531cf08511ee7ebecd41a8e57b2d2",
+        "packed_bytes": 663552,
+        "zlib_packed_bytes": 653247
+      },
+      "validation": {
+        "copies": 20736,
+        "seed": [
+          20261108,
+          2,
+          1,
+          0
+        ],
+        "shots_per_pattern": 256,
+        "file": "validation.npz",
+        "sha256": "752e8cc2e39e1daf46e55ec5721b5264974575fdd575b0a5484df6d488dd1026",
+        "packed_bytes": 82944,
+        "zlib_packed_bytes": 82662
+      },
+      "test": {
+        "copies": 20736,
+        "seed": [
+          20261108,
+          3,
+          1,
+          0
+        ],
+        "shots_per_pattern": 256,
+        "file": "trusted-test.npz",
+        "sha256": "1305ba4c732987c62aef9594912852dca115d007cf93f4baa0098b195fdb159f",
+        "packed_bytes": 82944,
+        "zlib_packed_bytes": 82689
+      }
+    },
+    "all_methods_share_acquisitions": true,
+    "total_physical_copies": 207360
+  },
+  "cpu_seconds": 6.426314189999999,
+  "wall_seconds": 6.436172143090516,
+  "commit": "59e2617f4c16bab91ec494ddf01ac17dc4a69b53",
+  "source_sha256": {
+    "src/quantum_swarms/joint_mps.py": "0013d55b670594083264059e55917cfd0f410457d46413244ee6683a1f07e658",
+    "src/quantum_swarms/window_fit.py": "48b4920182e638cfcf01cb481e58bfb357854e63b955e6c3e6369356b07a9dd5",
+    "src/quantum_swarms/parallel_readout.py": "e648057f59efa51d40e6dd0f45cf939a6ee5d770940a37b7c4f46f3dc8e73a9c",
+    "src/quantum_swarms/constructive_init.py": "81b9718542ed250b11ccd1a59304e252e8d2a5a736f2194b6318fc4c0463a1dc",
+    "src/quantum_swarms/bitstring_fit.py": "0632cc76e9cb816c9b6236bc276f2bc6bf37688819ccbd35f8566423b142a6c8",
+    "scripts/research/joint_mps_rescue.py": "1ef4b23f09390761337bde067eaa28a46fa43d982f52d66b7ce8f66c10932e5a",
+    "scripts/research/run_joint_mps_rescue.py": "2e8ddcbf58f33b0f6dd9716a63067486b255338275e629c1c94de250c0eb6899",
+    "research/recoverability/JOINT_MPS_PROTOCOL.md": "64033a35f37cecb9ffa791519c3631907e3788736603cf4734841f1f7eaefb11"
+  },
+  "python": "3.12.3",
+  "versions": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "jax": "0.12.0.1",
+    "quimb": "1.15.0"
+  },
+  "affinity": [
+    3
+  ],
+  "load": [
+    10.66162109375,
+    10.81005859375,
+    10.3251953125
+  ],
+  "threads": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  }
+}
