@@ -1,0 +1,3 @@
+{"optimizer_cpu_seconds": 30.597369516, "training_nll": 1.061688188466536, "iterations": 34}
+{"optimizer_cpu_seconds": 60.83655303, "training_nll": 1.061546402671168, "iterations": 75}
+{"optimizer_cpu_seconds": 91.51782676600001, "training_nll": 1.0615392299489725, "iterations": 115}

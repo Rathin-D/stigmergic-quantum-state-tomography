@@ -1,0 +1,27 @@
+[
+  {
+    "method": "whole",
+    "returncode": 0,
+    "wall_seconds": 8.702657658606768
+  },
+  {
+    "method": "full_blocks",
+    "returncode": 0,
+    "wall_seconds": 20.747581421863288
+  },
+  {
+    "method": "live_blocks",
+    "returncode": 0,
+    "wall_seconds": 17.91372418217361
+  },
+  {
+    "method": "serial_relay",
+    "returncode": 0,
+    "wall_seconds": 17.887239838950336
+  },
+  {
+    "method": "parallel_relay",
+    "returncode": 0,
+    "wall_seconds": 22.82166359294206
+  }
+]

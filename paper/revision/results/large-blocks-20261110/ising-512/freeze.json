@@ -1,0 +1,8 @@
+{
+  "methods": {
+    "whole": "2cc4f7bf8a6c6d96bf0125471111b3842e43a913f59a3b212b6f32f04bd6afa5",
+    "full_blocks": "4ab71bd4f418465c8e7225f412f07fae4a365f65dadc8104d501e86419e36e33",
+    "parallel_relay": "1077c7e5f64c1e4dbd4462016ae21dbd811fe9d1a061c6f980bf79c4b498c5da",
+    "live_blocks": "9c6c812a00316a0dd25154e6e8e682abf09f1b65141d779fe3836b325948b972"
+  }
+}

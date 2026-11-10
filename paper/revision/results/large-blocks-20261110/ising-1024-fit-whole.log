@@ -1,0 +1,7 @@
+{"optimizer_cpu_seconds": 30.05074838, "training_nll": 1.062472521250462, "iterations": 16}
+{"optimizer_cpu_seconds": 61.387604704, "training_nll": 1.0617208437664456, "iterations": 37}
+{"optimizer_cpu_seconds": 92.257251058, "training_nll": 1.0616487226443245, "iterations": 58}
+{"optimizer_cpu_seconds": 122.280181889, "training_nll": 1.061636150584326, "iterations": 78}
+{"optimizer_cpu_seconds": 153.514848889, "training_nll": 1.0616323130749077, "iterations": 99}
+{"optimizer_cpu_seconds": 184.412983015, "training_nll": 1.061630772083716, "iterations": 120}
+{"optimizer_cpu_seconds": 215.328719203, "training_nll": 1.061629896964303, "iterations": 141}

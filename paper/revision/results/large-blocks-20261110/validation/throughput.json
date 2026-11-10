@@ -1,0 +1,20 @@
+[
+  {
+    "kind": "SYNTHETIC_FIXTURE_THROUGHPUT",
+    "method": "whole_compact",
+    "cold_cpu_seconds": 3.4332994200000004,
+    "warm_gradient_cpu_seconds": 0.11956251140000003
+  },
+  {
+    "kind": "SYNTHETIC_FIXTURE_THROUGHPUT",
+    "method": "block_compact",
+    "cold_cpu_seconds": 3.6408250130000006,
+    "warm_gradient_cpu_seconds": 0.11226599620000002
+  },
+  {
+    "kind": "SYNTHETIC_FIXTURE_THROUGHPUT",
+    "method": "local_packet",
+    "cold_cpu_seconds": 3.6415979390000004,
+    "warm_gradient_cpu_seconds": 0.006215118600000125
+  }
+]

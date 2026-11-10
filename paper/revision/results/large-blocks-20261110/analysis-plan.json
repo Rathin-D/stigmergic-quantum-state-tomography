@@ -1,0 +1,10 @@
+{
+  "written_utc": "2026-11-10T17:06:15.828114+00:00",
+  "written_before_panel_scoring": true,
+  "endpoint_rule": "All18 primary selected endpoints retained and reported.",
+  "matching_schedule_rule": "Longest common fully visited pass prefix with identical checkpoint bytes and identical per-block optimizer evaluations, iterations and stop reasons. Report its recorded pass clocks; no fidelity-dependent prefix choice.",
+  "source_sha256": {
+    "summarize_large_blocks.py": "7b82ea633c58a44b1a2ed89dbff516527061c15e3f530a6c8b38aefe75146b1c",
+    "verify_large_blocks.py": "b29bbcbc555fb4fa1007551755240ce58b30bed50192f8562e05c356d0c846bb"
+  }
+}

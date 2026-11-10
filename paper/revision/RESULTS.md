@@ -74,7 +74,8 @@ engine's earlier 952-test validation is linked through its pinned version.
 
 ## Next work
 
-1. Extend the central-block comparison to the large-chain benchmark setting.
+1. Large-chain central-block comparison complete: the [18-fit panel](LARGE_BLOCK_RESULTS.md)
+   adds cached central fitting and identical-output two-worker speedups of 1.51–1.52×.
 2. Replace the regional-only gate with a nonlocal predictive check, charging its
    computation and data access.
 3. Confirm a useful adaptive policy on fresh targets and readouts.

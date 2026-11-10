@@ -1,0 +1,53 @@
+{
+  "kind": "SIMULATED_EXACT_PROBABILITY",
+  "results": [
+    {
+      "method": "whole",
+      "whole_state_fidelity": 0.87050639754524,
+      "per_site_fidelity": 0.9994584272873602,
+      "heldout_three_site_kl": 5.4967294931188566e-05,
+      "total_cpu_seconds": 60.429987904,
+      "wall_seconds": 51.486051939893514,
+      "best_training_nll": 1.061352316847361,
+      "peak_aggregate_rss_bytes": 654970880,
+      "completed_updates": 1,
+      "candidate_sha256": "dee833ee96b094fe74b2c9c94d46514fb714bfde7a1b9ecc83783f7cb74487f8"
+    },
+    {
+      "method": "full_blocks",
+      "whole_state_fidelity": 3.2055059397070177e-09,
+      "per_site_fidelity": 0.926445569051478,
+      "heldout_three_site_kl": 0.2799833784997196,
+      "total_cpu_seconds": 60.657716067,
+      "wall_seconds": 55.523989045992494,
+      "best_training_nll": 1.2425730043013035,
+      "peak_aggregate_rss_bytes": 530927616,
+      "completed_updates": 5,
+      "candidate_sha256": "3aff2877bea2de3ca84a79209ccd397a1e3fbbe6eaa26339e4db2e49a14a0881"
+    },
+    {
+      "method": "parallel_relay",
+      "whole_state_fidelity": 0.8146524504056352,
+      "per_site_fidelity": 0.9991995638875599,
+      "heldout_three_site_kl": 0.00010784268040748464,
+      "total_cpu_seconds": 62.848075419,
+      "wall_seconds": 40.767958633601665,
+      "best_training_nll": 1.0613605944283202,
+      "peak_aggregate_rss_bytes": 1192644608,
+      "completed_updates": 64,
+      "candidate_sha256": "6c1e96f891ac3570b15cf35e6889946686276ca2c712fffb0b35c9ebb7778dc9"
+    },
+    {
+      "method": "live_blocks",
+      "whole_state_fidelity": 0.8350016813899652,
+      "per_site_fidelity": 0.9992958670005231,
+      "heldout_three_site_kl": 8.355815252726888e-05,
+      "total_cpu_seconds": 60.359001879000004,
+      "wall_seconds": 58.59356861654669,
+      "best_training_nll": 1.0613584984807427,
+      "peak_aggregate_rss_bytes": 490557440,
+      "completed_updates": 88,
+      "candidate_sha256": "3b13c70f8f4f4c75c81f386e622ab5dbbe0d3bf9a404cf636aeb6d5402269200"
+    }
+  ]
+}

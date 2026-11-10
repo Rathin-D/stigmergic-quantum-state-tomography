@@ -3,11 +3,21 @@
 10 November 2026. [Results](RESULTS.md) · [Work status](STATUS.md) ·
 [Frozen experiment protocol](INTEGRATED_PROTOCOL.md).
 
+The completed [large-system central block benchmark](LARGE_BLOCK_RESULTS.md)
+extends the controls to 256, 512 and 1,024 qubits. Its 18-fit panel compares whole-chain,
+full-objective block, cached live block and regional relay fitting, including an
+identical-schedule serial/parallel pair at 1,024 qubits.
+
 Regional learners build one shared quantum-state model. The programme combines
 fast local computation, informative readout correlations and predictive validation.
 
 ## Results to build on
 
+- **Matched execution benefit:** two workers finish the same 1,024-qubit relay
+  1.51–1.52× faster than serial execution, with byte-identical models and about
+  7% extra CPU work. Regional packet size stays at 126,624 bytes across the
+  Ising growth curve. The [report](LARGE_BLOCK_RESULTS.md) includes the strong
+  central controls, full fidelity table and memory tradeoff.
 - **Large-system reconstruction:** gapped-chain tests extend to 1,024 qubits;
   the frozen exact-data benchmark reports 5–13x faster fitting than the fastest
   tested whole-chain central optimizer on the same node.
@@ -24,8 +34,8 @@ fast local computation, informative readout correlations and predictive validati
 1. **Strengthen the paper:** integrate the rescue figure, clarify experimental
    scope and model dimensions, and produce reviewable manuscript PDFs. Complete.
 2. **Extend the controls:** add the full-observation central block optimizer and
-   compare four methods on matched 32-qubit records. Development comparison complete;
-   extend the benchmark to the large-chain setting next.
+   compare four methods on matched 32-qubit records. Complete, including the
+   18-fit large-system panel and matched serial/parallel execution controls.
 3. **Improve adaptive inference:** the first gate preserves the efficient gapped
    estimate but misses the hard quench cases. Develop a nonlocal predictive check
    that selects when richer fitting context is useful.
@@ -66,3 +76,13 @@ The launch JSONs retain all commands and CPU affinities. The hybrid forms
 regional histograms from archived readout strings; its full-record flag records
 whether full-record likelihood is invoked. Packet figures describe array payloads.
 [Validation records](VALIDATION.json) document numerical and PDF checks.
+
+To reproduce the large-system panel in a new output directory:
+
+```bash
+OPENBLAS_NUM_THREADS=1 taskset -c 0,2 "$QS_ENGINE_ROOT/.venv/bin/python" paper/revision/scripts/run_large_blocks.py --root experiments/large-blocks-new
+```
+
+The launcher prepares four shared datasets, runs timing jobs sequentially,
+freezes the complete panel and then evaluates it. Its protocol specifies CPU
+ceilings, source versions, initialization, methods and resource accounting.

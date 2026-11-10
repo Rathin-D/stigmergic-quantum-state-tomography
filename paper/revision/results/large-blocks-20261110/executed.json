@@ -1,0 +1,756 @@
+[
+  {
+    "mode": "prepare",
+    "family": "ising",
+    "n": 256,
+    "method": null,
+    "command": [
+      "/home/aihans/worktrees/quantumSwarms-bitstrings/.venv/bin/python",
+      "/home/aihans/worktrees/stigmergic-qst-manuscript/paper/revision/scripts/large_block_benchmark.py",
+      "prepare",
+      "--folder",
+      "experiments/large-blocks-20261110/ising-256",
+      "--cores",
+      "0,2",
+      "--family",
+      "ising",
+      "--n",
+      "256"
+    ],
+    "returncode": 0,
+    "wall_seconds": 24.313146107364446,
+    "host_load_before": [
+      18.66015625,
+      15.619140625,
+      9.64990234375
+    ],
+    "host_load_after": [
+      18.46435546875,
+      15.798828125,
+      9.8681640625
+    ]
+  },
+  {
+    "mode": "prepare",
+    "family": "ising",
+    "n": 512,
+    "method": null,
+    "command": [
+      "/home/aihans/worktrees/quantumSwarms-bitstrings/.venv/bin/python",
+      "/home/aihans/worktrees/stigmergic-qst-manuscript/paper/revision/scripts/large_block_benchmark.py",
+      "prepare",
+      "--folder",
+      "experiments/large-blocks-20261110/ising-512",
+      "--cores",
+      "0,2",
+      "--family",
+      "ising",
+      "--n",
+      "512"
+    ],
+    "returncode": 0,
+    "wall_seconds": 56.68100643809885,
+    "host_load_before": [
+      18.46435546875,
+      15.798828125,
+      9.8681640625
+    ],
+    "host_load_after": [
+      17.970703125,
+      16.11767578125,
+      10.34912109375
+    ]
+  },
+  {
+    "mode": "prepare",
+    "family": "ising",
+    "n": 1024,
+    "method": null,
+    "command": [
+      "/home/aihans/worktrees/quantumSwarms-bitstrings/.venv/bin/python",
+      "/home/aihans/worktrees/stigmergic-qst-manuscript/paper/revision/scripts/large_block_benchmark.py",
+      "prepare",
+      "--folder",
+      "experiments/large-blocks-20261110/ising-1024",
+      "--cores",
+      "0,2",
+      "--family",
+      "ising",
+      "--n",
+      "1024"
+    ],
+    "returncode": 0,
+    "wall_seconds": 148.87950006499887,
+    "host_load_before": [
+      17.970703125,
+      16.11767578125,
+      10.34912109375
+    ],
+    "host_load_after": [
+      18.51708984375,
+      17.32958984375,
+      11.65966796875
+    ]
+  },
+  {
+    "mode": "prepare",
+    "family": "xxz",
+    "n": 1024,
+    "method": null,
+    "command": [
+      "/home/aihans/worktrees/quantumSwarms-bitstrings/.venv/bin/python",
+      "/home/aihans/worktrees/stigmergic-qst-manuscript/paper/revision/scripts/large_block_benchmark.py",
+      "prepare",
+      "--folder",
+      "experiments/large-blocks-20261110/xxz-1024",
+      "--cores",
+      "0,2",
+      "--family",
+      "xxz",
+      "--n",
+      "1024"
+    ],
+    "returncode": 0,
+    "wall_seconds": 927.0278317779303,
+    "host_load_before": [
+      18.51708984375,
+      17.32958984375,
+      11.65966796875
+    ],
+    "host_load_after": [
+      19.17333984375,
+      20.2470703125,
+      17.41748046875
+    ]
+  },
+  {
+    "mode": "fit",
+    "family": "ising",
+    "n": 256,
+    "method": "live_blocks",
+    "command": [
+      "/home/aihans/worktrees/quantumSwarms-bitstrings/.venv/bin/python",
+      "/home/aihans/worktrees/stigmergic-qst-manuscript/paper/revision/scripts/large_block_benchmark.py",
+      "fit",
+      "--folder",
+      "experiments/large-blocks-20261110/ising-256",
+      "--cores",
+      "0,2",
+      "--method",
+      "live_blocks"
+    ],
+    "returncode": 0,
+    "wall_seconds": 59.97379291895777,
+    "host_load_before": [
+      19.17333984375,
+      20.2470703125,
+      17.41748046875
+    ],
+    "host_load_after": [
+      19.2880859375,
+      20.04443359375,
+      17.52392578125
+    ]
+  },
+  {
+    "mode": "fit",
+    "family": "ising",
+    "n": 256,
+    "method": "full_blocks",
+    "command": [
+      "/home/aihans/worktrees/quantumSwarms-bitstrings/.venv/bin/python",
+      "/home/aihans/worktrees/stigmergic-qst-manuscript/paper/revision/scripts/large_block_benchmark.py",
+      "fit",
+      "--folder",
+      "experiments/large-blocks-20261110/ising-256",
+      "--cores",
+      "0,2",
+      "--method",
+      "full_blocks"
+    ],
+    "returncode": 0,
+    "wall_seconds": 56.871916469186544,
+    "host_load_before": [
+      19.2880859375,
+      20.04443359375,
+      17.52392578125
+    ],
+    "host_load_after": [
+      19.06494140625,
+      19.7890625,
+      17.5810546875
+    ]
+  },
+  {
+    "mode": "fit",
+    "family": "ising",
+    "n": 256,
+    "method": "whole",
+    "command": [
+      "/home/aihans/worktrees/quantumSwarms-bitstrings/.venv/bin/python",
+      "/home/aihans/worktrees/stigmergic-qst-manuscript/paper/revision/scripts/large_block_benchmark.py",
+      "fit",
+      "--folder",
+      "experiments/large-blocks-20261110/ising-256",
+      "--cores",
+      "0,2",
+      "--method",
+      "whole"
+    ],
+    "returncode": 0,
+    "wall_seconds": 52.78789366502315,
+    "host_load_before": [
+      19.06494140625,
+      19.7890625,
+      17.5810546875
+    ],
+    "host_load_after": [
+      18.07763671875,
+      19.37060546875,
+      17.5625
+    ]
+  },
+  {
+    "mode": "fit",
+    "family": "ising",
+    "n": 256,
+    "method": "parallel_relay",
+    "command": [
+      "/home/aihans/worktrees/quantumSwarms-bitstrings/.venv/bin/python",
+      "/home/aihans/worktrees/stigmergic-qst-manuscript/paper/revision/scripts/large_block_benchmark.py",
+      "fit",
+      "--folder",
+      "experiments/large-blocks-20261110/ising-256",
+      "--cores",
+      "0,2",
+      "--method",
+      "parallel_relay"
+    ],
+    "returncode": 0,
+    "wall_seconds": 42.013264785986394,
+    "host_load_before": [
+      18.07763671875,
+      19.37060546875,
+      17.5625
+    ],
+    "host_load_after": [
+      15.94873046875,
+      18.67578125,
+      17.4052734375
+    ]
+  },
+  {
+    "mode": "fit",
+    "family": "ising",
+    "n": 512,
+    "method": "live_blocks",
+    "command": [
+      "/home/aihans/worktrees/quantumSwarms-bitstrings/.venv/bin/python",
+      "/home/aihans/worktrees/stigmergic-qst-manuscript/paper/revision/scripts/large_block_benchmark.py",
+      "fit",
+      "--folder",
+      "experiments/large-blocks-20261110/ising-512",
+      "--cores",
+      "0,2",
+      "--method",
+      "live_blocks"
+    ],
+    "returncode": 0,
+    "wall_seconds": 82.04804727062583,
+    "host_load_before": [
+      15.94873046875,
+      18.67578125,
+      17.4052734375
+    ],
+    "host_load_after": [
+      12.45263671875,
+      16.92822265625,
+      16.90087890625
+    ]
+  },
+  {
+    "mode": "fit",
+    "family": "ising",
+    "n": 512,
+    "method": "full_blocks",
+    "command": [
+      "/home/aihans/worktrees/quantumSwarms-bitstrings/.venv/bin/python",
+      "/home/aihans/worktrees/stigmergic-qst-manuscript/paper/revision/scripts/large_block_benchmark.py",
+      "fit",
+      "--folder",
+      "experiments/large-blocks-20261110/ising-512",
+      "--cores",
+      "0,2",
+      "--method",
+      "full_blocks"
+    ],
+    "returncode": 0,
+    "wall_seconds": 112.02891585975885,
+    "host_load_before": [
+      12.45263671875,
+      16.92822265625,
+      16.90087890625
+    ],
+    "host_load_after": [
+      18.5576171875,
+      17.56884765625,
+      17.1181640625
+    ]
+  },
+  {
+    "mode": "fit",
+    "family": "ising",
+    "n": 512,
+    "method": "whole",
+    "command": [
+      "/home/aihans/worktrees/quantumSwarms-bitstrings/.venv/bin/python",
+      "/home/aihans/worktrees/stigmergic-qst-manuscript/paper/revision/scripts/large_block_benchmark.py",
+      "fit",
+      "--folder",
+      "experiments/large-blocks-20261110/ising-512",
+      "--cores",
+      "0,2",
+      "--method",
+      "whole"
+    ],
+    "returncode": 0,
+    "wall_seconds": 119.99983329186216,
+    "host_load_before": [
+      18.5576171875,
+      17.56884765625,
+      17.1181640625
+    ],
+    "host_load_after": [
+      20.82080078125,
+      19.0595703125,
+      17.7373046875
+    ]
+  },
+  {
+    "mode": "fit",
+    "family": "ising",
+    "n": 512,
+    "method": "parallel_relay",
+    "command": [
+      "/home/aihans/worktrees/quantumSwarms-bitstrings/.venv/bin/python",
+      "/home/aihans/worktrees/stigmergic-qst-manuscript/paper/revision/scripts/large_block_benchmark.py",
+      "fit",
+      "--folder",
+      "experiments/large-blocks-20261110/ising-512",
+      "--cores",
+      "0,2",
+      "--method",
+      "parallel_relay"
+    ],
+    "returncode": 0,
+    "wall_seconds": 73.89782295608893,
+    "host_load_before": [
+      20.82080078125,
+      19.0595703125,
+      17.7373046875
+    ],
+    "host_load_after": [
+      22.17822265625,
+      20.03857421875,
+      18.1953125
+    ]
+  },
+  {
+    "mode": "fit",
+    "family": "ising",
+    "n": 1024,
+    "method": "live_blocks",
+    "command": [
+      "/home/aihans/worktrees/quantumSwarms-bitstrings/.venv/bin/python",
+      "/home/aihans/worktrees/stigmergic-qst-manuscript/paper/revision/scripts/large_block_benchmark.py",
+      "fit",
+      "--folder",
+      "experiments/large-blocks-20261110/ising-1024",
+      "--cores",
+      "0,2",
+      "--method",
+      "live_blocks"
+    ],
+    "returncode": 0,
+    "wall_seconds": 192.91981059126556,
+    "host_load_before": [
+      22.17822265625,
+      20.03857421875,
+      18.1953125
+    ],
+    "host_load_after": [
+      20.59130859375,
+      20.3818359375,
+      18.68359375
+    ]
+  },
+  {
+    "mode": "fit",
+    "family": "ising",
+    "n": 1024,
+    "method": "whole",
+    "command": [
+      "/home/aihans/worktrees/quantumSwarms-bitstrings/.venv/bin/python",
+      "/home/aihans/worktrees/stigmergic-qst-manuscript/paper/revision/scripts/large_block_benchmark.py",
+      "fit",
+      "--folder",
+      "experiments/large-blocks-20261110/ising-1024",
+      "--cores",
+      "0,2",
+      "--method",
+      "whole"
+    ],
+    "returncode": 0,
+    "wall_seconds": 232.31873900303617,
+    "host_load_before": [
+      20.59130859375,
+      20.3818359375,
+      18.68359375
+    ],
+    "host_load_after": [
+      26.30810546875,
+      22.546875,
+      19.88037109375
+    ]
+  },
+  {
+    "mode": "fit",
+    "family": "ising",
+    "n": 1024,
+    "method": "full_blocks",
+    "command": [
+      "/home/aihans/worktrees/quantumSwarms-bitstrings/.venv/bin/python",
+      "/home/aihans/worktrees/stigmergic-qst-manuscript/paper/revision/scripts/large_block_benchmark.py",
+      "fit",
+      "--folder",
+      "experiments/large-blocks-20261110/ising-1024",
+      "--cores",
+      "0,2",
+      "--method",
+      "full_blocks"
+    ],
+    "returncode": 0,
+    "wall_seconds": 232.42545259185135,
+    "host_load_before": [
+      26.30810546875,
+      22.546875,
+      19.88037109375
+    ],
+    "host_load_after": [
+      20.53564453125,
+      21.638671875,
+      20.12060546875
+    ]
+  },
+  {
+    "mode": "fit",
+    "family": "ising",
+    "n": 1024,
+    "method": "serial_relay",
+    "command": [
+      "/home/aihans/worktrees/quantumSwarms-bitstrings/.venv/bin/python",
+      "/home/aihans/worktrees/stigmergic-qst-manuscript/paper/revision/scripts/large_block_benchmark.py",
+      "fit",
+      "--folder",
+      "experiments/large-blocks-20261110/ising-1024",
+      "--cores",
+      "0,2",
+      "--method",
+      "serial_relay"
+    ],
+    "returncode": 0,
+    "wall_seconds": 192.27882106322795,
+    "host_load_before": [
+      20.53564453125,
+      21.638671875,
+      20.12060546875
+    ],
+    "host_load_after": [
+      23.1015625,
+      22.3857421875,
+      20.6884765625
+    ]
+  },
+  {
+    "mode": "fit",
+    "family": "ising",
+    "n": 1024,
+    "method": "parallel_relay",
+    "command": [
+      "/home/aihans/worktrees/quantumSwarms-bitstrings/.venv/bin/python",
+      "/home/aihans/worktrees/stigmergic-qst-manuscript/paper/revision/scripts/large_block_benchmark.py",
+      "fit",
+      "--folder",
+      "experiments/large-blocks-20261110/ising-1024",
+      "--cores",
+      "0,2",
+      "--method",
+      "parallel_relay"
+    ],
+    "returncode": 0,
+    "wall_seconds": 127.41666634893045,
+    "host_load_before": [
+      23.1015625,
+      22.3857421875,
+      20.6884765625
+    ],
+    "host_load_after": [
+      22.55712890625,
+      22.37890625,
+      20.900390625
+    ]
+  },
+  {
+    "mode": "fit",
+    "family": "xxz",
+    "n": 1024,
+    "method": "whole",
+    "command": [
+      "/home/aihans/worktrees/quantumSwarms-bitstrings/.venv/bin/python",
+      "/home/aihans/worktrees/stigmergic-qst-manuscript/paper/revision/scripts/large_block_benchmark.py",
+      "fit",
+      "--folder",
+      "experiments/large-blocks-20261110/xxz-1024",
+      "--cores",
+      "0,2",
+      "--method",
+      "whole"
+    ],
+    "returncode": 0,
+    "wall_seconds": 237.67765406426042,
+    "host_load_before": [
+      22.55712890625,
+      22.37890625,
+      20.900390625
+    ],
+    "host_load_after": [
+      21.16845703125,
+      21.84130859375,
+      21.02783203125
+    ]
+  },
+  {
+    "mode": "fit",
+    "family": "xxz",
+    "n": 1024,
+    "method": "parallel_relay",
+    "command": [
+      "/home/aihans/worktrees/quantumSwarms-bitstrings/.venv/bin/python",
+      "/home/aihans/worktrees/stigmergic-qst-manuscript/paper/revision/scripts/large_block_benchmark.py",
+      "fit",
+      "--folder",
+      "experiments/large-blocks-20261110/xxz-1024",
+      "--cores",
+      "0,2",
+      "--method",
+      "parallel_relay"
+    ],
+    "returncode": 0,
+    "wall_seconds": 129.36050382768735,
+    "host_load_before": [
+      21.16845703125,
+      21.84130859375,
+      21.02783203125
+    ],
+    "host_load_after": [
+      22.01953125,
+      21.92822265625,
+      21.166015625
+    ]
+  },
+  {
+    "mode": "fit",
+    "family": "xxz",
+    "n": 1024,
+    "method": "full_blocks",
+    "command": [
+      "/home/aihans/worktrees/quantumSwarms-bitstrings/.venv/bin/python",
+      "/home/aihans/worktrees/stigmergic-qst-manuscript/paper/revision/scripts/large_block_benchmark.py",
+      "fit",
+      "--folder",
+      "experiments/large-blocks-20261110/xxz-1024",
+      "--cores",
+      "0,2",
+      "--method",
+      "full_blocks"
+    ],
+    "returncode": 0,
+    "wall_seconds": 234.8934587938711,
+    "host_load_before": [
+      22.01953125,
+      21.92822265625,
+      21.166015625
+    ],
+    "host_load_after": [
+      20.64111328125,
+      21.2978515625,
+      21.08056640625
+    ]
+  },
+  {
+    "mode": "fit",
+    "family": "xxz",
+    "n": 1024,
+    "method": "serial_relay",
+    "command": [
+      "/home/aihans/worktrees/quantumSwarms-bitstrings/.venv/bin/python",
+      "/home/aihans/worktrees/stigmergic-qst-manuscript/paper/revision/scripts/large_block_benchmark.py",
+      "fit",
+      "--folder",
+      "experiments/large-blocks-20261110/xxz-1024",
+      "--cores",
+      "0,2",
+      "--method",
+      "serial_relay"
+    ],
+    "returncode": 0,
+    "wall_seconds": 196.6954418332316,
+    "host_load_before": [
+      20.64111328125,
+      21.2978515625,
+      21.08056640625
+    ],
+    "host_load_after": [
+      20.296875,
+      20.87158203125,
+      20.96044921875
+    ]
+  },
+  {
+    "mode": "fit",
+    "family": "xxz",
+    "n": 1024,
+    "method": "live_blocks",
+    "command": [
+      "/home/aihans/worktrees/quantumSwarms-bitstrings/.venv/bin/python",
+      "/home/aihans/worktrees/stigmergic-qst-manuscript/paper/revision/scripts/large_block_benchmark.py",
+      "fit",
+      "--folder",
+      "experiments/large-blocks-20261110/xxz-1024",
+      "--cores",
+      "0,2",
+      "--method",
+      "live_blocks"
+    ],
+    "returncode": 0,
+    "wall_seconds": 198.13223681086674,
+    "host_load_before": [
+      20.296875,
+      20.87158203125,
+      20.96044921875
+    ],
+    "host_load_after": [
+      22.47607421875,
+      21.77294921875,
+      21.2998046875
+    ]
+  },
+  {
+    "mode": "score",
+    "family": "ising",
+    "n": 256,
+    "method": null,
+    "command": [
+      "/home/aihans/worktrees/quantumSwarms-bitstrings/.venv/bin/python",
+      "/home/aihans/worktrees/stigmergic-qst-manuscript/paper/revision/scripts/large_block_benchmark.py",
+      "score",
+      "--folder",
+      "experiments/large-blocks-20261110/ising-256",
+      "--cores",
+      "0,2"
+    ],
+    "returncode": 0,
+    "wall_seconds": 8.011450380086899,
+    "host_load_before": [
+      22.27734375,
+      21.7431640625,
+      21.29248046875
+    ],
+    "host_load_after": [
+      21.9345703125,
+      21.6806640625,
+      21.2744140625
+    ]
+  },
+  {
+    "mode": "score",
+    "family": "ising",
+    "n": 512,
+    "method": null,
+    "command": [
+      "/home/aihans/worktrees/quantumSwarms-bitstrings/.venv/bin/python",
+      "/home/aihans/worktrees/stigmergic-qst-manuscript/paper/revision/scripts/large_block_benchmark.py",
+      "score",
+      "--folder",
+      "experiments/large-blocks-20261110/ising-512",
+      "--cores",
+      "0,2"
+    ],
+    "returncode": 0,
+    "wall_seconds": 11.905311901587993,
+    "host_load_before": [
+      21.9345703125,
+      21.6806640625,
+      21.2744140625
+    ],
+    "host_load_after": [
+      21.59130859375,
+      21.61474609375,
+      21.25927734375
+    ]
+  },
+  {
+    "mode": "score",
+    "family": "ising",
+    "n": 1024,
+    "method": null,
+    "command": [
+      "/home/aihans/worktrees/quantumSwarms-bitstrings/.venv/bin/python",
+      "/home/aihans/worktrees/stigmergic-qst-manuscript/paper/revision/scripts/large_block_benchmark.py",
+      "score",
+      "--folder",
+      "experiments/large-blocks-20261110/ising-1024",
+      "--cores",
+      "0,2"
+    ],
+    "returncode": 0,
+    "wall_seconds": 21.71832212107256,
+    "host_load_before": [
+      21.59130859375,
+      21.61474609375,
+      21.25927734375
+    ],
+    "host_load_after": [
+      21.37158203125,
+      21.572265625,
+      21.25341796875
+    ]
+  },
+  {
+    "mode": "score",
+    "family": "xxz",
+    "n": 1024,
+    "method": null,
+    "command": [
+      "/home/aihans/worktrees/quantumSwarms-bitstrings/.venv/bin/python",
+      "/home/aihans/worktrees/stigmergic-qst-manuscript/paper/revision/scripts/large_block_benchmark.py",
+      "score",
+      "--folder",
+      "experiments/large-blocks-20261110/xxz-1024",
+      "--cores",
+      "0,2"
+    ],
+    "returncode": 0,
+    "wall_seconds": 23.700853378977627,
+    "host_load_before": [
+      21.37158203125,
+      21.572265625,
+      21.25341796875
+    ],
+    "host_load_after": [
+      20.75146484375,
+      21.42529296875,
+      21.21484375
+    ]
+  }
+]

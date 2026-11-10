@@ -62,3 +62,17 @@ Whole-state fidelity is denoted by $F$. Per-qubit fidelity is $F^{1/N}$. The mix
 - [Imported actual-dimension audit](revision/evidence/findings/recoverability/20261104/historical-audit.json): all 18 nominal cap32 quench jobs retain actual maximum bonds at most16. Original tables remain historical.
 - [Matched-record rescue](revision/evidence/research/recoverability/JOINT_MPS_RESULTS.md): integrable local/joint F=0.001513/0.976979; nonintegrable-field local/joint F=0.131655/0.980408. Both use 207,360 copies/preparation. This is a separate finite-shot development study, not rescoring the original exact-data scan.
 - Frozen timing headline reports per-qubit accuracy. Whole-state F at fastest endpoints: Ising central 0.867433, relay 0.875544; XXZ central 0.255750, relay 0.346290.
+
+## November 10 large-system central controls
+
+This exact-probability, two-core study has its own preparation, start and CPU
+ceilings. It is separate from the original 64-core timing study.
+
+| Claim | Measured value | Source |
+| --- | --- | --- |
+| N1024 identical-output execution | Ising serial/parallel 190.844/126.061 s, 1.51391×; XXZ 195.202/128.010 s, 1.52490×. Both 412 turns and matching candidate hashes. | [Paired summary](revision/results/large-blocks-20261110/summary.json) |
+| Execution cost | CPU increase 6.64%/6.72%; sampled aggregate RSS about 2.2× serial. | [Report](revision/LARGE_BLOCK_RESULTS.md#matched-execution) |
+| Regional input scope | Maximum packet 126,624 bytes at every case; Ising worker peak RSS 414.25–450.46 MiB across N256/512/1024. | [Trials](revision/results/large-blocks-20261110/trials.csv) |
+| N1024 Ising whole-state fidelity | Whole 0.634805; cached central 0.568169; serial/parallel relay 0.589027. | [Trial table](revision/LARGE_BLOCK_RESULTS.md#accuracy-and-cost) |
+| N1024 XXZ whole-state fidelity | Whole 0.000591073; cached central 1.94431e-8; serial/parallel relay 7.43874e-8. Target bond32, fit cap16. | [Raw scores](revision/results/large-blocks-20261110/xxz-1024/results.json) |
+| Numerical verification | 18 selected fidelities independently checked, maximum absolute discrepancy 1.70e-14; log-scaled overlap retains underflowed global values and geometric rescaling. | [Crosschecks](revision/results/large-blocks-20261110/crosschecks.json) |

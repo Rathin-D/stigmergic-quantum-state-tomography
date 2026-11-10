@@ -1,0 +1,10 @@
+{
+  "written_utc": "2026-11-10T17:35:04.938427+00:00",
+  "before_panel_scoring": true,
+  "reason": "Largest-entry overlap scaling also handles tiny local amplitudes without squaring during normalization. Tables render subnormal whole-state fidelities from log F. Fitting and selection unchanged.",
+  "source_sha256": {
+    "verify_large_blocks.py": "4af464e380b0299f762b1435e66463d61ff672de3c40243ff69f228bf2cf49ba",
+    "test_large_overlap.py": "d5bfd72fcf57db778edc8a97cb93d543e041942d76f1208f8fefb920ec6aa26b",
+    "make_large_block_tables.py": "6173c781ce5f59cbc474e32f8e7a891eb5697713a992514ce8d716e5ae1598d7"
+  }
+}

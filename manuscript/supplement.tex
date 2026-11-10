@@ -239,6 +239,22 @@ After about $45$ CPU seconds of relay fitting, the hybrid compares eight-site pr
 The two quench training acquisitions are replayed, with fresh validation and test; the complex gapped control is newly prepared with bounded DMRG and local rotations. Each case allocates $207{,}360$ physical copies. Gate and selection use separate validation halves, and selected hashes freeze before target/test scoring. The screen measures fitting CPU work on a shared host; the $N=1{,}024$ multicore timing study has its own protocol. This screen's shorter budget and bond cap are recorded alongside its results.
 \input{revision_integrated.tex}
 
+\section{Large-system central-block and matched-execution controls}
+An additional $18$-fit panel compares compact whole-chain likelihood optimization, full-observation central blocks, cached live central regional fitting, and serial/parallel frozen-context relays. Exact two-site probabilities supply the same observations and count-derived initialization to every method within a case. The saved Ising references at $N=256,512,1{,}024$ have actual maximum bond $9$; the $N=1{,}024$, $\Delta=1.5$ XXZ reference has bond $32$. All fits have cap $16$, twelve-site cores and overlap two. The CPU ceilings are $60$, $120$ and $240$ seconds, with at most four regional passes and $30$ L-BFGS iterations per turn. These are a separate preparation, initialization and work regime from the $64$-core benchmark.
+
+Each timing job runs sequentially on a two-physical-core allocation of an AMD Ryzen 7 PRO 6850U. The two relay workers use one core each. The fitting clock includes loading, JIT and worker startup/shutdown; parent-plus-worker CPU, actual overruns and sampled aggregate RSS are recorded. These are single measurements on a shared host with archived load traces. There are zero acquired physical copies in this exact-data panel. Every selected model and pass hash freezes before reference or three-site scoring. Scaled NumPy overlap contractions independently check all $18$ selected whole-state fidelities against quimb to maximum absolute error $1.7\times10^{-14}$ and compute the per-qubit metric as $\exp(\log F/N)$, preserving values below whole-state floating-point range.
+
+The matched relay pairs complete $412$ turns and $13{,}494$ Ising or $13{,}951$ XXZ objective evaluations with byte-identical selected models. Full fitting wall times are $190.84/126.06$ seconds serial/parallel for Ising and $195.20/128.01$ seconds for XXZ; CPU work increases by $6.6$--$6.7\%$. Aggregate sampled RSS increases from about $590$ to $1{,}300$ MiB, while the maximum task packet stays at $126{,}624$ bytes in every case. Whole-chain fitting has the highest whole-state fidelity in this budgeted panel. The XXZ relay endpoint is $7.44\times10^{-8}$ versus $5.91\times10^{-4}$ for whole-chain fitting, making capacity and convergence the next accuracy controls for that reference.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=6.5in]{figures/fig8.pdf}
+\caption{Central and regional controls on SIMULATED exact Ising data. CPU work, wall time, whole-state fidelity and sampled aggregate RSS are shown together across chain lengths. Each case uses identical observations and initial tensors across methods. The serial relay is evaluated at $N=1{,}024$ only.}
+\label{fig-large-controls}
+\end{figure}
+\clearpage
+\input{revision_large_blocks.tex}
+
 \bibliographystyle{unsrt}
 \bibliography{refs}
 
