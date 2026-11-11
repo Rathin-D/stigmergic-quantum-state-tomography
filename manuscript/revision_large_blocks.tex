@@ -1,0 +1,45 @@
+{\small
+\begin{longtable}{@{}llrrrrr@{}}
+\caption{Large-system central controls on one two-core allocation. SIMULATED exact two-site data, fit cap $16$, identical input and start within each case. $F$ is whole-state squared fidelity; $f=F^{1/N}$. CPU is fitting parent-plus-worker work; wall is fitting elapsed time. KL scores three-site predictions after freezing.}\label{tab-large-controls}\\
+\toprule Case & Method & $F$ & $f$ & CPU (s) & Wall (s) & KL (nats) \\
+\midrule\endfirsthead
+\toprule Case & Method & $F$ & $f$ & CPU (s) & Wall (s) & KL (nats) \\
+\midrule\endhead\bottomrule\endfoot
+Ising 256 & Whole chain & 0.870506 & 0.999458 & 60.4 & 51.5 & $5.50\times10^{-5}$ \\
+Ising 256 & Full-objective blocks & $3.21\times10^{-9}$ & 0.926446 & 60.7 & 55.5 & $2.80\times10^{-1}$ \\
+Ising 256 & Cached live blocks & 0.835002 & 0.999296 & 60.4 & 58.6 & $8.36\times10^{-5}$ \\
+Ising 256 & Two-worker relay & 0.814652 & 0.999200 & 62.8 & 40.8 & $1.08\times10^{-4}$ \\
+Ising 512 & Whole chain & 0.761078 & 0.999467 & 120.7 & 118.6 & $5.10\times10^{-5}$ \\
+Ising 512 & Full-objective blocks & $6.57\times10^{-19}$ & 0.921484 & 121.3 & 110.8 & $2.88\times10^{-1}$ \\
+Ising 512 & Cached live blocks & 0.704662 & 0.999317 & 96.1 & 80.7 & $6.18\times10^{-5}$ \\
+Ising 512 & Two-worker relay & 0.751265 & 0.999442 & 119.1 & 72.6 & $4.98\times10^{-5}$ \\
+Ising 1,024 & Whole chain & 0.634805 & 0.999556 & 241.8 & 230.9 & $4.05\times10^{-5}$ \\
+Ising 1,024 & Full-objective blocks & $8.03\times10^{-43}$ & 0.909685 & 242.0 & 231.1 & $3.76\times10^{-1}$ \\
+Ising 1,024 & Cached live blocks & 0.568169 & 0.999448 & 192.5 & 191.4 & $4.91\times10^{-5}$ \\
+Ising 1,024 & Serial relay & 0.589027 & 0.999483 & 193.2 & 190.8 & $4.68\times10^{-5}$ \\
+Ising 1,024 & Two-worker relay & 0.589027 & 0.999483 & 206.0 & 126.1 & $4.68\times10^{-5}$ \\
+XXZ 1,024 & Whole chain & 0.000591 & 0.992767 & 242.2 & 236.3 & $1.61\times10^{-3}$ \\
+XXZ 1,024 & Full-objective blocks & $1.57\times10^{-369}$ & 0.436354 & 242.3 & 233.5 & $3.02\times10^{0}$ \\
+XXZ 1,024 & Cached live blocks & $1.94\times10^{-8}$ & 0.982810 & 195.3 & 196.7 & $1.68\times10^{-2}$ \\
+XXZ 1,024 & Serial relay & $7.44\times10^{-8}$ & 0.984099 & 196.6 & 195.2 & $1.63\times10^{-2}$ \\
+XXZ 1,024 & Two-worker relay & $7.44\times10^{-8}$ & 0.984099 & 209.8 & 128.0 & $1.63\times10^{-2}$ \\
+\end{longtable}
+}
+\begin{table}[htbp]\centering\small
+\begin{tabular}{@{}lrrrrrrr@{}}\toprule
+Case & Pass & Turns & $F$ & Serial (s) & Parallel (s) & Wall ratio & CPU ratio \\\midrule
+Ising 1024 & 4 & 412 & 0.589027 & 189.8 & 124.4 & 1.53 & 1.06 \\
+XXZ 1024 & 4 & 412 & $7.44\times10^{-8}$ & 194.1 & 126.4 & 1.54 & 1.06 \\
+\bottomrule\end{tabular}
+\caption{Execution control at the longest shared, fully visited pass prefix, selected from training/work metadata. Checkpoint bytes and per-block optimizer evaluations, iterations and stop reasons match. Wall ratio is serial/parallel; CPU ratio is parallel/serial. Clocks are recorded at pass evaluation, before writing that checkpoint.}
+\label{tab-matched-execution}\end{table}
+\begin{table}[htbp]\centering\small
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Case & Packet (KiB) & All counts (KiB) & All tensors (MiB) & Worker RSS (MiB) & Turns \\\midrule
+Ising 256 & 123.66 & 71.72 & 1.95 & 420.1 & 64 \\
+Ising 512 & 123.66 & 143.72 & 3.95 & 414.3 & 204 \\
+Ising 1,024 & 123.66 & 287.72 & 7.95 & 450.5 & 412 \\
+XXZ 1,024 & 123.66 & 287.72 & 7.95 & 452.8 & 412 \\
+\bottomrule\end{tabular}
+\caption{Regional input scope and measured resources. Packet size is the maximum core/halo, boundary and count array payload. Global columns describe the common coordinator input. Worker RSS is the largest recorded per-process peak, including runtime memory. Turns are all recorded block calls in the two-worker run.}
+\label{tab-regional-scope}\end{table}

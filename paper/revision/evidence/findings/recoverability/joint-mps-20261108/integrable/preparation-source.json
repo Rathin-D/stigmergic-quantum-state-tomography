@@ -1,0 +1,41 @@
+{
+  "kind": "SIMULATED_EXACT_PROBABILITY_DIAGNOSTIC",
+  "physical_copies": 0,
+  "arguments": {
+    "task": "production",
+    "family": "integrable",
+    "time": 2.0,
+    "out": "experiments/runs/recoverability-20261104/production-integrable",
+    "prepared_from": "experiments/runs/recoverability-20261104/attempts/production-integrable",
+    "phase_seconds": 180.0
+  },
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "platform": "Linux-6.8.0-142-generic-x86_64-with-glibc2.39",
+  "load_start": [
+    4.4287109375,
+    5.13037109375,
+    10.66650390625
+  ],
+  "commit": "e649a9c580a5cd06656c73b91c0a8acd0ab1cdc5",
+  "source_hashes": {
+    "scripts/research/audit_recoverability.py": "baf14fd677c33fd36cd39a690198225612feddb86406f74d916ad153b308db0b",
+    "src/quantum_swarms/recoverability.py": "ef48853a637d2282e2944f20c57eff8ae71d9b7cd49158c1a44a3abf0cd0cf3e",
+    "src/quantum_swarms/window_fit.py": "d337dd8e573f8247ea4bffbfa2896fac3c4edad2040fa522e2689c51c392047e",
+    "src/quantum_swarms/constructive_init.py": "81b9718542ed250b11ccd1a59304e252e8d2a5a736f2194b6318fc4c0463a1dc",
+    "benchmark/guo_yang/families.py": "84cf515b836ee69da2542443745e3ae79d6182ac4173278690fe0e579a209875"
+  },
+  "libraries": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "quimb": "1.15.0",
+    "jax": "0.12.0.1"
+  },
+  "thread_environment": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMBA_NUM_THREADS": "1",
+    "JAX_NUM_THREADS": "1"
+  },
+  "scope": "Truth-based diagnostics, not a blind adaptive learner or finite-shot certificate"
+}

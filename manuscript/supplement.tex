@@ -140,7 +140,7 @@ The plotted XXZ checkpoints show the loss increase from pass $3$ to pass $40$ at
 The tables retain the saved numerical precision. A printed zero in a whole-state fidelity column can represent a value below the displayed precision. An empty score is shown as a dash.
 BF denotes bit flip, AD amplitude damping, PD phase damping and DP depolarizing noise.
 The earlier $N=20$ amplitude-damping two-site fit failed during initialization. The later start study supplied four saved fits for that case.
-The recorded fit times compare the archived configurations and their attained fidelities.
+The recorded fit times compare the archived configurations and their attained fidelities. The exact-data quench table gives the requested cap in its Cap column. The actual fitted bonds are reported in Sec.~\ref{sec:matched-record-rescue}.
 
 {\footnotesize
 \begin{longtable}{@{}p{0.25\linewidth}p{0.69\linewidth}@{}}
@@ -216,5 +216,42 @@ Critical & Central with mask & Final & 0.975749 & 13.103394 \\
 \end{table}
 
 The fixed-buffer protocol, raw endpoints and timing caps are included in the \href{https://github.com/Rathin-D/stigmergic-quantum-state-tomography}{code and results release}.
+
+\clearpage
+\section{Matched-record rescue and actual fitted dimensions}
+\label{sec:matched-record-rescue}
+The checkpoint audit records actual tensor dimensions for the historical quench scan~\cite{QuantumSwarm2026Rescue}. All $18$ jobs requesting a bond cap of $32$ retained actual maximum bonds of $16$ or less. The labels in the exact-data table report the requested caps.
+
+The finite-shot simulation uses two frozen $32$-qubit preparations at $t=2$ and $81$ periodic four-site settings. Each setting supplies $2{,}048$ training, $256$ validation and $256$ test copies, totaling $207{,}360$ simulated copies per preparation. The four-site marginal counts are constructed from the same outcome strings used by the full-record likelihood. The full-record estimator optimizes all tensors in a global fit. Both objectives use identical complex matrix product state shapes with maximum bond $16$, two training-derived starts and a $600$-process-CPU-second ceiling per start. All endpoints reach their work caps. Full-record validation likelihood selects the candidates before final-test and target scoring.
+
+The integrable preparation gives whole-state fidelity $F=0.001513$ with four-site marginals and $F=0.976979$ with complete records. For the nonintegrable preparation, the corresponding fidelities are $0.131655$ and $0.980408$. Figure~\ref{fig:matched-record-rescue} shows this finite-shot comparison. The original quench scan uses exact local probabilities.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=6.5in]{figures/fig7.pdf}
+\caption{Matched-record rescue on two simulated $32$-qubit preparations. Both objectives use the same acquired records, model shapes, initial candidates and fitting ceilings. Four-site marginal fitting uses local outcome counts. Global full-record fitting uses complete outcome strings. Bars give validation-selected whole-state squared fidelity from two work-capped starts per method.}
+\label{fig:matched-record-rescue}
+\end{figure}
+
+\clearpage
+\section{Large-system central-block and matched-execution controls}
+An additional $18$-fit panel compares whole-chain likelihood optimization, full-objective central blocks, cached live central regional fitting, and serial and parallel frozen-context relays. Exact two-site probabilities supply the same observations and count-derived initialization to every method within a case. The saved Ising references at $N=256$, $512$ and $1{,}024$ have actual maximum bonds of $9$ or less. The $N=1{,}024$, $\Delta=1.5$ XXZ reference has bond $32$. All fits have cap $16$. Regional fits use twelve-site cores and overlap two. The CPU ceilings are $60$, $120$ and $240$ seconds, with at most four regional passes and $30$ L-BFGS iterations per turn. This panel uses its own preparations, initialization and work budgets.
+
+Each timing job runs sequentially on two physical cores of a shared laptop with an AMD Ryzen 7 PRO 6850U. The two relay workers use one core each. The fitting clock includes loading, compilation and worker startup and shutdown. Parent-plus-worker CPU time, actual overruns and sampled aggregate resident memory are recorded. Each case and method has one timing measurement. This exact-data panel uses zero acquired physical copies. Every selected model and pass hash is frozen before reference or three-site scoring. Scaled NumPy contractions cross-check all $18$ selected whole-state fidelities against quimb to a maximum absolute error of $1.7\times10^{-14}$. They compute the per-qubit fidelity as $\exp(\log F/N)$ to preserve scores below the floating-point range for $F$.
+
+The matched relay pairs complete $412$ turns and $13{,}494$ Ising or $13{,}951$ XXZ objective evaluations with byte-identical selected models. Full fitting wall times for serial and parallel execution are $190.84$ and $126.06$ seconds for Ising, and $195.20$ and $128.01$ seconds for XXZ. CPU work increases by $6.6$--$6.7\%$. Sampled aggregate resident memory increases from about $590$ to $1{,}300$ MiB, and the maximum task packet is $126{,}624$ bytes in every case. Within the panel, whole-chain fitting has the highest whole-state fidelity. For XXZ, the relay reaches $7.44\times10^{-8}$ and whole-chain fitting reaches $5.91\times10^{-4}$.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=6.0in]{figures/fig8.pdf}
+\caption{Central and regional controls on SIMULATED exact Ising data. Panels show CPU work, wall time, whole-state fidelity and sampled aggregate resident memory across chain lengths. Each method within a case uses identical observations and initial tensors. The serial relay is evaluated at $N=1{,}024$ only.}
+\label{fig-large-controls}
+\end{figure}
+
+\clearpage
+\input{revision_large_blocks.tex}
+
+\bibliographystyle{unsrt}
+\bibliography{refs}
 
 \end{document}

@@ -18,6 +18,7 @@ repository contains everything needed to check the numbers in the paper and to r
 | `paper/NUMBERS.md` | Every number quoted in the paper, with the file and table it comes from |
 | `theory/` | Checks for the identifiability results (dimension count for the N >= 47 ambiguity, second-order flatness, shot law), with their data |
 | `benchmark/paper_assets/style/` | The matplotlib style used by all figures |
+| [Supplemental Material](manuscript/compiled/supplement.pdf#page=19) | Matched-record rescue and large-system central-block controls |
 
 ## Install
 
