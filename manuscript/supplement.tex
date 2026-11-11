@@ -15,14 +15,14 @@
 Stigmergic quantum state tomography}
 % Provisional byline. Match the main manuscript once the team confirms the order.
 \author{Rathindra Nath Das\,\orcidlink{0000-0002-4766-7705} \and Hans Christian Ekne}
-\date{Review copy}
+\date{}
 
 \begin{document}
 \maketitle
 
 \section{Fit and relay pseudocode}
 
-Code, result tables and figure scripts are available at \url{https://github.com/Rathin-D/stigmergic-quantum-state-tomography} (release v1.0-submission).
+Code, result tables and figure scripts are available at \url{https://github.com/Rathin-D/stigmergic-quantum-state-tomography} (release \href{https://github.com/Rathin-D/stigmergic-quantum-state-tomography/releases/tag/v1.1-submission}{v1.1-submission}).
 
 \paragraph{Central fit.}
 \begin{enumerate}
@@ -47,9 +47,8 @@ Paired fit comparisons use the same input data and starting chain, including the
 \paragraph{Sampling and compute.}
 Independent-window simulations draw counts separately for each window and basis.
 Periodic whole-register simulations use each readout to populate all compatible windows.
-The whole-register run records specify this sampling despite the inherited independent-window table headers.
 The parallel scaling runs use stretches of width $12$ and overlap $2$.
-The IBM acquisition uses $32{,}768$ random register bases and eight shots per basis.
+The \texttt{ibm\_fez} acquisition uses $32{,}768$ random register bases and eight shots per basis.
 The ring fits use four-site training windows, a bond cap of $4$ and partner sizes $1$ and $2$.
 The validation rule chooses the smallest partner size within two paired standard errors of the lowest mean five-site validation loss.
 The final test uses separate shots from the same bases.
@@ -102,7 +101,7 @@ Both statements are local. Representation error and finite optimization can also
 
 \paragraph{Noisy two-site data.}
 The two-site study varies initialization, convergence tolerance and objective at fixed exact training probabilities.
-The \texttt{data} start is constructed from the counts, \texttt{plus} uses a product state and \texttt{rand0} and \texttt{rand1} use random starts.
+The \texttt{data} start uses the counts, \texttt{plus} starts from a product state, and \texttt{rand0} and \texttt{rand1} use random initial states.
 The \texttt{rdm} variants fit local reduced density matrices, and \texttt{tight} denotes stricter stopping tolerances.
 Selection by three-site prediction error uses additional measurements.
 
@@ -140,7 +139,7 @@ The plotted XXZ checkpoints show the loss increase from pass $3$ to pass $40$ at
 The tables retain the saved numerical precision. A printed zero in a whole-state fidelity column can represent a value below the displayed precision. An empty score is shown as a dash.
 BF denotes bit flip, AD amplitude damping, PD phase damping and DP depolarizing noise.
 The earlier $N=20$ amplitude-damping two-site fit failed during initialization. The later start study supplied four saved fits for that case.
-The recorded fit times compare the archived configurations and their attained fidelities. The exact-data quench table gives the requested cap in its Cap column. The actual fitted bonds are reported in Sec.~\ref{sec:matched-record-rescue}.
+The recorded fit times compare the archived configurations and their attained fidelities.
 
 {\footnotesize
 \begin{longtable}{@{}p{0.25\linewidth}p{0.69\linewidth}@{}}
@@ -193,7 +192,7 @@ $N$ & Control & Wins/pairs & Mean & Median & Range \\
 \end{tabular}
 \end{table}
 
-The raw rows and sequential relay code are included in the \href{https://github.com/Rathin-D/stigmergic-quantum-state-tomography}{code and results release}.
+The raw rows and sequential relay code are included in the \href{https://github.com/Rathin-D/stigmergic-quantum-state-tomography/releases/tag/v1.1-submission}{code and results release}.
 The local-shot budgets were 0.64, 1.6 and 6.4 million for 50 qubits, and 12.8, 51.2 and 204.8 million for 100 qubits. These controls used a different relay and data regime from the parallel scaling benchmark.
 
 A separate simulated test fitted two 24-qubit chains with four-site windows after a common global warmup. Fixed buffer tensors separated the trainable cores in every arm. The frozen arm held the boundaries at their warmup values, while the refreshed arm recomputed them at each turn. The central fit used the same mask of free coordinates. Validation selected between the warm start and each final fit, and held-out shots were reserved for scoring. The gapped case retained the warm start in all arms. In the critical case both regional fits improved on the warm start, with slightly higher fidelity and lower test loss for the frozen arm. Each case used one dataset.
@@ -215,14 +214,14 @@ Critical & Central with mask & Final & 0.975749 & 13.103394 \\
 \end{tabular}
 \end{table}
 
-The fixed-buffer protocol, raw endpoints and timing caps are included in the \href{https://github.com/Rathin-D/stigmergic-quantum-state-tomography}{code and results release}.
+The fixed-buffer protocol, raw endpoints and timing caps are included in the \href{https://github.com/Rathin-D/stigmergic-quantum-state-tomography/releases/tag/v1.1-submission}{code and results release}.
 
 \clearpage
 \section{Matched-record rescue and actual fitted dimensions}
 \label{sec:matched-record-rescue}
-The checkpoint audit records actual tensor dimensions for the historical quench scan~\cite{QuantumSwarm2026Rescue}. All $18$ jobs requesting a bond cap of $32$ retained actual maximum bonds of $16$ or less. The labels in the exact-data table report the requested caps.
+The exact-data quench table omits the $18$ jobs that requested a bond cap of $32$ because their actual maximum bonds were $16$ or less~\cite{QuantumSwarm2026Rescue}.
 
-The finite-shot simulation uses two frozen $32$-qubit preparations at $t=2$ and $81$ periodic four-site settings. Each setting supplies $2{,}048$ training, $256$ validation and $256$ test copies, totaling $207{,}360$ simulated copies per preparation. The four-site marginal counts are constructed from the same outcome strings used by the full-record likelihood. The full-record estimator optimizes all tensors in a global fit. Both objectives use identical complex matrix product state shapes with maximum bond $16$, two training-derived starts and a $600$-process-CPU-second ceiling per start. All endpoints reach their work caps. Full-record validation likelihood selects the candidates before final-test and target scoring.
+The finite-shot simulation uses the same $N=32$, $t=2$ Ising-chain targets as the exact-data scan, with $(g,h_z)=(1,0)$ and $(1.05,0.5)$ for the integrable and nonintegrable quenches, respectively. It uses $81$ periodic four-site settings. Each setting supplies $2{,}048$ training, $256$ validation and $256$ test copies, totaling $207{,}360$ simulated copies per preparation. The four-site marginal counts are constructed from the same outcome strings used by the full-record likelihood. The full-record estimator optimizes all tensors in a global fit. Both objectives use identical complex matrix product state shapes with maximum bond $16$, two training-derived starts and a $600$-process-CPU-second ceiling per start. All endpoints reach their work caps. Full-record validation likelihood selects the candidates before final-test and target scoring.
 
 The integrable preparation gives whole-state fidelity $F=0.001513$ with four-site marginals and $F=0.976979$ with complete records. For the nonintegrable preparation, the corresponding fidelities are $0.131655$ and $0.980408$. Figure~\ref{fig:matched-record-rescue} shows this finite-shot comparison. The original quench scan uses exact local probabilities.
 

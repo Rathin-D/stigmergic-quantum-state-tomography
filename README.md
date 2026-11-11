@@ -56,6 +56,8 @@ ranges, labels) are collected at the top of each script. `make_fig1.py` builds t
 | Quench reconstruction (Fig. 4c) | `quench-20261104` | `overnight.py` (plan `quench`), `families.py` |
 | Boundary communication studies (Supplement) | `comm-*` | `comm_test.py` |
 
+The [revision evidence archive](paper/revision/README.md) reproduces the quench audit, matched-record rescue and two-core supplement figures and tables.
+
 Labels used throughout the tables: SIMULATED (known target state) and MEASURED (IBM hardware data). Per-qubit
 fidelity is F^(1/N); whole-state fidelity F is reported alongside it.
 

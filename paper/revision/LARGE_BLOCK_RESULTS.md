@@ -49,7 +49,7 @@ The full-objective block control visits only 5/6/6 cores in the respective Ising
 
 The count-derived starts have whole-state fidelities 4.99e-11, 1.90e-21 and 1.82e-45 for Ising N256/512/1024. Their recovery during fitting is substantial. The XXZ start has log F=-873.846; logarithmic scoring retains this value below float64 whole-state range.
 
-![Large-system accuracy and resource comparison](results/large-blocks-20261110/large-system-comparison.png)
+[Large-system accuracy and resource comparison, Fig. S4](../../manuscript/figures/fig8.pdf)
 
 ## Regional data and memory
 
@@ -90,9 +90,9 @@ All 18 selected fidelities agree with independent scaled NumPy contractions to m
 - [Independent checks and starting-state scores](results/large-blocks-20261110/crosschecks.json)
 - [Frozen run plan](results/large-blocks-20261110/run-plan.json), [executed commands](results/large-blocks-20261110/executed.json), [checkpoint freeze](results/large-blocks-20261110/panel-freeze.json)
 - [Environment](results/large-blocks-20261110/ENVIRONMENT.json) and [artifact checksums](results/large-blocks-20261110/checksums.json)
-- [Archive and reproduction guide](results/large-blocks-20261110/README.md)
+- [Archive and reproduction guide](results/large-blocks-20261110/FINDINGS.md)
 
-Selected endpoints, shared observations, initial/reference models, exact launch sources and validation fixtures are committed. Every raw pass checkpoint remains in the ignored experiment directory and is named in the freeze manifest.
+The release includes the frozen scores, launch sources, preparation metadata and hash manifests. The original PR #1 archive retains the selected endpoints, shared observations and initial and reference tensors. The ignored experiment directory retains the full set of raw pass checkpoints, named in the freeze manifest.
 
 ## Next accuracy step
 

@@ -1,0 +1,7 @@
+{
+  "runner_commit": "59e2617f4c16bab91ec494ddf01ac17dc4a69b53",
+  "source": "source/",
+  "exporter_sha256": "165c36dc56c4438aaa9abab8b185a088bc6115f4f14709e8d886fd592e51f29f",
+  "raw_run_root": "experiments/runs/joint-mps-rescue-20261108",
+  "calibration_scope": "Exploratory throughput before freeze; joint kernel matches runner commit, local uses historical default without hedge. A synchronous loop lambda was subsequently bound for lint only."
+}
