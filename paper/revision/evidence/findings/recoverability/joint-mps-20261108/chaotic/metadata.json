@@ -1,0 +1,36 @@
+{
+  "commit": "59e2617f4c16bab91ec494ddf01ac17dc4a69b53",
+  "source_sha256": {
+    "src/quantum_swarms/joint_mps.py": "0013d55b670594083264059e55917cfd0f410457d46413244ee6683a1f07e658",
+    "src/quantum_swarms/window_fit.py": "48b4920182e638cfcf01cb481e58bfb357854e63b955e6c3e6369356b07a9dd5",
+    "src/quantum_swarms/parallel_readout.py": "e648057f59efa51d40e6dd0f45cf939a6ee5d770940a37b7c4f46f3dc8e73a9c",
+    "src/quantum_swarms/constructive_init.py": "81b9718542ed250b11ccd1a59304e252e8d2a5a736f2194b6318fc4c0463a1dc",
+    "src/quantum_swarms/bitstring_fit.py": "0632cc76e9cb816c9b6236bc276f2bc6bf37688819ccbd35f8566423b142a6c8",
+    "scripts/research/joint_mps_rescue.py": "1ef4b23f09390761337bde067eaa28a46fa43d982f52d66b7ce8f66c10932e5a",
+    "scripts/research/run_joint_mps_rescue.py": "2e8ddcbf58f33b0f6dd9716a63067486b255338275e629c1c94de250c0eb6899",
+    "research/recoverability/JOINT_MPS_PROTOCOL.md": "64033a35f37cecb9ffa791519c3631907e3788736603cf4734841f1f7eaefb11"
+  },
+  "python": "3.12.3",
+  "versions": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "jax": "0.12.0.1",
+    "quimb": "1.15.0"
+  },
+  "affinity": [
+    1
+  ],
+  "load": [
+    11.54248046875,
+    12.83154296875,
+    8.9921875
+  ],
+  "threads": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "family": "chaotic",
+  "total_preparation_cpu_seconds": 8.480894826,
+  "total_preparation_wall_seconds": 8.485956251155585
+}

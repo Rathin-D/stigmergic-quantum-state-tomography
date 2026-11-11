@@ -1,0 +1,72 @@
+{
+  "reason": "cpu_limit",
+  "success": false,
+  "message": "Saved last accepted iterate; unfinished line search discarded",
+  "method": "local",
+  "start": 1,
+  "options": {
+    "maxiter": 4000,
+    "maxfun": 5000,
+    "maxls": 40,
+    "maxcor": 20,
+    "gtol": 1e-07,
+    "ftol": 1e-12
+  },
+  "eta": 1e-09,
+  "cpu_limit_seconds": 600,
+  "cpu_seconds": 600.1461476540001,
+  "wall_seconds": 600.8169887443073,
+  "cpu_overrun_seconds": 0.14614765400006036,
+  "accepted_iterations": 1633,
+  "last_training_nll": 2.70461855763527,
+  "work": {
+    "attempted": 1673,
+    "completed": 1673
+  },
+  "examples_processed": null,
+  "candidate_sha256": "0115395bf396d29e13c128685bf5812f3e603b56f700c86b66ff763c3c664148",
+  "start_sha256": "aa337cf870cad3d5c15c0f46eb5dab27611720d106b408cfc41435a7636801ea",
+  "train_sha256": "b4292f12200773cc1742fc14e5d5ada8781531cf08511ee7ebecd41a8e57b2d2",
+  "peak_rss_kib": 611672,
+  "load_start": [
+    11.22705078125,
+    11.3984375,
+    10.01318359375
+  ],
+  "load_end": [
+    10.556640625,
+    10.79833984375,
+    10.31103515625
+  ],
+  "commit": "59e2617f4c16bab91ec494ddf01ac17dc4a69b53",
+  "source_sha256": {
+    "src/quantum_swarms/joint_mps.py": "0013d55b670594083264059e55917cfd0f410457d46413244ee6683a1f07e658",
+    "src/quantum_swarms/window_fit.py": "48b4920182e638cfcf01cb481e58bfb357854e63b955e6c3e6369356b07a9dd5",
+    "src/quantum_swarms/parallel_readout.py": "e648057f59efa51d40e6dd0f45cf939a6ee5d770940a37b7c4f46f3dc8e73a9c",
+    "src/quantum_swarms/constructive_init.py": "81b9718542ed250b11ccd1a59304e252e8d2a5a736f2194b6318fc4c0463a1dc",
+    "src/quantum_swarms/bitstring_fit.py": "0632cc76e9cb816c9b6236bc276f2bc6bf37688819ccbd35f8566423b142a6c8",
+    "scripts/research/joint_mps_rescue.py": "1ef4b23f09390761337bde067eaa28a46fa43d982f52d66b7ce8f66c10932e5a",
+    "scripts/research/run_joint_mps_rescue.py": "2e8ddcbf58f33b0f6dd9716a63067486b255338275e629c1c94de250c0eb6899",
+    "research/recoverability/JOINT_MPS_PROTOCOL.md": "64033a35f37cecb9ffa791519c3631907e3788736603cf4734841f1f7eaefb11"
+  },
+  "python": "3.12.3",
+  "versions": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "jax": "0.12.0.1",
+    "quimb": "1.15.0"
+  },
+  "affinity": [
+    2
+  ],
+  "load": [
+    10.556640625,
+    10.79833984375,
+    10.31103515625
+  ],
+  "threads": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  }
+}

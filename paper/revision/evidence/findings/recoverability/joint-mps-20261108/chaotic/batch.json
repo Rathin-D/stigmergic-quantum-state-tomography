@@ -1,0 +1,93 @@
+{
+  "tasks": [
+    {
+      "method": "joint",
+      "start": 0,
+      "cpu": 1,
+      "command": [
+        "taskset",
+        "-c",
+        "1",
+        "/home/aihans/worktrees/quantumSwarms-bitstrings/.venv/bin/python",
+        "/home/aihans/worktrees/quantumSwarms-bitstrings/scripts/research/joint_mps_rescue.py",
+        "fit",
+        "--folder",
+        "/home/aihans/worktrees/quantumSwarms-bitstrings/experiments/runs/joint-mps-rescue-20261108/chaotic",
+        "--method",
+        "joint",
+        "--start",
+        "0"
+      ],
+      "peak_observed_rss_kib": 173976,
+      "exit_code": 0,
+      "wall_seconds": 601.0508426330052
+    },
+    {
+      "method": "local",
+      "start": 0,
+      "cpu": 2,
+      "command": [
+        "taskset",
+        "-c",
+        "2",
+        "/home/aihans/worktrees/quantumSwarms-bitstrings/.venv/bin/python",
+        "/home/aihans/worktrees/quantumSwarms-bitstrings/scripts/research/joint_mps_rescue.py",
+        "fit",
+        "--folder",
+        "/home/aihans/worktrees/quantumSwarms-bitstrings/experiments/runs/joint-mps-rescue-20261108/chaotic",
+        "--method",
+        "local",
+        "--start",
+        "0"
+      ],
+      "peak_observed_rss_kib": 610596,
+      "exit_code": 0,
+      "wall_seconds": 603.557949966751
+    },
+    {
+      "method": "joint",
+      "start": 1,
+      "cpu": 1,
+      "command": [
+        "taskset",
+        "-c",
+        "1",
+        "/home/aihans/worktrees/quantumSwarms-bitstrings/.venv/bin/python",
+        "/home/aihans/worktrees/quantumSwarms-bitstrings/scripts/research/joint_mps_rescue.py",
+        "fit",
+        "--folder",
+        "/home/aihans/worktrees/quantumSwarms-bitstrings/experiments/runs/joint-mps-rescue-20261108/chaotic",
+        "--method",
+        "joint",
+        "--start",
+        "1"
+      ],
+      "peak_observed_rss_kib": 173836,
+      "exit_code": 0,
+      "wall_seconds": 603.500270192977
+    },
+    {
+      "method": "local",
+      "start": 1,
+      "cpu": 2,
+      "command": [
+        "taskset",
+        "-c",
+        "2",
+        "/home/aihans/worktrees/quantumSwarms-bitstrings/.venv/bin/python",
+        "/home/aihans/worktrees/quantumSwarms-bitstrings/scripts/research/joint_mps_rescue.py",
+        "fit",
+        "--folder",
+        "/home/aihans/worktrees/quantumSwarms-bitstrings/experiments/runs/joint-mps-rescue-20261108/chaotic",
+        "--method",
+        "local",
+        "--start",
+        "1"
+      ],
+      "peak_observed_rss_kib": 611788,
+      "exit_code": 0,
+      "wall_seconds": 602.5016690012999
+    }
+  ],
+  "wall_seconds": 1206.0609688879922
+}

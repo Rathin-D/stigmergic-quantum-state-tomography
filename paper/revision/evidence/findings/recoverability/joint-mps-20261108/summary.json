@@ -1,0 +1,60 @@
+{
+  "integrable": {
+    "selected": {
+      "local": {
+        "method": "local",
+        "candidate": "local-0/candidate.npz",
+        "sha256": "6f1dde8dbf8bb240fdab46be614abeda37cef6b8dcde685afa7c57168a773e75",
+        "validation_nll": 20.787051288737523,
+        "fidelity": 0.0015130081966117737,
+        "test_nll": 20.781319302001926
+      },
+      "joint": {
+        "method": "joint",
+        "candidate": "joint-1/candidate.npz",
+        "sha256": "c37b2473d6a517d7243c6db3dd592f765958648da8e30b3526a3d810a2622153",
+        "validation_nll": 19.457083699522112,
+        "fidelity": 0.9769791262084289,
+        "test_nll": 19.46907362918687
+      }
+    },
+    "paired_prediction": {
+      "local_minus_joint_test_nll": 1.3122456728150527,
+      "stratified_paired_se": 0.01219328860426879,
+      "scope": "Conditional descriptive uncertainty over whole shots, fixed basis strata"
+    },
+    "joint_minus_local_fidelity": 0.975466118011817,
+    "total_physical_copies": 207360,
+    "fitting_cpu_seconds": 2400.79702459,
+    "verification": "Recounted shots, source/candidate hashes, validation argmin, test prediction, shot SE and independent quimb overlap passed"
+  },
+  "chaotic": {
+    "selected": {
+      "local": {
+        "method": "local",
+        "candidate": "local-0/candidate.npz",
+        "sha256": "2eae55e3061fd8ca4cb5fe814b7d9b2b16444a621cd924e42675ea86c523d330",
+        "validation_nll": 21.61409996250318,
+        "fidelity": 0.1316548896641421,
+        "test_nll": 21.62133315801187
+      },
+      "joint": {
+        "method": "joint",
+        "candidate": "joint-0/candidate.npz",
+        "sha256": "6534cd420a09632c8b83546ba2b3b8e79ca28470084c4ddee7e09f67abc9909c",
+        "validation_nll": 20.587785091949613,
+        "fidelity": 0.9804082421933329,
+        "test_nll": 20.59874623332732
+      }
+    },
+    "paired_prediction": {
+      "local_minus_joint_test_nll": 1.0225869246845525,
+      "stratified_paired_se": 0.010656918808793898,
+      "scope": "Conditional descriptive uncertainty over whole shots, fixed basis strata"
+    },
+    "joint_minus_local_fidelity": 0.8487533525291908,
+    "total_physical_copies": 207360,
+    "fitting_cpu_seconds": 2400.695621287,
+    "verification": "Recounted shots, source/candidate hashes, validation argmin, test prediction, shot SE and independent quimb overlap passed"
+  }
+}

@@ -2,6 +2,7 @@ __pycache__/
 *.pyc
 .venv/
 experiments/
+runs/
 *.log
 .DS_Store
 paper/figures/fig*.pdf

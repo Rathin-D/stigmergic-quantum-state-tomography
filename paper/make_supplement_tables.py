@@ -2,7 +2,6 @@
 
 import csv
 import json
-import math
 import re
 import subprocess
 from pathlib import Path
@@ -110,21 +109,6 @@ def scaling_tables():
          ("final excess loss", "Final excess"), ("total fit s", "Fit s"), ("iterations", "Iterations")],
         rows,
     )
-    mac = RESULTS / "scaling-mac-ising-g1.5-20261103"
-    exact = json.loads((mac / "results.json").read_text())
-    columns = [("n", "$N$"), ("method", "Fit"), ("per_site", "$F^{1/N}$"),
-               ("fidelity", "$F$"), ("excess_train_loss", "Train excess"),
-               ("heldout_kl", "Test KL"), ("seconds", "Wall s")]
-    for row in exact:
-        for key in ("per_site", "fidelity", "excess_train_loss", "heldout_kl", "seconds"):
-            row[key] = f"{row[key]:.7g}" if math.isfinite(row[key]) else "nan"
-    findings = (mac / "FINDINGS.md").read_text()
-    scored = re.search(r"relay ([\d.]+) \(([\d.]+) per\s+site\), central", findings)
-    for row in exact:
-        if row["n"] == 1024 and row["method"].startswith("relay-"):
-            row["fidelity"], row["per_site"] = scored.groups()
-    yield long_table(r"Simulated Ising on the Mac, $g=1.5$, exact two-site data and pure cap-16 fits. The largest relay score uses the committed rescore.",
-                     columns, exact)
     for path in sorted((RESULTS / "scaling-mac-ising-gscan-20261103").glob("g*.md")):
         label = path.stem.removeprefix("g").replace("-rescored", "")
         yield long_table(rf"Simulated Ising scan, $g={label}$, exact two-site data and pure cap-16 fits.",
@@ -157,7 +141,7 @@ def benchmark_tables():
         four_site.append({**row, "published": matched[case] if row["kappa"] == "2" else "-"})
     yield long_table(r"Four-site central fits with exact simulated data, noise strength $0.01$ and bond cap $16$. Published points were read off Fig.~3 of Guo and Yang with uncertainty about $\pm0.002$. Their Fig.~3(d) shows partner sizes $1$--$3$.",
                      [("N", "$N$"), ("noise", "Noise"), ("kappa", r"$\kappa$"),
-                      ("f", "Central $f_{\rm HS}$"), ("published", "Published $f_{\rm HS}$"),
+                      ("f", r"Central $f_{\mathrm{HS}}$"), ("published", r"Published $f_{\mathrm{HS}}$"),
                       ("held-out KL", "Test KL")], four_site)
     columns = [("N", "$N$"), ("noise", "Noise"), ("eps", "Strength"), ("kappa", r"$\kappa$"),
                ("method", "Fit"), ("f", "$f_{\\rm HS}$"), ("Uhlmann", "Uhlmann"),
@@ -226,6 +210,8 @@ def quench_table():
         if not match:
             continue
         family, time, window, cap, size = match.groups()
+        if cap == "32":
+            continue
         diagnostics, = [group for group in tables(block) if "held-out KL mean" in group[0]]
         fit, = [row for row in diagnostics if row["condition"] == "central-long"]
         scores, = [group for group in tables(block) if "per-site fidelity" in group[0]]

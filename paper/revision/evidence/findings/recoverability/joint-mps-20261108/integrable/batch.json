@@ -1,0 +1,93 @@
+{
+  "tasks": [
+    {
+      "method": "joint",
+      "start": 0,
+      "cpu": 0,
+      "command": [
+        "taskset",
+        "-c",
+        "0",
+        "/home/aihans/worktrees/quantumSwarms-bitstrings/.venv/bin/python",
+        "/home/aihans/worktrees/quantumSwarms-bitstrings/scripts/research/joint_mps_rescue.py",
+        "fit",
+        "--folder",
+        "experiments/runs/joint-mps-rescue-20261108/integrable",
+        "--method",
+        "joint",
+        "--start",
+        "0"
+      ],
+      "peak_observed_rss_kib": 173700,
+      "exit_code": 0,
+      "wall_seconds": 603.1286080968566
+    },
+    {
+      "method": "local",
+      "start": 0,
+      "cpu": 1,
+      "command": [
+        "taskset",
+        "-c",
+        "1",
+        "/home/aihans/worktrees/quantumSwarms-bitstrings/.venv/bin/python",
+        "/home/aihans/worktrees/quantumSwarms-bitstrings/scripts/research/joint_mps_rescue.py",
+        "fit",
+        "--folder",
+        "experiments/runs/joint-mps-rescue-20261108/integrable",
+        "--method",
+        "local",
+        "--start",
+        "0"
+      ],
+      "peak_observed_rss_kib": 608604,
+      "exit_code": 0,
+      "wall_seconds": 603.1695315269753
+    },
+    {
+      "method": "joint",
+      "start": 1,
+      "cpu": 2,
+      "command": [
+        "taskset",
+        "-c",
+        "2",
+        "/home/aihans/worktrees/quantumSwarms-bitstrings/.venv/bin/python",
+        "/home/aihans/worktrees/quantumSwarms-bitstrings/scripts/research/joint_mps_rescue.py",
+        "fit",
+        "--folder",
+        "experiments/runs/joint-mps-rescue-20261108/integrable",
+        "--method",
+        "joint",
+        "--start",
+        "1"
+      ],
+      "peak_observed_rss_kib": 173708,
+      "exit_code": 0,
+      "wall_seconds": 605.1923326603137
+    },
+    {
+      "method": "local",
+      "start": 1,
+      "cpu": 0,
+      "command": [
+        "taskset",
+        "-c",
+        "0",
+        "/home/aihans/worktrees/quantumSwarms-bitstrings/.venv/bin/python",
+        "/home/aihans/worktrees/quantumSwarms-bitstrings/scripts/research/joint_mps_rescue.py",
+        "fit",
+        "--folder",
+        "experiments/runs/joint-mps-rescue-20261108/integrable",
+        "--method",
+        "local",
+        "--start",
+        "1"
+      ],
+      "peak_observed_rss_kib": 612988,
+      "exit_code": 0,
+      "wall_seconds": 601.999007194303
+    }
+  ],
+  "wall_seconds": 1205.1285300920717
+}

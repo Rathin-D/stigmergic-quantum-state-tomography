@@ -18,6 +18,7 @@ repository contains everything needed to check the numbers in the paper and to r
 | `paper/NUMBERS.md` | Every number quoted in the paper, with the file and table it comes from |
 | `theory/` | Checks for the identifiability results (dimension count for the N >= 47 ambiguity, second-order flatness, shot law), with their data |
 | `benchmark/paper_assets/style/` | The matplotlib style used by all figures |
+| [Supplemental Material](manuscript/compiled/supplement.pdf#page=19) | Matched-record rescue and large-system central-block controls |
 
 ## Install
 
@@ -54,6 +55,8 @@ ranges, labels) are collected at the top of each script. `make_fig1.py` builds t
 | IBM ring predictions (Fig. 4a,b) | `hardware-ibm-ring-20261103`, `hardware-ibm-scan-20261103`, `mixed-sim-ibm-20261103`, `ring-sim-20261103` | `ibm_ring.py`, `hardware_ibm.py`, `ring_fit.py` |
 | Quench reconstruction (Fig. 4c) | `quench-20261104` | `overnight.py` (plan `quench`), `families.py` |
 | Boundary communication studies (Supplement) | `comm-*` | `comm_test.py` |
+
+The [revision evidence archive](paper/revision/README.md) reproduces the quench audit, matched-record rescue and two-core supplement figures and tables.
 
 Labels used throughout the tables: SIMULATED (known target state) and MEASURED (IBM hardware data). Per-qubit
 fidelity is F^(1/N); whole-state fidelity F is reported alongside it.

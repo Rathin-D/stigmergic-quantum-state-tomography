@@ -1,0 +1,10 @@
+{
+  "scope": "Host snapshot collected after numerical fits, during evidence export",
+  "collected_utc": "2026-11-08T19:49:44.249018+00:00",
+  "logical_cpus": 16,
+  "available_affinity": [
+    3
+  ],
+  "cpu_model": "AMD Ryzen 7 PRO 6850U with Radeon Graphics",
+  "memory_total_kib": 65134604
+}
