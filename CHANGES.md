@@ -16,6 +16,5 @@ The adaptive gate is excluded because the development screen is unfinished and m
 - Removed the 18 nominal cap-32 rows and the duplicate Mac Ising table, retained the scan table as S17 and updated the table generator. Corrected the mixed-state fidelity column labels in the generated tables. The quench table is now S29 and the two-core tables are S38–S40.
 - Added the full-record rescue to the abstract and Introduction and verified the two N = 32, t = 2 targets against the archived preparation code and checkpoints.
 - Clarified that the two-core candidate models match the serial relay byte for byte. Removed the supplement's “Review copy” line and obsolete table notes, and standardized the run names and `ibm_fez` typography.
-- Rebuilt and checked both PDFs. The repository stays private and PR #2 remains open for the authors to merge.
-
-TODO: cut tag v1.1-submission after merge
+- Added visible repository addresses to the evidence citation in both PDFs, with a direct link to the pinned engine commit.
+- Rebuilt and checked both PDFs for release `v1.1-submission`.
