@@ -18,7 +18,7 @@ repository contains everything needed to check the numbers in the paper and to r
 | `paper/NUMBERS.md` | Every number quoted in the paper, with the file and table it comes from |
 | `theory/` | Checks for the identifiability results (dimension count for the N >= 47 ambiguity, second-order flatness, shot law), with their data |
 | `benchmark/paper_assets/style/` | The matplotlib style used by all figures |
-| [Supplemental Material](manuscript/compiled/supplement.pdf#page=19) | Matched-record rescue and large-system central-block controls |
+| [Supplemental Material](manuscript/compiled/supplement.pdf#page=19) | Matched-record comparison and large-system central-block controls |
 
 ## Install
 
@@ -33,6 +33,8 @@ python benchmark/guo_yang/test_mixed_fit.py --hans core      # should end with A
 All scripts take `--hans core` (the path of the core package).
 
 ## Regenerate the figures
+
+The Fig. 1 script also needs Ghostscript (`gs`) installed on the system.
 
 ```bash
 python paper/figures/make_fig2.py      # and make_fig3.py, make_fig4.py, ...
