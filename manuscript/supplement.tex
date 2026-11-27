@@ -13,8 +13,7 @@
 
 \title{Supplemental Material for\\
 Stigmergic quantum state tomography}
-% Provisional byline. Match the main manuscript once the team confirms the order.
-\author{Rathindra Nath Das\,\orcidlink{0000-0002-4766-7705} \and Hans Christian Ekne}
+\author{Rathindra Nath Das\,\orcidlink{0000-0002-4766-7705} \and Hans Christian Ekne \and Anupama Kolsur\,\orcidlink{0009-0002-6661-1245} \and Himani Patil}
 \date{}
 
 \begin{document}
@@ -53,7 +52,7 @@ The ring fits use four-site training windows, a bond cap of $4$ and partner size
 The validation rule chooses the smallest partner size within two paired standard errors of the lowest mean five-site validation loss.
 The final test uses separate shots from the same bases.
 
-The primary Mac scaling archive used 14 logical cores, and the whole-register study used a different Mac with 8 logical cores. The earlier Brev archive used a GCP machine with 128 vCPUs. Fit times exclude target construction. The relay ratios in those tables use the one-worker relay as the denominator.
+The primary laptop scaling study used 14 logical cores, and the whole-register study used a different laptop with 8 logical cores. The earlier cloud study used a node with 128 vCPUs. Fit times exclude target construction. The relay ratios in those tables use the one-worker relay as the denominator.
 
 The frozen benchmark uses exact two-site data, fit bond cap $16$ and the same saved target, data and starting state for both methods on each gapped chain. It compares fit wall times measured before scoring. The preset tolerance is $10^{-3}$ in per-qubit fidelity. All successful relay runs attain at least the central fidelity for the same target. It schedules two repeats per pinned setting and one unpinned central run per chain. The eight-core XXZ relay has one successful repeat after the other job failed during process-pool cleanup.
 
@@ -217,7 +216,7 @@ Critical & Central with mask & Final & 0.975749 & 13.103394 \\
 The fixed-buffer protocol, raw endpoints and timing caps are included in the \href{https://github.com/Rathin-D/stigmergic-quantum-state-tomography/releases/tag/v1.1-submission}{code and results release}.
 
 \clearpage
-\section{Matched-record rescue and actual fitted dimensions}
+\section{Matched-record comparison and actual fitted dimensions}
 \label{sec:matched-record-rescue}
 The exact-data quench table omits the $18$ jobs that requested a bond cap of $32$ because their actual maximum bonds were $16$ or less~\cite{QuantumSwarm2026Rescue}.
 
@@ -228,7 +227,7 @@ The integrable preparation gives whole-state fidelity $F=0.001513$ with four-sit
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=6.5in]{figures/fig7.pdf}
-\caption{Matched-record rescue on two simulated $32$-qubit preparations. Both objectives use the same acquired records, model shapes, initial candidates and fitting ceilings. Four-site marginal fitting uses local outcome counts. Global full-record fitting uses complete outcome strings. Bars give validation-selected whole-state squared fidelity from two work-capped starts per method.}
+\caption{Matched-record comparison on two simulated $32$-qubit preparations. Both objectives use the same acquired records, model shapes, initial candidates and fitting ceilings. Four-site marginal fitting uses local outcome counts. Global full-record fitting uses complete outcome strings. Bars give validation-selected whole-state squared fidelity from two work-capped starts per method.}
 \label{fig:matched-record-rescue}
 \end{figure}
 
