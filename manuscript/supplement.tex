@@ -119,7 +119,7 @@ For a fixed normalized positive boundary matrix, truncation and renormalization 
   \centering
   \includegraphics[width=7in]{figures/fig5.pdf}
   \caption{Pure benchmark and critical-chain relay checkpoints.
-    (a) Whole-state infidelity for simulated critical Ising targets with exact two-site data and target and fit cap $16$. The central and sequential relay fits use the same symmetry-free start. Published Guo--Yang Fig.~1(d) values are best along the optimization runs, selected using the true state, with read-off uncertainty of about $0.002$. The paired points score final fits, so checkpoint selection favors the published values. Crosses give the in-house Grad-LPDO runs.
+    (a) Whole-state infidelity for simulated critical Ising targets with exact two-site data and target and fit cap $16$. The central and sequential relay fits use the same start, with no symmetry imposed. Published Guo--Yang Fig.~1(d) values are best along the optimization runs, selected using the true state, with read-off uncertainty of about $0.002$. The paired points score final fits, so checkpoint selection favors the published values. Crosses give the in-house Grad-LPDO runs.
     (b) Training loss at the five saved pass numbers for the simulated $N=256$ critical XXZ relay with $\Delta=0.5$ and early stopping disabled.}
 \end{figure}
 
@@ -222,7 +222,7 @@ The exact-data quench table omits the $18$ jobs that requested a bond cap of $32
 
 The finite-shot simulation uses the same $N=32$, $t=2$ Ising-chain targets as the exact-data scan, with $(g,h_z)=(1,0)$ and $(1.05,0.5)$ for the integrable and nonintegrable quenches, respectively. It uses $81$ periodic four-site settings. Each setting supplies $2{,}048$ training, $256$ validation and $256$ test copies, totaling $207{,}360$ simulated copies per preparation. The four-site marginal counts are constructed from the same outcome strings used by the full-record likelihood. The full-record estimator optimizes all tensors in a global fit. Both objectives use identical complex matrix product state shapes with maximum bond $16$, two training-derived starts and a $600$-process-CPU-second ceiling per start. All endpoints reach their work caps. Full-record validation likelihood selects the candidates before final-test and target scoring.
 
-The integrable preparation gives whole-state fidelity $F=0.001513$ with four-site marginals and $F=0.976979$ with complete records. For the nonintegrable preparation, the corresponding fidelities are $0.131655$ and $0.980408$. Figure~\ref{fig:matched-record-rescue} shows this finite-shot comparison. The original quench scan uses exact local probabilities.
+The integrable preparation gives whole-state fidelity $F=0.0015$ with four-site marginals and $F=0.977$ with complete records. For the nonintegrable preparation, the corresponding fidelities are $0.132$ and $0.980$. Figure~\ref{fig:matched-record-rescue} shows this finite-shot comparison. The original quench scan uses exact local probabilities.
 
 \begin{figure}[htbp]
 \centering
@@ -237,7 +237,7 @@ An additional $18$-fit panel compares whole-chain likelihood optimization, full-
 
 Each timing job runs sequentially on two physical cores of a shared laptop with an AMD Ryzen 7 PRO 6850U. The two relay workers use one core each. The fitting clock includes loading, compilation and worker startup and shutdown. Parent-plus-worker CPU time, actual overruns and sampled aggregate resident memory are recorded. Each case and method has one timing measurement. This exact-data panel uses zero acquired physical copies. Every selected model and pass hash is frozen before reference or three-site scoring. Scaled NumPy contractions cross-check all $18$ selected whole-state fidelities against quimb to a maximum absolute error of $1.7\times10^{-14}$. They compute the per-qubit fidelity as $\exp(\log F/N)$ to preserve scores below the floating-point range for $F$.
 
-The matched relay pairs complete $412$ turns and $13{,}494$ Ising or $13{,}951$ XXZ objective evaluations with byte-identical selected models. Full fitting wall times for serial and parallel execution are $190.84$ and $126.06$ seconds for Ising, and $195.20$ and $128.01$ seconds for XXZ. CPU work increases by $6.6$--$6.7\%$. Sampled aggregate resident memory increases from about $590$ to $1{,}300$ MiB, and the maximum task packet is $126{,}624$ bytes in every case. Within the panel, whole-chain fitting has the highest whole-state fidelity. For XXZ, the relay reaches $7.44\times10^{-8}$ and whole-chain fitting reaches $5.91\times10^{-4}$.
+The matched relay pairs complete $412$ turns and $13{,}494$ Ising or $13{,}951$ XXZ objective evaluations with identical selected models. Full fitting wall times for serial and parallel execution are $190.84$ and $126.06$ seconds for Ising, and $195.20$ and $128.01$ seconds for XXZ. CPU work increases by $6.6$--$6.7\%$. Sampled aggregate resident memory increases from about $590$ to $1{,}300$ MiB, and the maximum task packet is $126{,}624$ bytes in every case. Within the panel, whole-chain fitting has the highest whole-state fidelity. For XXZ, the relay reaches $7.44\times10^{-8}$ and whole-chain fitting reaches $5.91\times10^{-4}$.
 
 \begin{figure}[!htbp]
 \centering
