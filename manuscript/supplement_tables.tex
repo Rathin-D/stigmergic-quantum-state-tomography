@@ -96,7 +96,7 @@ $N$ & Noise & $\kappa$ & Published $f_{\rm HS}$ & This fit \\
 \endfoot
 20 & DP & 2 & 0.956 & 0.918 \\
 20 & BF & 2 & 0.956 & 0.929 \\
-20 & AD & 2 & 0.969 & no result (start-up fails) \\
+20 & AD & 2 & 0.969 & no result (initialization failed) \\
 20 & PD & 2 & 0.978 & 0.972 \\
 20 & DP & 1 (pure model) & 0.939 & 0.878 \\
 10 & DP & 2 & 0.988 & 0.973 \\
@@ -191,7 +191,7 @@ Unpinned & 997 & -- & -- & -- & 0.998669 & -- & 1 / 0 \\
 \end{longtable}
 
 \begin{longtable}{@{}rrrrrrrrrr@{}}
-\caption{Simulated XXZ, $\Delta=0.5$ on Brev, exact two-site data and pure cap-16 fits.}\\
+\caption{Simulated XXZ, $\Delta=0.5$ on a 128-vCPU cloud node, exact two-site data and pure cap-16 fits.}\\
 \toprule
 $N$ & Fit & $F^{1/N}$ & $F$ & Train excess & Test KL & Passes & Wall s & Worker s & Relay-1 ratio \\
 \midrule
@@ -219,7 +219,7 @@ $N$ & Fit & $F^{1/N}$ & $F$ & Train excess & Test KL & Passes & Wall s & Worker 
 \end{longtable}
 
 \begin{longtable}{@{}rrrrrrrrrr@{}}
-\caption{Simulated XXZ, $\Delta=1$ on Brev, exact two-site data and pure cap-16 fits.}\\
+\caption{Simulated XXZ, $\Delta=1$ on a 128-vCPU cloud node, exact two-site data and pure cap-16 fits.}\\
 \toprule
 $N$ & Fit & $F^{1/N}$ & $F$ & Train excess & Test KL & Passes & Wall s & Worker s & Relay-1 ratio \\
 \midrule
@@ -248,7 +248,7 @@ $N$ & Fit & $F^{1/N}$ & $F$ & Train excess & Test KL & Passes & Wall s & Worker 
 \end{longtable}
 
 \begin{longtable}{@{}rrrrrrrrrr@{}}
-\caption{Simulated XXZ, $\Delta=1.5$ on Brev, exact two-site data and pure cap-16 fits.}\\
+\caption{Simulated XXZ, $\Delta=1.5$ on a 128-vCPU cloud node, exact two-site data and pure cap-16 fits.}\\
 \toprule
 $N$ & Fit & $F^{1/N}$ & $F$ & Train excess & Test KL & Passes & Wall s & Worker s & Relay-1 ratio \\
 \midrule
@@ -277,7 +277,7 @@ $N$ & Fit & $F^{1/N}$ & $F$ & Train excess & Test KL & Passes & Wall s & Worker 
 \end{longtable}
 
 \begin{longtable}{@{}rrrrrrrrrr@{}}
-\caption{Simulated Ising, $g=1.5$ on Brev, exact two-site data and pure cap-16 fits.}\\
+\caption{Simulated Ising, $g=1.5$ on a 128-vCPU cloud node, exact two-site data and pure cap-16 fits.}\\
 \toprule
 $N$ & Fit & $F^{1/N}$ & $F$ & Train excess & Test KL & Passes & Wall s & Worker s & Relay-1 ratio \\
 \midrule
@@ -296,7 +296,7 @@ $N$ & Fit & $F^{1/N}$ & $F$ & Train excess & Test KL & Passes & Wall s & Worker 
 \end{longtable}
 
 \begin{longtable}{@{}rrrrrrrrrr@{}}
-\caption{Simulated XXZ, $\Delta=0.5$, tighter stopping on Brev, exact two-site data and pure cap-16 fits.}\\
+\caption{Simulated XXZ, $\Delta=0.5$, tighter stopping on a 128-vCPU cloud node, exact two-site data and pure cap-16 fits.}\\
 \toprule
 $N$ & Fit & $F^{1/N}$ & $F$ & Train excess & Test KL & Passes & Wall s & Worker s & Relay-1 ratio \\
 \midrule
@@ -322,13 +322,13 @@ $N$ & Fit & Machine & $F^{1/N}$ & Train excess & Test KL & Passes & Wall s \\
 \endhead
 \bottomrule
 \endfoot
-1024 & central & Mac, all threads & 0.996135 & 1.6e-06 & 2.0e-05 & -- & 7,801 \\
-1024 & relay-12 & Mac & 0.990039 & 3.8e-04 & 7.5e-04 & 4 & 113 \\
-1024 & relay-64 & Brev (part 2) & 0.990170 & 3.8e-04 & 7.5e-04 & 4 & 44 \\
+1024 & central & laptop, all threads & 0.996135 & 1.6e-06 & 2.0e-05 & -- & 7,801 \\
+1024 & relay-12 & laptop & 0.990039 & 3.8e-04 & 7.5e-04 & 4 & 113 \\
+1024 & relay-64 & cloud node & 0.990170 & 3.8e-04 & 7.5e-04 & 4 & 44 \\
 \end{longtable}
 
 \begin{longtable}{@{}rrrrrrr@{}}
-\caption{Time to equal accuracy on the simulated critical XXZ chain at $\Delta=0.5$ and $N=1{,}024$. All fits were timed in one session on the same Mac. Times include compilation and exclude scoring. The central fit reaches the relay's accuracy between $440$ and $500$ s by per-qubit fidelity and between $140$ and $200$ s by training loss. The refinement times start at the relay endpoint and exclude the preceding $62$ s relay fit.}\\
+\caption{Time to equal accuracy on the simulated critical XXZ chain at $\Delta=0.5$ and $N=1{,}024$. All fits were timed in one session on the same 14-core laptop. Times include compilation and exclude scoring. The central fit reaches the relay's accuracy between $440$ and $500$ s by per-qubit fidelity and between $140$ and $200$ s by training loss. The refinement times start at the relay endpoint and exclude the preceding $62$ s relay fit.}\\
 \toprule
 Fit & To relay fidelity & To relay loss & Final $F^{1/N}$ & Final excess & Fit s & Iterations \\
 \midrule
