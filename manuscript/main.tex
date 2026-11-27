@@ -16,6 +16,11 @@
 \affiliation{Department of Particle Physics and Astrophysics, Weizmann Institute of Science, Rehovot 7610001, Israel}
 \author{Hans Christian Ekne}
 \affiliation{floThink.ai, London, United Kingdom}
+\author{Anupama Kolsur\,\texorpdfstring{\orcidlink{0009-0002-6661-1245}}{}}
+\email[Contact author: ]{kolsur.a@northeastern.edu}
+\affiliation{Khoury College of Computer Sciences, Northeastern University, Boston, USA}
+\author{Himani Patil}
+\affiliation{Cybersecurity Program, Khoury College of Computer Sciences, Northeastern University, Boston, MA 02115, USA}
 \begin{abstract}
 Learning the state of a large quantum device from measurements on a few neighbouring qubits at a time is a central task in quantum characterization. We introduce stigmergic quantum state tomography, in which many learners each fit only the data from their own region of a chain. Each updates its own part of one shared matrix product state and coordinates through shared tensors and contracted boundary environments that encode the other updates. On gapped spin chains of up to 1,024 qubits this reaches the per-qubit accuracy of a single global fit, and in exact-data timing tests on 64 processor cores it runs 5 to 13 times faster. In finite-shot simulations the accuracy per qubit hardly changes with system size. On Guo and Yang’s 22-qubit benchmark the fidelity rises from 95.2\% to 98.5\%, cutting the error by a factor of three, and with four-qubit windows our fits are more accurate for three of four noise channels. On IBM hardware data from 16 to 80 qubits, the fitted states predict unmeasured correlations with errors close to the statistical noise of the measurements. We prove that measurements on three neighbouring qubits cannot determine generic bond-5 states on chains of 47 or more qubits, and show that predictions for larger windows expose poor reconstructions even when the training fit is nearly perfect. Finally, with four-qubit windows the more entangled state after a nonintegrable quench is reconstructed far better than the state after an~integrable~one, while fitting the complete readout records recovers both above whole-state fidelity~0.97.
 
