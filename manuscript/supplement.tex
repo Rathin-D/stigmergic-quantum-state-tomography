@@ -21,7 +21,7 @@ Stigmergic quantum state tomography}
 
 \section{Fit and relay pseudocode}
 
-Code, result tables and figure scripts are available at \url{https://github.com/Rathin-D/stigmergic-quantum-state-tomography} (tagged version \href{https://github.com/Rathin-D/stigmergic-quantum-state-tomography/tree/v1.1-submission}{v1.1-submission}).
+Code, result tables and figure scripts are available at \url{https://github.com/Rathin-D/stigmergic-quantum-state-tomography} (tagged version \href{https://github.com/Rathin-D/stigmergic-quantum-state-tomography/tree/v1.2-submission}{v1.2-submission}).
 
 \paragraph{Central fit.}
 \begin{enumerate}
@@ -191,7 +191,7 @@ $N$ & Control & Wins/pairs & Mean & Median & Range \\
 \end{tabular}
 \end{table}
 
-The raw rows and sequential relay code are included in the \href{https://github.com/Rathin-D/stigmergic-quantum-state-tomography/tree/v1.1-submission}{tagged code and results}.
+The raw rows and sequential relay code are included in the \href{https://github.com/Rathin-D/stigmergic-quantum-state-tomography/tree/v1.2-submission}{tagged code and results}.
 The local-shot budgets were 0.64, 1.6 and 6.4 million for 50 qubits, and 12.8, 51.2 and 204.8 million for 100 qubits. These controls used a different relay and data regime from the parallel scaling benchmark.
 
 A separate simulated test fitted two 24-qubit chains with four-site windows after a common global warmup. Fixed buffer tensors separated the trainable cores in every arm. The frozen arm held the boundaries at their warmup values, while the refreshed arm recomputed them at each turn. The central fit used the same mask of free coordinates. Validation selected between the warm start and each final fit, and held-out shots were reserved for scoring. The gapped case retained the warm start in all arms. In the critical case both regional fits improved on the warm start, with slightly higher fidelity and lower test loss for the frozen arm. Each case used one dataset.
@@ -213,7 +213,7 @@ Critical & Central with mask & Final & 0.975749 & 13.103394 \\
 \end{tabular}
 \end{table}
 
-The fixed-buffer protocol, raw endpoints and timing caps are included in the \href{https://github.com/Rathin-D/stigmergic-quantum-state-tomography/tree/v1.1-submission}{tagged code and results}.
+The fixed-buffer protocol, raw endpoints and timing caps are included in the \href{https://github.com/Rathin-D/stigmergic-quantum-state-tomography/tree/v1.2-submission}{tagged code and results}.
 
 \clearpage
 \section{Matched-record comparison and actual fitted dimensions}
